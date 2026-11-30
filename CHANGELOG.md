@@ -8,6 +8,12 @@ La version est affichée en bas de l'écran **Infos** de l'app (à citer avec le
 > `sw.js` : la nouvelle version change le service worker, ce qui affiche le bandeau
 > « Mise à jour disponible » aux visiteurs déjà venus.
 
+## 1.48.0 — 2026-11-30
+**Présidentielle 2027 : quand les mesures clés ne viennent pas du programme lui-même, l'app dit d'où elles viennent et pourquoi.**
+- Nouveau champ facultatif `provenanceCles` dans `pipeline/programmes/presidentielle.json`. Il est affiché sous la sélection « Mesures clés du parti », avec le nombre de mesures du programme qui y correspondent (confrontables, hors champ).
+- Programme de Dominique de Villepin, toujours hors service : « Réussir à nouveau » ne désigne aucune mesure clé. Ce sont les 80 propositions que le parti met lui-même en avant sur son site de campagne, sous le titre « L'essentiel en 20 propositions », rapprochées des mesures du programme qui portent la même proposition (décision du 30/11/2026).
+- Export : le champ est vérifié (ni vide, ni mention interne) et n'apparaît pas pour les programmes qui désignent eux-mêmes leurs mesures clés (LFI, Écologistes) : leurs fichiers ne changent pas.
+
 ## 1.47.0 — 2026-11-30
 **Présidentielle 2027 : un parti sans élu à l'Assemblée s'affiche, et on le dit. Le programme de Dominique de Villepin est déclaré, en attente de mise en service.**
 - **Rubrique Présidentielle (toujours hors service pour ce programme).** « Réussir à nouveau » (La France humaniste) est déclaré dans `pipeline/programmes/presidentielle.json` avec `enService: false` et sans groupe confronté. Aucune donnée n'est publiée avant sa mise en service.

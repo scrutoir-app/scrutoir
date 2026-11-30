@@ -60,6 +60,8 @@ function noteDePerimetre(p: Programme, perimetre: Perimetre): string {
   if (perimetre === "all")
     return `+ ${nombre(p.comptes.horsChamp)} mesures hors champ, à part, chacune avec son motif : aucun vote de l’Assemblée ne peut les porter.`;
   if (perimetre === "cle" && p.comptes.cles === 0) return "Le parti ne désigne aucune mesure clé dans son programme.";
+  if (perimetre === "cle" && p.provenanceCles)
+    return `${p.provenanceCles} Elles correspondent à ${nombre(p.comptes.cles)} mesures du programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
   if (perimetre === "cle")
     return `Les ${nombre(p.comptes.cles)} mesures que le parti désigne comme clés dans son programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
   const provenance = p.provenanceChiffrage ? ` ${p.provenanceChiffrage}` : "";
