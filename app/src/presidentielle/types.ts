@@ -111,6 +111,9 @@ export interface Programme extends ProgrammeResume {
   /** D'où viennent les montants, pourquoi ceux-là, et la promesse d'intégrer des données plus fraîches
    *  (arbitrage du 27/11/2026 : toujours affichée, chiffrage complet, partiel ou absent). */
   provenanceChiffrage: string | null;
+  /** D'où viennent les mesures clés et pourquoi, quand le programme lui-même n'en désigne pas (ex. Villepin :
+   *  les 80 propositions « L'essentiel » du site de campagne). Absent : le programme les désigne lui-même. */
+  provenanceCles?: string;
   /** Mises à jour des chiffres après publication, la plus récente en premier (date AAAA-MM-JJ, ce qui a changé). */
   misesAJour: MiseAJour[];
   comptes: {

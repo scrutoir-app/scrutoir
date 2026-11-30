@@ -202,6 +202,26 @@ test("configuration : provenance du chiffrage obligatoire, date au jour ou au mo
   assert.equal(lireConfig(f).programmes[0].publieLe, "2026-07");
 });
 
+test("mesures clés désignées hors du programme : provenance exportée, vide ou interne refusée", () => {
+  const r = tmp();
+  const { config } = jeuSynthetique(r, false);
+  const provenanceCles = "Le programme ne désigne aucune mesure clé. Scrutoir retient celles que le parti met en avant sur son site de campagne.";
+  ecrire(config, { programmes: [{ ...CFG, enService: true, provenanceCles }] });
+  const sortie = path.join(r, "out");
+  exporterPresidentielle({ sortie, config, dossierProgrammes: r, log: silence });
+  const p = JSON.parse(fs.readFileSync(path.join(sortie, "presidentielle", "fic-2027", "programme.json"), "utf8")) as Programme;
+  assert.equal(p.provenanceCles, provenanceCles);
+  ecrire(config, { programmes: [{ ...CFG, enService: true }] });
+  exporterPresidentielle({ sortie, config, dossierProgrammes: r, log: silence });
+  const p2 = JSON.parse(fs.readFileSync(path.join(sortie, "presidentielle", "fic-2027", "programme.json"), "utf8")) as Programme;
+  assert.equal("provenanceCles" in p2, false, "absente quand le programme désigne lui-même ses mesures clés");
+  const f = path.join(r, "cfg.json");
+  ecrire(f, { programmes: [{ ...CFG, provenanceCles: " " }] });
+  assert.throws(() => lireConfig(f), /provenanceCles/);
+  ecrire(f, { programmes: [{ ...CFG, provenanceCles: "Choisies selon l'arbitrage 3." }] });
+  assert.throws(() => lireConfig(f), /provenanceCles/);
+});
+
 test("parti sans élu (groupe null) : « Pas de vote », scrutins listés sans vote, date non indiquée", () => {
   const r = tmp();
   const { config, dossier } = jeuSynthetique(r, false);
