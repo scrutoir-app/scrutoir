@@ -288,10 +288,13 @@ for (const p of lireConfig(CONFIG).programmes) {
     // Recompte indépendant depuis les mesures exportées.
     assert.deepEqual(comptesDe(prog.listeMesures.map((m) => m.statut)), att.verdicts.all);
     assert.equal(confrontables(prog.verdicts.all) + prog.comptes.horsChamp, prog.comptes.mesures);
-    // Un fichier par chapitre, + programme.json + chiffrage.json.
+    // Un fichier par chapitre, + programme.json + chiffrage.json, dans le dossier du programme ; plus index.json.
+    // On ne compte que CE programme : les autres programmes en service sont exportés à côté (sinon, dès
+    // que deux programmes sont en service, chacun compte les fichiers de l'autre et la CI bloque le déploiement).
     assert.equal(fs.readdirSync(path.join(base, "chapitre")).length, prog.chapitres.length);
-    const n = fs.readdirSync(path.join(sortie, "presidentielle"), { recursive: true }).map(String).filter((f) => f.endsWith(".json")).length;
-    assert.equal(n, prog.chapitres.length + 3);
+    const n = fs.readdirSync(base, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).length;
+    assert.equal(n, prog.chapitres.length + 2);
+    assert.ok(fs.existsSync(path.join(sortie, "presidentielle", "index.json")));
     // La construction directe donne le même résultat.
     assert.deepEqual(construireProgramme(p, dossier).programme.verdicts, att.verdicts);
   });
