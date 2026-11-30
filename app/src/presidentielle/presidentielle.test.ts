@@ -10,10 +10,10 @@ import { fileURLToPath } from "node:url";
 import type { IndexPresidentielle, ProgrammeResume, ScrutinConfronte } from "./types";
 import {
   cibleLienProfond, comptesDe, correspond, familleDe, finCommune, programmeDuGroupe, regrouper, repartir, resoudreProgramme,
-  rubriqueVisible, valeurOpen, ordonnerProgrammes, indexValide, estLienRubrique,
+  rubriqueVisible, valeurOpen, ordonnerProgrammes, indexValide, estLienRubrique, neutres, confrontables,
 } from "./logique";
 import {
-  annonceFiltre, comptesEnLettres, dateLongue, datePublication, detailNeutre, ligneMiseAJour, intituleAffiche, ligneComptes, metaMesure, nombre, phraseGroupe, phraseSansEffet,
+  MOT_STATUT, annonceFiltre, comptesEnLettres, dateLongue, datePublication, decompteEnLettres, detailNeutre, ligneMiseAJour, intituleAffiche, ligneComptes, metaMesure, nombre, phraseGroupe, phraseSansEffet,
   phraseVerdict, sortsDuLot, titreLot,
 } from "./libelles";
 import { pileDeCible, pileLienProfond } from "./routes";
@@ -150,6 +150,9 @@ test("nombres et dates à la française", () => {
   assert.equal(datePublication("2026-07"), "Publié en juillet 2026");
   assert.equal(datePublication("2026-11-06"), "Publié le 6 novembre 2026");
   assert.equal(datePublication(""), "");
+  // Le parti n'indique aucune date : on le dit, avec la première archive connue, jamais comme date de publication.
+  assert.equal(datePublication(null), "Date de publication non indiquée par le parti");
+  assert.equal(datePublication(null, "2026-11-20"), "Date de publication non indiquée par le parti · première archive connue le 20 novembre 2026");
   assert.equal(ligneMiseAJour({ date: "2026-11-27", texte: "697 mesures confrontables au lieu de 692." }), "Chiffres mis à jour le 27 novembre 2026 : 697 mesures confrontables au lieu de 692.");
 });
 
@@ -236,4 +239,34 @@ test("aucun « % » dans le code des écrans et composants de la rubrique (hors 
 test("intitulé officiel : le « Sur » de l'Assemblée, puis le texte mot pour mot", () => {
   assert.equal(intituleAffiche({ intitule: "l'ensemble du projet de loi (première lecture)." }), "Sur l'ensemble du projet de loi (première lecture).");
   assert.equal(intituleAffiche({ intitule: "sur la motion de rejet." }), "Sur la motion de rejet.");
+});
+
+// --- Parti sans élu à l'Assemblée (30/11/2026) : « Pas de vote. Pas de verdict. » --------------
+
+test("sans élu : statut « v » compté neutre, absent des comptes quand il vaut 0, phrases dédiées", () => {
+  assert.deepEqual(comptesDe(["c", "t", "s"]), { c: 1, t: 1, s: 1, j: 0, r: 0 }, "pas de clé v pour les programmes avec groupe");
+  const k = comptesDe(["v", "v", "s", "h"]);
+  assert.deepEqual(k, { c: 0, t: 0, s: 1, j: 0, r: 0, v: 2 });
+  assert.equal(neutres(k), 3);
+  assert.equal(confrontables(k), 3);
+  assert.ok(correspond("v", "n", "v") && correspond("v", "n") && !correspond("v", "c") && !correspond("s", "n", "v"));
+  assert.equal(MOT_STATUT.v, "Pas de vote");
+  assert.equal(metaMesure("v", 3), "Pas de vote · 3 scrutins publics");
+  assert.equal(detailNeutre(k), "1 sans scrutin public · 2 sans vote (aucun élu)");
+  const scs = [sc({ numero: 1, effet: "v", votants: 0, position: "aucun" }), sc({ numero: 2, effet: "v", votants: 0, position: "aucun" })];
+  assert.match(phraseVerdict("v", scs), /^Pas de verdict : le parti n’a aucun élu à l’Assemblée\. Les 2 scrutins trouvés sont listés/);
+  assert.match(phraseVerdict("v", scs.slice(0, 1)), /Le scrutin trouvé est listé, sans vote à lui opposer\.$/);
+  assert.equal(decompteEnLettres({ ...scs[0] }), "Pas de vote : le parti n’a aucun élu à l’Assemblée");
+  assert.equal(phraseSansEffet(scs[0]), null, "pas de « non-participation » pour un parti sans élu");
+  const r = repartir(scs);
+  assert.equal(r.sansVote.length, 2);
+  assert.equal(r.ecarts.length + r.sens.length + r.aJuger.length + r.sansEffet.length, 0);
+});
+
+test("sans date du parti : rangé par sa première archive, sinon après les dates connues", () => {
+  const p = (id: string, publieLe: string | null, premiereArchive?: string) =>
+    ({ id, alias: [], parti: id, groupe: null, publieLe, ...(premiereArchive ? { premiereArchive } : {}), mesures: 1, chiffrees: 0, base: { scrutins: 1, du: "", au: "" } }) as ProgrammeResume;
+  assert.deepEqual(ordonnerProgrammes([p("a", "2026-11-06"), p("b", null, "2026-11-20"), p("c", "2026-07")]).map((x) => x.id), ["b", "a", "c"]);
+  assert.deepEqual(ordonnerProgrammes([p("a", "2026-11-06"), p("b", null)]).map((x) => x.id), ["a", "b"]);
+  assert.equal(indexValide({ generatedAt: "", programmes: [p("b", null, "2026-11-20")] }).programmes.length, 1);
 });

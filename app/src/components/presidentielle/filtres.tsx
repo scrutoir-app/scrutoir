@@ -21,6 +21,7 @@ const PUCES: { id: SousNeutre; libelle: string; n: (k: Comptes) => number }[] = 
   { id: "s", libelle: "Sans scrutin public", n: (k) => k.s },
   { id: "j", libelle: "À juger", n: (k) => k.j },
   { id: "r", libelle: "Sans vote représentatif", n: (k) => k.r },
+  { id: "v", libelle: "Pas de vote", n: (k) => k.v ?? 0 },
 ];
 
 export function FiltresVerdict({

@@ -137,7 +137,8 @@ async function apercu(id: string) {
 // Prérequis de mise en service
 
 interface Prerequis {
-  groupeUid: string;
+  /** null : le parti n'a aucun élu à l'Assemblée (aucun contrôle de vote possible). */
+  groupeUid: string | null;
   aucunVotant?: { numero: number; statut: "non votant" | "absent du scrutin" }[];
   consigneDans?: { fichier: string; doitContenir: string[] };
   textesInterdits?: { fichier: string; motif: string }[];
@@ -270,7 +271,10 @@ async function activer(id: string) {
   if (!prog.data) erreurs.push(`programme.json : HTTP ${prog.status}`);
   else {
     for (const k of ["mesures", "confrontables", "horsChamp", "cles", "clesConfrontables", "chiffrees"]) if (prog.data.comptes[k] !== att[k]) erreurs.push(`comptes.${k} = ${prog.data.comptes[k]} (attendu ${att[k]})`);
-    if (JSON.stringify(prog.data.verdicts) !== JSON.stringify(att.verdicts)) erreurs.push("verdicts ≠ attendus.json");
+    // « v » (pas de vote, aucun élu) n'existe que pour un parti sans élu : absent = 0 des deux côtés.
+    const norm = (v: Record<string, Record<string, number>>) =>
+      JSON.stringify(Object.fromEntries(["all", "cle", "ch"].map((p) => [p, Object.fromEntries(["c", "t", "s", "j", "r", "v"].map((k) => [k, v?.[p]?.[k] ?? 0]))])));
+    if (norm(prog.data.verdicts) !== norm(att.verdicts)) erreurs.push("verdicts ≠ attendus.json");
   }
   const html = await fetch(`${APP_PROD}/`).then((r) => r.text()).catch(() => "");
   const bundle = html.match(/src="(\/_expo\/static\/js\/web\/[^"]+\.js)"/)?.[1];

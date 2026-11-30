@@ -66,6 +66,30 @@
         "du": "2024-10-08",
         "au": "2026-11-25"
       }
+    },
+    {
+      "id": "villepin-2027",
+      "dossier": "villepin-2027",
+      "enService": false,
+      "alias": [
+        "villepin",
+        "lfh"
+      ],
+      "parti": "La France humaniste",
+      "groupe": null,
+      "publieLe": null,
+      "premiereArchive": "2026-11-20",
+      "livre": {
+        "titre": "Réussir à nouveau",
+        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+      },
+      "chiffrage": null,
+      "provenanceChiffrage": "La France humaniste n’a publié aucun chiffrage de son programme. Scrutoir reprend les seuls montants que le programme donne lui-même, mesure par mesure. Si le parti publie des données plus récentes, Scrutoir les intégrera.",
+      "base": {
+        "scrutins": 10175,
+        "du": "2024-10-08",
+        "au": "2026-11-26"
+      }
     }
   ]
 }

@@ -25,7 +25,8 @@ export function libelleTamis(total: number, horsChamp: number, k: Comptes): stri
   return (
     `Du programme aux verdicts : ${nombre(total)} mesures, ${nombre(conf)} confrontables, ${nombre(horsChamp)} hors champ ; ` +
     `${nombre(k.c)} ${pluriel(k.c, "cohérente", "cohérentes")}, ${nombre(k.t)} en tension, ${nombre(neutres(k))} ${pluriel(neutres(k), "neutre", "neutres")}, ` +
-    `dont ${nombre(k.s)} sans scrutin public, ${nombre(k.j)} à juger, ${nombre(k.r)} sans vote représentatif.`
+    `dont ${nombre(k.s)} sans scrutin public, ${nombre(k.j)} à juger, ${nombre(k.r)} sans vote représentatif` +
+    ((k.v ?? 0) > 0 ? `, ${nombre(k.v ?? 0)} sans vote (aucun élu).` : ".")
   );
 }
 
@@ -47,6 +48,8 @@ export function Tamis({ total, horsChamp, comptes: k }: { total: number; horsCha
   const ns: Noeud = { y: nn.y, h: haut(k.s) };
   const nj: Noeud = { y: ns.y + ns.h + 6, h: haut(k.j) };
   const nr: Noeud = { y: nj.y + nj.h + 6, h: haut(k.r) };
+  const kv = k.v ?? 0;
+  const nv: Noeud = { y: nr.y + nr.h + 6, h: haut(kv) };
   // Sous-plages de départ dans une barre (empilées dans l'ordre des cibles).
   const sous = (src: Noeud, avant: number, v: number): Noeud => ({ y: src.y + avant * e, h: haut(v) });
 
@@ -66,6 +69,7 @@ export function Tamis({ total, horsChamp, comptes: k }: { total: number; horsCha
     [ns, k.s, "sans scrutin"],
     [nj, k.j, "à juger"],
     [nr, k.r, "sans vote représentatif"],
+    [nv, kv, "pas de vote"],
   ] as [Noeud, number, string][]) {
     if (!v) continue;
     const y = Math.max(centre(nd), dernierY + 12);
@@ -96,9 +100,11 @@ export function Tamis({ total, horsChamp, comptes: k }: { total: number; horsCha
         {k.s > 0 && <Path d={flux(x[2] + BARRE, sous(nn, 0, k.s), x[3], ns)} fill={fondFlux} />}
         {k.j > 0 && <Path d={flux(x[2] + BARRE, sous(nn, k.s, k.j), x[3], nj)} fill={fondFlux} />}
         {k.r > 0 && <Path d={flux(x[2] + BARRE, sous(nn, k.s + k.j, k.r), x[3], nr)} fill={fondFlux} />}
+        {kv > 0 && <Path d={flux(x[2] + BARRE, sous(nn, k.s + k.j + k.r, kv), x[3], nv)} fill={fondFlux} />}
         {k.s > 0 && <Rect x={x[3]} y={ns.y} width={BARRE} height={ns.h} {...neutre} />}
         {k.j > 0 && <Rect x={x[3]} y={nj.y} width={BARRE} height={nj.h} {...neutre} />}
         {k.r > 0 && <Rect x={x[3]} y={nr.y} width={BARRE} height={nr.h} {...neutre} />}
+        {kv > 0 && <Rect x={x[3]} y={nv.y} width={BARRE} height={nv.h} {...neutre} />}
         {libelles.map((l, i) => (
           <SvgText key={i} x={l.x} y={l.y} fontFamily={F.extra} fontSize={11} fill={C.text}>
             {l.t}

@@ -9,7 +9,7 @@ import type { Nav } from "../../nav";
 import type { Comptes, Famille, Filtre, LigneChiffree, Perimetre, Programme, SousNeutre } from "../../presidentielle/types";
 import { comptesDe, confrontables, correspond, mesuresDuChapitre, statutsDuPerimetre } from "../../presidentielle/logique";
 import { getProgramme } from "../../presidentielle/donnees";
-import { MOT_STATUT, PHRASE_MONTANTS, annonceFiltre, comptesEnLettres, datePublication, familleStatut, ligneMiseAJour, ligneComptes, nombre } from "../../presidentielle/libelles";
+import { MOT_STATUT, PHRASE_MONTANTS, PHRASE_SANS_ELU, annonceFiltre, comptesEnLettres, datePublication, familleStatut, ligneMiseAJour, ligneComptes, nombre } from "../../presidentielle/libelles";
 import { useData } from "../../hooks/useData";
 import { ErreurChargement } from "../../components/ErreurChargement";
 import { AnnoncePolie, Anneaux, Bloc, Entree, Kicker, LigneComptes, MiniAnneau, PastilleVerdict, Pression, retourSelection } from "../../components/presidentielle/primitives";
@@ -59,6 +59,7 @@ export function AnneauxSelections({ p, perimetre, filtre, taille }: { p: Program
 function noteDePerimetre(p: Programme, perimetre: Perimetre): string {
   if (perimetre === "all")
     return `+ ${nombre(p.comptes.horsChamp)} mesures hors champ, à part, chacune avec son motif : aucun vote de l’Assemblée ne peut les porter.`;
+  if (perimetre === "cle" && p.comptes.cles === 0) return "Le parti ne désigne aucune mesure clé dans son programme.";
   if (perimetre === "cle")
     return `Les ${nombre(p.comptes.cles)} mesures que le parti désigne comme clés dans son programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
   const provenance = p.provenanceChiffrage ? ` ${p.provenanceChiffrage}` : "";
@@ -120,8 +121,9 @@ export function ProgrammeScreen({
       <ScrollView contentContainerStyle={{ paddingHorizontal: MARGE, paddingTop: 4, paddingBottom: 48, gap: 12 }} showsVerticalScrollIndicator={false}>
         <View style={{ gap: 4, paddingTop: 12 }}>
           <Kicker>Programme 2027 · {p.parti}</Kicker>
-          <Text accessibilityRole="header" style={[T.title, { color: C.text }]}>Promis face aux votes du groupe {groupe}</Text>
-          <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted }]}>{datePublication(p.publieLe)}</Text>
+          <Text accessibilityRole="header" style={[T.title, { color: C.text }]}>{p.groupe ? `Promis face aux votes du groupe ${groupe}` : "Promis face aux scrutins de l’Assemblée"}</Text>
+          <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted }]}>{datePublication(p.publieLe, p.premiereArchive)}</Text>
+          {!p.groupe && <Text style={[T.small, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{PHRASE_SANS_ELU} Les scrutins trouvés restent listés sous chaque mesure.</Text>}
           {(p.misesAJour ?? []).map((m) => (
             <Text key={m.date + m.texte} style={[T.small, tnum, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{ligneMiseAJour(m)}</Text>
           ))}

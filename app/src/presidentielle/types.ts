@@ -3,14 +3,15 @@
 // Aucun pourcentage nulle part : uniquement des nombres.
 
 /** Statut public d'une mesure. c cohérent · t tension · s sans scrutin public · j à juger ·
- *  r sans vote représentatif · h hors champ (aucun vote ne peut la porter). */
-export type Statut = "c" | "t" | "s" | "j" | "r" | "h";
-/** Les trois familles publiques : cohérent, tension, neutre (= s + j + r). */
+ *  r sans vote représentatif · v pas de vote (le parti n'a aucun élu à l'Assemblée : scrutins listés,
+ *  aucun verdict) · h hors champ (aucun vote ne peut la porter). */
+export type Statut = "c" | "t" | "s" | "j" | "r" | "v" | "h";
+/** Les trois familles publiques : cohérent, tension, neutre (= s + j + r + v). */
 export type Famille = "c" | "t" | "n";
 /** Périmètre choisi sur l'écran programme : tout le programme, mesures clés, chiffrées. */
 export type Perimetre = "all" | "cle" | "ch";
 export type Filtre = "toutes" | Famille;
-export type SousNeutre = "tout" | "s" | "j" | "r";
+export type SousNeutre = "tout" | "s" | "j" | "r" | "v";
 
 export interface Comptes {
   c: number;
@@ -18,6 +19,9 @@ export interface Comptes {
   s: number;
   j: number;
   r: number;
+  /** Pas de vote : le parti n'a aucun élu à l'Assemblée. Présent seulement quand il vaut plus de 0, pour que
+   *  les fichiers des programmes déjà publiés (et leurs attendus.json) restent identiques. */
+  v?: number;
 }
 
 export interface GroupeRef {
@@ -38,10 +42,14 @@ export interface ProgrammeResume {
   id: string;
   alias: string[];
   parti: string;
-  /** Groupe confronté à l'Assemblée ; null = parti sans groupe (affiché sans confrontation). */
+  /** Groupe confronté à l'Assemblée ; null = le parti n'a aucun élu à l'Assemblée : chaque mesure liste
+   *  ses scrutins, sans vote ni verdict (« Pas de vote. Pas de verdict. »). */
   groupe: GroupeRef | null;
-  /** AAAA-MM-JJ, ou AAAA-MM quand le document du parti ne donne que le mois. */
-  publieLe: string;
+  /** AAAA-MM-JJ, ou AAAA-MM quand le document du parti ne donne que le mois ; null = date non indiquée par le parti. */
+  publieLe: string | null;
+  /** Quand le parti n'indique aucune date (publieLe null) : première archive connue du document, AAAA-MM-JJ.
+   *  Affichée comme telle (« première archive connue »), jamais comme date de publication. */
+  premiereArchive?: string;
   mesures: number;
   chiffrees: number;
   base: BaseScrutins;
@@ -122,8 +130,9 @@ export interface Programme extends ProgrammeResume {
 /** Effet d'un scrutin sur le verdict de la mesure.
  *  c cohérent · t tension · j à juger · r position non représentative (3 votants ou moins) ·
  *  o abstention sur un texte de sens inverse d'un autre groupe (sans effet) ·
- *  x aucun votant du groupe sur un texte de sens inverse (sans effet). */
-export type Effet = "c" | "t" | "j" | "r" | "o" | "x";
+ *  x aucun votant du groupe sur un texte de sens inverse (sans effet) ·
+ *  v pas de vote : le parti n'a aucun élu à l'Assemblée (position « aucun », décomptes à 0, jamais affichés). */
+export type Effet = "c" | "t" | "j" | "r" | "o" | "x" | "v";
 
 export type PositionGroupe = "pour" | "contre" | "abstention" | "partage" | "aucun";
 

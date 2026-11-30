@@ -10,7 +10,7 @@ import type { Nav } from "../../nav";
 import type { LigneChiffree, MesureLegere, Programme, ScrutinConfronte, Statut } from "../../presidentielle/types";
 import { estCodeChiffrage, repartir } from "../../presidentielle/logique";
 import { domaine, getChapitreProgramme, getChiffrageProgramme, getProgramme } from "../../presidentielle/donnees";
-import { MOT_STATUT, PHRASE_TENSION, familleStatut, nombre, phraseVerdict, pluriel } from "../../presidentielle/libelles";
+import { MOT_STATUT, PHRASE_TENSION, familleStatut, nombre, phraseVerdict, pluriel, sensLibelle } from "../../presidentielle/libelles";
 import { useData } from "../../hooks/useData";
 import { ErreurChargement } from "../../components/ErreurChargement";
 import { Button } from "../../components/ui";
@@ -84,7 +84,8 @@ export function MesureScreen({ programme, mesure, nav }: { programme: string; me
   };
   const partager = () => {
     const texte = cible.type === "ligne" ? cible.ligne.libelle : cible.m.texte;
-    partagerLien("mesure", urlRubrique({ ecran: "mesure", programme: p.id, mesure }), `« ${texte} » : face aux votes du groupe ${groupe} à l'Assemblée.`, "Scrutoir · Présidentielle 2027");
+    const face = p.groupe ? `face aux votes du groupe ${groupe} à l'Assemblée` : "face aux scrutins de l'Assemblée";
+    partagerLien("mesure", urlRubrique({ ecran: "mesure", programme: p.id, mesure }), `« ${texte} » : ${face}.`, "Scrutoir · Présidentielle 2027");
   };
   const secondaires = cible.type === "ligne" ? cible.ligne.secondaires : [];
 
@@ -147,7 +148,7 @@ export function MesureScreen({ programme, mesure, nav }: { programme: string; me
               {statut === "t" && (
                 <Text style={[T.small, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{PHRASE_TENSION} Chaque vote est détaillé plus bas.</Text>
               )}
-              {(statut === "j" || statut === "s" || statut === "r") && (
+              {(statut === "j" || statut === "s" || statut === "r" || statut === "v") && (
                 <Text style={[T.small, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 19 }]}>Compté parmi les neutres.</Text>
               )}
               <LienMethode onPress={ouvrirMethode} />
@@ -197,6 +198,18 @@ export function MesureScreen({ programme, mesure, nav }: { programme: string; me
 
           {r.sansEffet.length > 0 && <TitreSection titre="Sans effet sur le verdict" n={r.sansEffet.length} />}
           {r.sansEffet.length > 0 && <ListeCompacte scrutins={r.sansEffet} nav={nav} />}
+
+          {/* Pas de vote (le parti n'a aucun élu) : les scrutins trouvés, par sens, sans vote ni verdict. */}
+          {(["meme", "inverse"] as const).map((sens) => {
+            const l = r.sansVote.filter((s) => s.sens === sens);
+            if (!l.length) return null;
+            return (
+              <View key={sens} style={{ gap: 12 }}>
+                <TitreSection titre={sensLibelle(sens)} n={l.length} />
+                <ListeCompacte scrutins={l} nav={nav} />
+              </View>
+            );
+          })}
 
           <View style={{ flexDirection: "row", marginTop: 8 }}>
             <Button label="Partager" variant="outline" size="sm" onPress={partager} iconLeft={<Feather name="share" size={ICON.sm} color={C.accent} />} />

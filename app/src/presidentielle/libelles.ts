@@ -20,8 +20,13 @@ export function dateLongue(iso: string | null | undefined): string {
   return `${j === 1 ? "1er" : j} ${MOIS[Number(m[2]) - 1] ?? ""} ${m[1]}`;
 }
 
-/** « Publié le 6 novembre 2026 », ou « Publié en juillet 2026 » quand le parti ne donne que le mois. */
-export function datePublication(iso: string | null | undefined): string {
+/** « Publié le 6 novembre 2026 », ou « Publié en juillet 2026 » quand le parti ne donne que le mois.
+ *  null : le parti n'indique aucune date. On le dit, sans en inventer, avec la première archive connue si on l'a. */
+export function datePublication(iso: string | null | undefined, premiereArchive?: string): string {
+  if (iso === null) {
+    const a = dateLongue(premiereArchive);
+    return a ? `Date de publication non indiquée par le parti · première archive connue le ${a}` : "Date de publication non indiquée par le parti";
+  }
   const d = dateLongue(iso);
   if (!d) return "";
   return /^\d{4}-\d{2}$/.test(iso ?? "") ? `Publié en ${d}` : `Publié le ${d}`;
@@ -45,8 +50,12 @@ export const MOT_STATUT: Record<Statut, string> = {
   s: "Sans scrutin public",
   j: "À juger",
   r: "Sans vote représentatif",
+  v: "Pas de vote",
   h: "Hors champ",
 };
+
+/** Le parti n'a aucun élu à l'Assemblée (ni député du parti, ni le candidat) : aucun vote à confronter. */
+export const PHRASE_SANS_ELU = "Le parti n’a aucun élu à l’Assemblée : pas de vote, pas de verdict.";
 
 /** Phrase d'explication des puces du neutre. */
 export const EXPLICATION_NEUTRE = {
@@ -54,6 +63,7 @@ export const EXPLICATION_NEUTRE = {
   s: "Aucun scrutin public de cette législature ne porte la mesure. Un silence n’est pas un désaccord.",
   j: "Le même sens se discute. Les faits sont là, le verdict revient au lecteur.",
   r: "Trois députés du groupe ou moins ont voté. Le vote est affiché, il ne vaut pas verdict.",
+  v: "Le parti n’a aucun élu à l’Assemblée : aucun vote à confronter, donc aucun verdict. Les scrutins trouvés restent listés.",
 } as const;
 
 export const PHRASE_TENSION = "Une tension est un écart à débattre, pas une contradiction.";
@@ -77,6 +87,7 @@ export function detailNeutre(k: Comptes): string {
       [k.s, "sans scrutin public"],
       [k.j, "à juger"],
       [k.r, "sans vote représentatif"],
+      [k.v ?? 0, "sans vote (aucun élu)"],
     ] as [number, string][]
   )
     .filter(([n]) => n > 0)
@@ -96,7 +107,7 @@ export function libelleScrutinsPublics(n: number): string {
 
 /** Méta sous une mesure dans une liste : « Tension · 3 scrutins publics ». */
 export function metaMesure(statut: Statut, nScrutins: number): string {
-  if ((statut === "c" || statut === "t" || statut === "j") && nScrutins > 0) return `${MOT_STATUT[statut]} · ${libelleScrutinsPublics(nScrutins)}`;
+  if ((statut === "c" || statut === "t" || statut === "j" || statut === "v") && nScrutins > 0) return `${MOT_STATUT[statut]} · ${libelleScrutinsPublics(nScrutins)}`;
   return MOT_STATUT[statut];
 }
 
@@ -136,6 +147,8 @@ export function phraseVerdict(statut: Statut, scrutins: Pick<ScrutinConfronte, "
   }
   if (statut === "j") return "Le même sens se discute. Voici les faits, sans verdict : à chacun de juger.";
   if (statut === "r") return "Trois députés du groupe ou moins ont voté. Le vote est affiché, il ne vaut pas verdict.";
+  if (statut === "v")
+    return `Pas de verdict : le parti n’a aucun élu à l’Assemblée. ${n === 1 ? "Le scrutin trouvé est listé" : `Les ${nombre(n)} scrutins trouvés sont listés`}, sans vote à ${n === 1 ? "lui" : "leur"} opposer.`;
   if (statut === "s") return "Aucun scrutin public de cette législature ne porte la mesure. Un silence n’est pas un désaccord.";
   return "Aucun vote de l’Assemblée ne peut porter cette mesure.";
 }
@@ -185,7 +198,8 @@ export const TEXTE_ALERTE = {
 } as const;
 
 /** Libellé d'un décompte pour lecteur d'écran. */
-export function decompteEnLettres(s: Pick<ScrutinConfronte, "pour" | "contre" | "abstention" | "votants">): string {
+export function decompteEnLettres(s: Pick<ScrutinConfronte, "pour" | "contre" | "abstention" | "votants"> & { effet?: Effet }): string {
+  if (s.effet === "v") return "Pas de vote : le parti n’a aucun élu à l’Assemblée";
   if (s.votants === 0) return "Aucun député du groupe n’a pris part au vote";
   return `Vote du groupe : ${nombre(s.pour)} pour, ${nombre(s.contre)} contre, ${nombre(s.abstention)} abstention${s.abstention > 1 ? "s" : ""}, ${nombre(s.votants)} ${pluriel(s.votants, "votant", "votants")}`;
 }
