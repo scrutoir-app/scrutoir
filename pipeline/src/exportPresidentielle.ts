@@ -40,8 +40,12 @@ export interface ConfigProgramme {
   enService: boolean;
   alias?: string[];
   parti: string;
+  /** null : le parti n'a aucun élu à l'Assemblée (verdicts « Pas de vote », scrutins sans vote). */
   groupe: { uid: string; abrev: string; libelle: string } | null;
-  publieLe: string;
+  /** null : date non indiquée par le parti (l'app le dit, sans inventer de date). */
+  publieLe: string | null;
+  /** Avec publieLe null seulement : première archive connue du document (AAAA-MM-JJ), dite comme telle. */
+  premiereArchive?: string;
   livre: { titre: string; url: string };
   chiffrage?: { titre: string; url: string; date: string } | null;
   /** Obligatoire : d'où viennent les montants, pourquoi ceux-là, données plus fraîches intégrées (27/11/2026). */
@@ -62,7 +66,9 @@ export function lireConfig(fichier = CONFIG): ConfigPresidentielle {
     if (!/^[a-z0-9-]+$/.test(p.id)) throw new Error(`Programme : id invalide « ${p.id} »`);
     if (ids.has(p.id)) throw new Error(`Programme en double : ${p.id}`);
     ids.add(p.id);
-    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(p.publieLe)) throw new Error(`${p.id} : publieLe invalide (AAAA-MM-JJ ou AAAA-MM)`);
+    if (p.publieLe !== null && !/^\d{4}-\d{2}(-\d{2})?$/.test(p.publieLe)) throw new Error(`${p.id} : publieLe invalide (AAAA-MM-JJ, AAAA-MM, ou null si le parti n'en indique pas)`);
+    if (p.premiereArchive !== undefined && (p.publieLe !== null || !/^\d{4}-\d{2}-\d{2}$/.test(p.premiereArchive)))
+      throw new Error(`${p.id} : premiereArchive (AAAA-MM-JJ) seulement quand publieLe vaut null`);
     if (typeof p.provenanceChiffrage !== "string" || !p.provenanceChiffrage.trim()) throw new Error(`${p.id} : provenanceChiffrage manquante (d'où viennent les montants)`);
     for (const m of p.misesAJour ?? []) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(m.date) || !m.texte?.trim()) throw new Error(`${p.id} : mise à jour invalide (date AAAA-MM-JJ et texte requis)`);
@@ -129,6 +135,7 @@ const FICHIERS_VERDICT: Record<string, Exclude<Statut, "h">> = {
   "a-juger.json": "j",
   "pas-de-vote-representatif.json": "r",
   "pas-de-scrutin-public.json": "s",
+  "pas-de-vote.json": "v", // parti sans élu à l'Assemblée ; fichier absent pour les autres programmes
 };
 const VERDICT_LIBELLE: Record<string, Exclude<Statut, "h">> = {
   "Cohérent": "c",
@@ -136,6 +143,7 @@ const VERDICT_LIBELLE: Record<string, Exclude<Statut, "h">> = {
   "À juger": "j",
   "Pas de vote représentatif": "r",
   "Pas de scrutin public": "s",
+  "Pas de vote": "v",
 };
 const EFFETS: Record<string, Effet> = {
   "cohérent": "c",
@@ -144,6 +152,7 @@ const EFFETS: Record<string, Effet> = {
   "non représentatif": "r",
   "neutre": "o",
   "non exprimé": "x",
+  "sans vote": "v",
 };
 const POSITIONS: Record<string, PositionGroupe> = {
   "pour": "pour",
@@ -176,6 +185,8 @@ const RAISON_A_JUGER = /^à juger \(arbitrage 10\) : /;
 
 // Avertissements (non bloquants) du dernier construireProgramme : cas à relire avant la mise en service.
 let AVERTISSEMENTS: string[] = [];
+// Programme en cours de construction sans groupe confronté (le parti n'a aucun élu) : scrutins sans vote.
+let SANS_ELU = false;
 const avertir = (m: string) => AVERTISSEMENTS.push(m);
 /** Mentions internes à la méthode, illisibles pour le public, dans un texte qui sera publié. */
 // « harmonise » visait le script harmonise.py : le mot « harmoniser » d'un écart n'est pas une mention interne.
@@ -184,7 +195,11 @@ const MENTION_INTERNE = /\bAnthony\b|\barbitrages? \d|cas de contrôle|\bharmoni
 /** Normalise un scrutin brut. Toute valeur inconnue fait échouer l'export (rien de perdu en silence). */
 function scrutin(id: string, b: ScrutinBrut, raisonForcee?: string, aJugerParNumero?: Record<string, string>): ScrutinConfronte {
   const ctx = `${id} / n° ${b.numero}`;
-  const v = b.vote_lfi
+  if (SANS_ELU !== (b.effet === "sans vote")) erreur(id, `${ctx} : effet « ${b.effet} » ${SANS_ELU ? "alors que le parti n'a aucun élu" : "alors que le programme a un groupe confronté"}`);
+  if (SANS_ELU && (b.vote_groupe || b.vote_lfi)) erreur(id, `${ctx} : un vote figure alors que le parti n'a aucun élu`);
+  const v = SANS_ELU
+    ? { position: "absent du scrutin", pour: 0, contre: 0, abstention: 0, votants: 0 }
+    : b.vote_lfi
     ? { position: b.vote_lfi.position, pour: b.vote_lfi.pour, contre: b.vote_lfi.contre, abstention: b.vote_lfi.abstention, votants: b.vote_lfi.votants_lfi }
     : b.vote_groupe;
   if (!v) erreur(id, `${ctx} : vote du groupe manquant`);
@@ -259,6 +274,7 @@ function verifierStatut(id: string, statut: Statut, scrutins: ScrutinConfronte[]
     : statut === "c" ? n("c") > 0 && n("t") === 0 && n("j") === 0
     : statut === "j" ? n("j") > 0 && n("t") === 0
     : statut === "r" ? scrutins.length > 0 && n("c") + n("t") + n("j") === 0
+    : statut === "v" ? scrutins.length > 0 && n("v") === scrutins.length
     : statut === "s" ? scrutins.length === 0
     : scrutins.length === 0;
   if (!ok) erreur(id, `statut « ${statut} » incohérent avec ses scrutins (${scrutins.map((s) => s.effet).join("") || "aucun"})`);
@@ -287,6 +303,7 @@ export interface Construit {
 export function construireProgramme(cfg: ConfigProgramme, dossier = path.join(DOSSIER_PROGRAMMES, cfg.dossier)): Construit {
   const id = cfg.id;
   AVERTISSEMENTS = [];
+  SANS_ELU = cfg.groupe === null;
   const mesures = lireJson<MesureBrute[]>(path.join(dossier, "mesures.json"));
   const classement = lireJson<ClassementBrut[]>(path.join(dossier, "classement.json"));
   const classe = new Map(classement.map((c) => [c.id, c]));
@@ -296,7 +313,9 @@ export function construireProgramme(cfg: ConfigProgramme, dossier = path.join(DO
   const statut = new Map<string, Statut>();
   const scrutinsDe = new Map<string, ScrutinConfronte[]>();
   for (const [fichier, st] of Object.entries(FICHIERS_VERDICT)) {
-    const lot = lireJson<VerdictBrut[]>(path.join(dossier, "verdicts", fichier));
+    const f = path.join(dossier, "verdicts", fichier);
+    if (st === "v" && !fs.existsSync(f)) continue; // seul un parti sans élu a des verdicts « Pas de vote »
+    const lot = lireJson<VerdictBrut[]>(f);
     for (const v of lot) {
       if (statut.has(v.id)) erreur(id, `${v.id} figure dans deux fichiers de verdict`);
       if (VERDICT_LIBELLE[v.verdict] !== st) erreur(id, `${v.id} : verdict « ${v.verdict} » dans ${fichier}`);
@@ -421,8 +440,8 @@ export function construireProgramme(cfg: ConfigProgramme, dossier = path.join(DO
     if (comptes[k] !== att[k]) ecarts.push(`${k} ${comptes[k]} au lieu de ${att[k]}`);
   if (att.chapitres != null && chapitres.length !== att.chapitres) ecarts.push(`chapitres ${chapitres.length} au lieu de ${att.chapitres}`);
   for (const p of ["all", "cle", "ch"] as const)
-    for (const k of ["c", "t", "s", "j", "r"] as const)
-      if (verdicts[p][k] !== att.verdicts[p][k]) ecarts.push(`${p}.${k} ${verdicts[p][k]} au lieu de ${att.verdicts[p][k]}`);
+    for (const k of ["c", "t", "s", "j", "r", "v"] as const)
+      if ((verdicts[p][k] ?? 0) !== (att.verdicts[p][k] ?? 0)) ecarts.push(`${p}.${k} ${verdicts[p][k] ?? 0} au lieu de ${att.verdicts[p][k] ?? 0}`);
   if (ecarts.length) erreur(id, `comptes faux : ${ecarts.join(", ")}`);
 
   const resume: ProgrammeResume = {
@@ -431,6 +450,7 @@ export function construireProgramme(cfg: ConfigProgramme, dossier = path.join(DO
     parti: cfg.parti,
     groupe: cfg.groupe,
     publieLe: cfg.publieLe,
+    ...(cfg.premiereArchive ? { premiereArchive: cfg.premiereArchive } : {}),
     mesures: comptes.mesures,
     chiffrees: comptes.chiffrees,
     base: cfg.base,
@@ -519,7 +539,7 @@ export function exporterPresidentielle({
     ecrire(`${p.id}/chiffrage.json`, c.chiffrage);
     publies.push({
       id: c.programme.id, alias: c.programme.alias, parti: c.programme.parti, groupe: c.programme.groupe,
-      publieLe: c.programme.publieLe, mesures: c.programme.mesures, chiffrees: c.programme.chiffrees, base: c.programme.base,
+      publieLe: c.programme.publieLe, ...(c.programme.premiereArchive ? { premiereArchive: c.programme.premiereArchive } : {}), mesures: c.programme.mesures, chiffrees: c.programme.chiffrees, base: c.programme.base,
     });
     log(`[presidentielle] ${p.id} : EN SERVICE${p.enService ? "" : " (forcé, aperçu)"} — ${c.programme.mesures} mesures, ${c.chapitres.length} chapitres.`);
     if (c.avertissements.length) log(`[presidentielle] ${p.id} : ${c.avertissements.length} cas à relire :\n  - ${c.avertissements.join("\n  - ")}`);

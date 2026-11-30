@@ -191,7 +191,8 @@ export function LigneScrutin({ s, nav, dernier }: { s: ScrutinConfronte; nav: Na
         <Text numberOfLines={3} style={[T.small, { fontFamily: F.semibold, color: C.text, lineHeight: 18 }]}>{intituleAffiche(s)}</Text>
         <Text style={[T.micro, { fontFamily: F.bold, color: C.textMuted }]}>{sensLibelle(s.sens)}</Text>
         <Alertes s={s} />
-        <BarreVoteGroupe s={s} />
+        {/* Pas de vote (aucun élu du parti) : aucune barre, le verdict de la mesure le dit déjà. */}
+        {s.effet !== "v" && <BarreVoteGroupe s={s} />}
         {!!sansEffet && <Text style={[T.micro, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 15 }]}>{sansEffet}</Text>}
       </View>
       <Feather name="chevron-right" size={18} color={C.textFaint} />
@@ -210,11 +211,13 @@ function LigneLot({ g, nav, dernier }: { g: GroupeScrutins; nav: Nav; dernier?: 
   const commun = g.communFin ? g.communFin[0].toUpperCase() + g.communFin.slice(1).replace(/\.\s*$/, "") + "." : null;
   const titre = titreLot(g.scrutins);
   const resume = `${sensLibelle(s0.sens)}, ${sortsDuLot(g.scrutins)}.`;
+  const sansVote = s0.effet === "v";
+  const groupeLu = sansVote ? "Pas de vote : le parti n’a aucun élu à l’Assemblée" : phraseGroupe(s0.position, g.scrutins.length);
   return (
     <View style={{ borderBottomWidth: dernier ? 0 : 1, borderBottomColor: C.border }}>
       <Pression
         onPress={() => setOuvert((o) => !o)}
-        accessibilityLabel={`${titre}. ${commun ?? ""} ${resume} ${phraseGroupe(s0.position, g.scrutins.length)}. ${ouvert ? "Replier" : "Déplier"} la liste.`}
+        accessibilityLabel={`${titre}. ${commun ?? ""} ${resume} ${groupeLu}. ${ouvert ? "Replier" : "Déplier"} la liste.`}
         accessibilityState={{ expanded: ouvert }}
         style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 14 }}
       >
@@ -224,8 +227,8 @@ function LigneLot({ g, nav, dernier }: { g: GroupeScrutins; nav: Nav; dernier?: 
             {commun ? `${commun} ` : ""}
             {resume}
           </Text>
-          <BarreVoteGroupe s={total} avecLegende={false} />
-          <Text style={[T.small, tnum, { fontFamily: F.bold, color: C.text }]}>{phraseGroupe(s0.position, g.scrutins.length)}</Text>
+          {!sansVote && <BarreVoteGroupe s={total} avecLegende={false} />}
+          {!sansVote && <Text style={[T.small, tnum, { fontFamily: F.bold, color: C.text }]}>{phraseGroupe(s0.position, g.scrutins.length)}</Text>}
           {!!phraseSansEffet(s0) && <Text style={[T.micro, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 15 }]}>{phraseSansEffet(s0)}</Text>}
         </View>
         <Feather name={ouvert ? "chevron-up" : "chevron-down"} size={18} color={C.textFaint} />

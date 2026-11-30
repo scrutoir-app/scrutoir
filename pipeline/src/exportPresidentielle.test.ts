@@ -202,6 +202,53 @@ test("configuration : provenance du chiffrage obligatoire, date au jour ou au mo
   assert.equal(lireConfig(f).programmes[0].publieLe, "2026-07");
 });
 
+test("parti sans élu (groupe null) : « Pas de vote », scrutins listés sans vote, date non indiquée", () => {
+  const r = tmp();
+  const { config, dossier } = jeuSynthetique(r, false);
+  const m = JSON.parse(fs.readFileSync(path.join(dossier, "mesures.json"), "utf8"));
+  const sansVote = (numero: number, sens = "même sens") => {
+    const { vote_lfi: _v, ...b } = scrutinBrut(numero, "sans vote");
+    return { ...b, sens };
+  };
+  const v = (x: unknown, verdict: string, scrutins: unknown[]) => ({ ...(x as object), verdict, constat: "", regle_recherche: [], n_trouves: 0, motif_confrontable: "", scrutins });
+  for (const f of ["coherent", "tension", "a-juger", "pas-de-vote-representatif"]) ecrire(path.join(dossier, "verdicts", `${f}.json`), []);
+  ecrire(path.join(dossier, "verdicts", "pas-de-vote.json"), [v(m[0], "Pas de vote", [sansVote(11), sansVote(12, "sens inverse")]), v(m[1], "Pas de vote", [sansVote(13)])]);
+  ecrire(path.join(dossier, "verdicts", "pas-de-scrutin-public.json"), [v(m[2], "Pas de scrutin public", [])]);
+  fs.rmSync(path.join(dossier, "fic-2027-chiffrees-2.json"));
+  ecrire(path.join(dossier, "attendus.json"), {
+    mesures: 4, confrontables: 3, horsChamp: 1, cles: 1, clesConfrontables: 1, chiffrees: 0, chapitres: 2,
+    verdicts: { all: { c: 0, t: 0, s: 1, j: 0, r: 0, v: 2 }, cle: { c: 0, t: 0, s: 0, j: 0, r: 0, v: 1 }, ch: { c: 0, t: 0, s: 0, j: 0, r: 0 } },
+  });
+  const cfg = { ...CFG, enService: true, groupe: null, publieLe: null, chiffrage: null };
+  ecrire(config, { programmes: [cfg] });
+  const sortie = path.join(r, "out");
+  exporterPresidentielle({ sortie, config, dossierProgrammes: r, log: silence });
+  const base = path.join(sortie, "presidentielle", "fic-2027");
+  const p = JSON.parse(fs.readFileSync(path.join(base, "programme.json"), "utf8")) as Programme;
+  assert.equal(p.groupe, null);
+  assert.equal(p.publieLe, null);
+  assert.deepEqual(p.verdicts.all, { c: 0, t: 0, s: 1, j: 0, r: 0, v: 2 });
+  assert.deepEqual(p.verdicts.ch, { c: 0, t: 0, s: 0, j: 0, r: 0 }, "aucun « v » quand il vaut 0");
+  assert.deepEqual(p.listeMesures.map((x) => x.statut), ["v", "v", "s", "h"]);
+  const ch = JSON.parse(fs.readFileSync(path.join(base, "chapitre", "p1c1.json"), "utf8")) as ChapitreDetail;
+  const sc = ch.mesures[0].scrutins;
+  assert.deepEqual(sc.map((x) => [x.effet, x.position, x.votants, x.sens]), [["v", "aucun", 0, "meme"], ["v", "aucun", 0, "inverse"]]);
+  // Un vote dans les données d'un parti sans élu, ou un « sans vote » dans un programme avec groupe : refusés.
+  const avecVote = { ...sansVote(11), vote_lfi: { position: "pour", pour: 1, contre: 0, abstention: 0, votants_lfi: 1 } };
+  ecrire(path.join(dossier, "verdicts", "pas-de-vote.json"), [v(m[0], "Pas de vote", [avecVote]), v(m[1], "Pas de vote", [sansVote(13)])]);
+  assert.throws(() => construireProgramme(cfg as ConfigProgramme, dossier), /aucun élu/);
+  ecrire(path.join(dossier, "verdicts", "pas-de-vote.json"), [v(m[0], "Pas de vote", [sansVote(11)]), v(m[1], "Pas de vote", [sansVote(13)])]);
+  assert.throws(() => construireProgramme({ ...cfg, groupe: CFG.groupe } as ConfigProgramme, dossier), /groupe confronté/);
+  // Date : null accepté (le parti n'en indique pas), texte libre toujours refusé.
+  const f = path.join(r, "cfg.json");
+  ecrire(f, { programmes: [{ ...CFG, publieLe: null }] });
+  assert.equal(lireConfig(f).programmes[0].publieLe, null);
+  ecrire(f, { programmes: [{ ...CFG, publieLe: null, premiereArchive: "2026-11-20" }] });
+  assert.equal(lireConfig(f).programmes[0].premiereArchive, "2026-11-20");
+  ecrire(f, { programmes: [{ ...CFG, premiereArchive: "2026-11-20" }] });
+  assert.throws(() => lireConfig(f), /premiereArchive/, "une archive ne remplace pas une date donnée par le parti");
+});
+
 test("vigilances des deux calculs (groupe, parti) et de l'arbitrage 5 par parti : reconnues", () => {
   const r = tmp();
   const { config, dossier } = jeuSynthetique(r, true);
@@ -288,10 +335,13 @@ for (const p of lireConfig(CONFIG).programmes) {
     // Recompte indépendant depuis les mesures exportées.
     assert.deepEqual(comptesDe(prog.listeMesures.map((m) => m.statut)), att.verdicts.all);
     assert.equal(confrontables(prog.verdicts.all) + prog.comptes.horsChamp, prog.comptes.mesures);
-    // Un fichier par chapitre, + programme.json + chiffrage.json.
+    // Un fichier par chapitre, + programme.json + chiffrage.json, dans le dossier du programme ; plus index.json.
+    // On ne compte que CE programme : les autres programmes en service sont exportés à côté (sinon, dès
+    // que deux programmes sont en service, chacun compte les fichiers de l'autre et la CI bloque le déploiement).
     assert.equal(fs.readdirSync(path.join(base, "chapitre")).length, prog.chapitres.length);
-    const n = fs.readdirSync(path.join(sortie, "presidentielle"), { recursive: true }).map(String).filter((f) => f.endsWith(".json")).length;
-    assert.equal(n, prog.chapitres.length + 3);
+    const n = fs.readdirSync(base, { recursive: true }).map(String).filter((f) => f.endsWith(".json")).length;
+    assert.equal(n, prog.chapitres.length + 2);
+    assert.ok(fs.existsSync(path.join(sortie, "presidentielle", "index.json")));
     // La construction directe donne le même résultat.
     assert.deepEqual(construireProgramme(p, dossier).programme.verdicts, att.verdicts);
   });

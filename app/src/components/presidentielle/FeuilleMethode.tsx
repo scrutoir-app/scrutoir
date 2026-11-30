@@ -71,11 +71,12 @@ export function ContenuMethode({ chiffres, base }: { chiffres: ChiffresMethode |
         <Kicker>Ce qu’on en conclut</Kicker>
         <Verdict famille="c" titre="Cohérent" texte="Les votes du groupe vont dans le sens de la mesure." />
         <Verdict famille="t" titre="Tension" texte="Au moins un vote du groupe s’écarte de la mesure." />
-        <Verdict famille="n" titre="Neutre" texte="Aucun verdict n’est donné, pour l’une de ces trois raisons :" />
+        <Verdict famille="n" titre="Neutre" texte="Aucun verdict n’est donné, pour l’une de ces quatre raisons :" />
         <View style={{ gap: 8, paddingLeft: 36 }}>
           <Para><Text style={{ fontFamily: F.extra }}>Sans scrutin public.</Text> Aucun scrutin de la législature ne porte la mesure. Un silence n’est pas un désaccord.</Para>
           <Para><Text style={{ fontFamily: F.extra }}>À juger.</Text> Le même sens se discute. On donne les faits, le verdict revient au lecteur.</Para>
           <Para><Text style={{ fontFamily: F.extra }}>Sans vote représentatif.</Text> Trois députés du groupe ou moins ont voté. Le vote est affiché, il ne vaut pas verdict.</Para>
+          <Para><Text style={{ fontFamily: F.extra }}>Pas de vote.</Text> Le parti n’a aucun élu à l’Assemblée : aucun vote à confronter, donc aucun verdict. Ce n’est pas une absence au vote. Les scrutins qui portent la mesure, ou son inverse, restent listés.</Para>
         </View>
       </Carte>
 

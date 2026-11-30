@@ -8,6 +8,25 @@ La version est affichée en bas de l'écran **Infos** de l'app (à citer avec le
 > `sw.js` : la nouvelle version change le service worker, ce qui affiche le bandeau
 > « Mise à jour disponible » aux visiteurs déjà venus.
 
+## 1.47.0 — 2026-11-30
+**Présidentielle 2027 : un parti sans élu à l'Assemblée s'affiche, et on le dit. Le programme de Dominique de Villepin est déclaré, en attente de mise en service.**
+- **Rubrique Présidentielle (toujours hors service pour ce programme).** « Réussir à nouveau » (La France humaniste) est déclaré dans `pipeline/programmes/presidentielle.json` avec `enService: false` et sans groupe confronté. Aucune donnée n'est publiée avant sa mise en service.
+- **Nouveau statut « Pas de vote ».** Le parti n'a aucun élu à l'Assemblée (ni député du parti, ni le candidat), donc aucun vote à confronter.
+  - Chaque mesure confrontable dit « Pas de vote. Pas de verdict. ».
+  - Les scrutins trouvés restent listés sous la mesure, rangés par sens (même sens, sens inverse), sans barre de vote. Ce n'est pas compté comme une absence au vote.
+  - Le statut est compté parmi les neutres, avec sa puce de filtre, sa branche du tamis et un paragraphe dans « Comment on compare ».
+- **Page Présidentielle.** La carte d'un programme sans élu n'est plus grisée : elle s'ouvre. Sa ligne dit « Aucun élu à l'Assemblée : pas de vote, pas de verdict ».
+- **Page du programme.**
+  - Le titre devient « Promis face aux scrutins de l'Assemblée ».
+  - Une phrase explique l'absence de vote.
+  - « Le parti ne désigne aucune mesure clé dans son programme » quand c'est le cas.
+- **Date de publication facultative.** Quand le parti n'en indique aucune, l'app le dit, avec la première archive connue du document : « Date de publication non indiquée par le parti · première archive connue le … ». Elle n'invente pas de date. Le rangement des programmes utilise cette archive.
+- **Export.**
+  - Fichier de verdicts `pas-de-vote.json` (statut « v »).
+  - Contrôles bloquants : un vote présent pour un parti sans élu, ou un « sans vote » pour un programme qui a un groupe, font échouer l'export.
+  - Les programmes déjà publiés produisent les mêmes fichiers qu'avant : la clé « v » n'est écrite que si elle vaut plus de 0.
+- **Test.** Le test « données réelles » ne compte plus que les fichiers du programme testé, comme dans la PR du correctif à merger avant l'activation du 4/12.
+
 ## 1.46.0 — 2026-11-27
 **Accueil allégé : six blocs, la carte Présidentielle 2027 entière dans le premier écran.**
 - Maquette Présidentielle validée le 14/11/2026 (accueil à 6 blocs), version « tuiles chiffrées » validée le 27/11/2026.

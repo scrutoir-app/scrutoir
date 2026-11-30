@@ -16,7 +16,7 @@ import { Chargement, LienMethode, MARGE, useRenvoiAccueil } from "./commun";
 export function ligneProgramme(p: ProgrammeResume): string {
   const chiffrees = p.chiffrees > 0 ? `dont ${nombre(p.chiffrees)} ${pluriel(p.chiffrees, "chiffrée", "chiffrées")} par le parti` : "aucune mesure chiffrée par le parti";
   const mesures = `${nombre(p.mesures)} ${pluriel(p.mesures, "mesure", "mesures")}, ${chiffrees}`;
-  return p.groupe ? `Face au groupe ${p.groupe.abrev} · ${mesures}` : `Sans groupe à l’Assemblée, affiché sans confrontation · ${mesures}`;
+  return p.groupe ? `Face au groupe ${p.groupe.abrev} · ${mesures}` : `Aucun élu à l’Assemblée : pas de vote, pas de verdict · ${mesures}`;
 }
 
 export function HubScreen({ nav }: { nav: Nav }) {
@@ -36,7 +36,7 @@ export function HubScreen({ nav }: { nav: Nav }) {
           <View style={{ gap: 6 }}>
             <Text accessibilityRole="header" style={[T.title, { color: C.text }]}>Présidentielle 2027</Text>
             <Text style={[T.small, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>
-              Les programmes dans l’ordre de leur sortie, le plus récent en haut. Chaque mesure face aux votes du groupe du même parti à l’Assemblée.
+              Les programmes dans l’ordre de leur sortie, le plus récent en haut. Chaque mesure face aux votes du groupe du même parti à l’Assemblée, quand il en a un.
             </Text>
             <LienMethode onPress={ouvrirMethode} />
           </View>
@@ -44,18 +44,17 @@ export function HubScreen({ nav }: { nav: Nav }) {
           {programmes.map((p) => (
             <Pression
               key={p.id}
-              disabled={!p.groupe}
               onPress={() => nav.push({ name: "programme", programme: p.id })}
               accessibilityRole="button"
-              accessibilityLabel={`${p.parti}, ${datePublication(p.publieLe).toLowerCase()}. ${ligneProgramme(p)}`}
+              accessibilityLabel={`${p.parti}, ${datePublication(p.publieLe, p.premiereArchive).toLowerCase()}. ${ligneProgramme(p)}`}
               style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 14, backgroundColor: C.surface, borderRadius: RADIUS.md }}
             >
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                <Kicker style={tnum}>{datePublication(p.publieLe)}</Kicker>
+                <Kicker style={tnum}>{datePublication(p.publieLe, p.premiereArchive)}</Kicker>
                 <Text style={[T.callout, { fontFamily: F.extra, color: C.text }]}>{p.parti}</Text>
                 <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>{ligneProgramme(p)}</Text>
               </View>
-              {!!p.groupe && <Feather name="chevron-right" size={18} color={C.textFaint} />}
+              <Feather name="chevron-right" size={18} color={C.textFaint} />
             </Pression>
           ))}
           <View style={{ padding: 14, borderWidth: 1.5, borderStyle: "dashed", borderColor: C.borderStrong, borderRadius: RADIUS.md }}>
@@ -64,7 +63,7 @@ export function HubScreen({ nav }: { nav: Nav }) {
             </Text>
           </View>
           <Text style={[T.micro, { color: C.textFaint, lineHeight: 15 }]}>
-            Un programme dont le parti n’a pas de groupe à l’Assemblée est affiché sans confrontation : aucun vote à lui opposer.
+            Un parti qui n’a aucun élu à l’Assemblée n’a aucun vote à confronter : chaque mesure dit « Pas de vote. Pas de verdict. », avec les scrutins trouvés.
           </Text>
         </Entree>
       </ScrollView>

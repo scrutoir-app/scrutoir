@@ -12,7 +12,7 @@ export function indexValide(x: unknown): IndexPresidentielle {
   const o = x as IndexPresidentielle | null;
   if (!o || typeof o !== "object" || !Array.isArray(o.programmes)) return INDEX_VIDE;
   const programmes = o.programmes.filter(
-    (p) => p && typeof p.id === "string" && /^[a-z0-9-]+$/.test(p.id) && typeof p.publieLe === "string" && Array.isArray(p.alias),
+    (p) => p && typeof p.id === "string" && /^[a-z0-9-]+$/.test(p.id) && (typeof p.publieLe === "string" || p.publieLe === null) && Array.isArray(p.alias),
   );
   return { generatedAt: typeof o.generatedAt === "string" ? o.generatedAt : "", programmes };
 }
@@ -29,12 +29,13 @@ export function familleDe(s: Statut): Famille | null {
 
 export function comptesDe(statuts: Iterable<Statut>): Comptes {
   const k = { ...COMPTES_VIDES };
-  for (const s of statuts) if (s !== "h") k[s]++;
+  for (const s of statuts) if (s !== "h") k[s] = (k[s] ?? 0) + 1;
   return k;
 }
 
-export const neutres = (k: Comptes) => k.s + k.j + k.r;
-export const confrontables = (k: Comptes) => k.c + k.t + k.s + k.j + k.r;
+// « v » manque dans les fichiers écrits avant le 30/11/2026 : compté 0.
+export const neutres = (k: Comptes) => k.s + k.j + k.r + (k.v ?? 0);
+export const confrontables = (k: Comptes) => k.c + k.t + neutres(k);
 
 /** Le statut passe-t-il le filtre (et la puce de sous-cas du neutre) ? */
 export function correspond(s: Statut, filtre: Filtre, sous: SousNeutre = "tout"): boolean {
@@ -56,9 +57,12 @@ export function mesuresDuChapitre(p: Programme, chapitre: string): MesureLegere[
   return p.listeMesures.filter((m) => m.chapitre === chapitre);
 }
 
-/** Les programmes du plus récent au plus ancien (date de publication), puis par id. */
+/** Les programmes du plus récent au plus ancien (date de publication), puis par id. Une date non indiquée
+ *  par le parti passe après les dates connues. */
 export function ordonnerProgrammes(programmes: ProgrammeResume[]): ProgrammeResume[] {
-  return [...programmes].sort((a, b) => (a.publieLe === b.publieLe ? a.id.localeCompare(b.id) : a.publieLe < b.publieLe ? 1 : -1));
+  // Sans date du parti : la première archive connue sert à ranger (elle n'est jamais affichée comme date de publication).
+  const cle = (p: ProgrammeResume) => p.publieLe ?? p.premiereArchive ?? "";
+  return [...programmes].sort((a, b) => (cle(a) === cle(b) ? a.id.localeCompare(b.id) : cle(a) < cle(b) ? 1 : -1));
 }
 
 /** La rubrique est-elle visible ? Seulement si au moins un programme est en service. */
@@ -151,6 +155,7 @@ export interface RepartitionScrutins {
   aJuger: ScrutinConfronte[]; // effet j : faits, sans verdict
   sens: ScrutinConfronte[]; // effet c : vont dans son sens (liste compacte)
   sansEffet: ScrutinConfronte[]; // r, o, x : affichés, sans effet sur le verdict
+  sansVote: ScrutinConfronte[]; // v : le parti n'a aucun élu, scrutins listés sans vote ni verdict
 }
 
 /** Date décroissante, puis numéro décroissant. Aucun autre ordre, aucun lien entre scrutins. */
@@ -165,6 +170,7 @@ export function repartir(scrutins: ScrutinConfronte[]): RepartitionScrutins {
     aJuger: t.filter((s) => s.effet === "j"),
     sens: t.filter((s) => s.effet === "c"),
     sansEffet: t.filter((s) => s.effet === "r" || s.effet === "o" || s.effet === "x"),
+    sansVote: t.filter((s) => s.effet === "v"),
   };
 }
 
