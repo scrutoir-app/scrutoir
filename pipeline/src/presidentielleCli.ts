@@ -1,6 +1,7 @@
 /**
  * Rubrique Présidentielle 2027 : aperçu privé, mise en service, retour arrière. Depuis le Mac,
- * JAMAIS en CI (refuse si CI est posé).
+ * JAMAIS en CI (refuse si CI est posé), sauf la mise en service lancée par le workflow
+ * .github/workflows/activer-programme.yml (PRESIDENTIELLE_ACTIVATION_CI=1).
  *
  *   npm run presidentielle:apercu -- <id>      export forcé + build + déploiement sur une branche
  *                                              d'aperçu au nom aléatoire (gardé dans le dossier non
@@ -10,6 +11,17 @@
  *                                              true → commit + push main → refresh.yml → vérif. prod.
  *   npm run presidentielle:desactiver -- <id>  enService false → commit + push → refresh.yml → vérif.
  *   npm run presidentielle:verifier -- <id>    contrôle à blanc des prérequis (ne modifie rien).
+ *   npm run presidentielle:activer -- <id> --a-blanc
+ *                                              prérequis + export d'essai + liste des fichiers qui seraient
+ *                                              commités ; ni commit, ni push, ni refresh.
+ *
+ * Mise en service sans le Mac (workflow activer-programme.yml) : le dépôt est public, les fichiers
+ * d'analyse voyagent donc chiffrés dans programmes/<dossier>.scelle (voir presidentielleScelle.ts).
+ *   npm run presidentielle:sceller -- <id>             (Mac) prérequis → scellé ; clé gardée dans
+ *                                                      programmes/<dossier>/.cle-scelle et posée, à sa
+ *                                                      création, dans le secret GitHub PRESIDENTIELLE_CLE.
+ *   npm run presidentielle:sceller -- <id> --verifier  (Mac) le scellé correspond-il aux fichiers du disque ?
+ *   npm run presidentielle:desceller -- <id>           (CI) clé dans PRESIDENTIELLE_CLE → fichiers du programme.
  *
  * Zéro coût : Cloudflare Pages (offre gratuite) et GitHub Actions (dépôt public), rien d'autre.
  */
@@ -20,6 +32,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { CONFIG, DOSSIER_PROGRAMMES, construireProgramme, exporterPresidentielle, lireConfig, type ConfigProgramme } from "./exportPresidentielle";
+import { desceller, ecarts, empreinte, lireCle, nouvelleCle, sceller } from "./presidentielleScelle";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(__dirname, "../..");
@@ -52,6 +65,21 @@ function lancer(cmd: string, args: string[], opts: { cwd?: string; env?: Record<
   if (r.status !== 0) throw new Error(`échec de : ${cmd} ${args.join(" ")}`);
 }
 const lire = (cmd: string, args: string[], cwd = RACINE) => execFileSync(cmd, args, { cwd, encoding: "utf8" }).trim();
+/** Comme lancer, avec un texte sur l'entrée standard (jamais affiché : sert à passer un secret). */
+function lancerAvecEntree(cmd: string, args: string[], entree: string) {
+  console.log(`\n$ ${cmd} ${args.join(" ")} (valeur sur l'entrée standard)`);
+  const r = spawnSync(cmd, args, { input: entree, stdio: ["pipe", "inherit", "inherit"], cwd: RACINE });
+  if (r.status !== 0) throw new Error(`échec de : ${cmd} ${args.join(" ")}`);
+}
+/** Sorties du workflow activer-programme.yml (sans effet hors GitHub Actions). Le résumé va aussi
+ *  dans RUNNER_TEMP, d'où l'étape « Prévenir » le reprend dans l'issue (.github/scripts/avis-activation.cjs). */
+const sortieCi = (cle: string, valeur: string) => {
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${cle}=${valeur}\n`);
+};
+const resumeCi = (markdown: string) => {
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n\n`);
+  if (process.env.RUNNER_TEMP) fs.appendFileSync(path.join(process.env.RUNNER_TEMP, "presidentielle-resume.md"), `${markdown}\n\n`);
+};
 const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const duree = (ms: number) => `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s`;
 
@@ -203,14 +231,19 @@ export async function verifierPrerequis(p: ConfigProgramme): Promise<string[]> {
 // ---------------------------------------------------------------------------------------------
 // Mise en service / retour arrière
 
-function fichiersEntree(p: ConfigProgramme): string[] {
+/** Fichiers d'entrée de l'export, relatifs au dossier du programme : ce que la mise en service publie. */
+function entrees(p: ConfigProgramme): string[] {
   const d = path.join(DOSSIER_PROGRAMMES, p.dossier);
-  const rel = (f: string) => path.relative(RACINE, path.join(d, f));
-  const out = ["mesures.json", "classement.json", "attendus.json"].map(rel);
-  for (const f of fs.readdirSync(path.join(d, "verdicts")).filter((f) => f.endsWith(".json"))) out.push(rel(`verdicts/${f}`));
-  for (const f of fs.readdirSync(d).filter((f) => /-chiffrees-\d+\.json$/.test(f))) out.push(rel(f));
-  if (fs.existsSync(path.join(d, "methode/a_juger.json"))) out.push(rel("methode/a_juger.json"));
+  const out = ["mesures.json", "classement.json", "attendus.json"];
+  for (const f of fs.readdirSync(path.join(d, "verdicts")).filter((f) => f.endsWith(".json"))) out.push(`verdicts/${f}`);
+  for (const f of fs.readdirSync(d).filter((f) => /-chiffrees-\d+\.json$/.test(f))) out.push(f);
+  if (fs.existsSync(path.join(d, "methode/a_juger.json"))) out.push("methode/a_juger.json");
   return out;
+}
+
+/** Les mêmes, relatifs à la racine du dépôt (pour git add -f). */
+function fichiersEntree(p: ConfigProgramme): string[] {
+  return entrees(p).map((f) => path.relative(RACINE, path.join(DOSSIER_PROGRAMMES, p.dossier, f)));
 }
 
 function verifierGit() {
@@ -242,24 +275,71 @@ async function json(url: string): Promise<{ status: number; data: any }> {
   return { status: r.status, data: r.ok ? await r.json() : null };
 }
 
-async function activer(id: string) {
-  if (process.env.CI) throw new Error("presidentielle:activer se lance depuis le Mac, jamais en CI.");
+async function activer(id: string, options: Set<string>) {
+  const ci = process.env.PRESIDENTIELLE_ACTIVATION_CI === "1";
+  if (process.env.CI && !ci) throw new Error("presidentielle:activer se lance depuis le Mac, jamais en CI (sauf le workflow activer-programme.yml).");
+  const aBlanc = options.has("--a-blanc");
   const debut = Date.now();
   const p = programme(id);
-  if (p.enService) throw new Error(`${id} est déjà en service.`);
-  verifierGit();
+  if (p.enService) {
+    // Workflow relancé (rattrapage, double déclenchement) : le programme est déjà en ligne, rien à faire.
+    if (ci) {
+      console.log(`${id} est déjà en service : rien à faire.`);
+      sortieCi("etat", "deja-en-service");
+      resumeCi(`ℹ️ **${id}** était déjà en service : rien n'a été fait.`);
+      return;
+    }
+    throw new Error(`${id} est déjà en service.`);
+  }
+  if (!aBlanc) verifierGit();
+  else
+    try {
+      verifierGit();
+    } catch (e) {
+      console.log(`(à blanc) contrôle git qui bloquerait une vraie mise en service : ${(e as Error).message}`);
+    }
   const manques = await verifierPrerequis(p);
   if (manques.length) {
     console.error(`\n❌ Mise en service de ${id} BLOQUÉE (${manques.length}) :\n  - ${manques.join("\n  - ")}`);
+    sortieCi("etat", "bloquee");
+    resumeCi(`❌ Mise en service de **${id}** bloquée (${manques.length}) :\n\n${manques.map((m) => `- ${m}`).join("\n")}`);
     process.exit(1);
   }
   console.log(`✅ Prérequis de ${id} remplis.`);
-  ecrireEnService(id, true);
   const fichiers = fichiersEntree(p);
+  const scelle = path.relative(RACINE, cheminScelle(p));
+  const scelleSuivi = lire("git", ["ls-files", scelle]) !== "";
+  if (aBlanc) {
+    // Export d'essai dans un dossier jetable : les comptes (attendus.json) et l'absence de montant
+    // sont contrôlés comme au refresh. app/public/data n'est pas touché.
+    const sortie = fs.mkdtempSync(path.join(os.tmpdir(), "presidentielle-a-blanc-"));
+    try {
+      const r = exporterPresidentielle({ sortie, forcer: [id], log: () => {} });
+      if (!r.enService.includes(id)) throw new Error(`export d'essai : ${id} absent des programmes exportés`);
+      console.log(`✅ Export d'essai : ${r.fichiers.length} fichiers, ${r.enService.length} programme(s) (${r.enService.join(", ")}).`);
+    } finally {
+      fs.rmSync(sortie, { recursive: true, force: true });
+    }
+    console.log("\nFichiers qu'une vraie mise en service commiterait :");
+    lancer("git", ["add", "--dry-run", path.relative(RACINE, CONFIG)]);
+    lancer("git", ["add", "--dry-run", "-f", ...fichiers]);
+    if (scelleSuivi) lancer("git", ["rm", "--dry-run", "-q", scelle]);
+    console.log(`\n✅ À blanc : ${id} peut être mis en service (${fichiers.length} fichiers d'entrée). Rien n'a été commité, poussé ni déployé.`);
+    sortieCi("etat", "a-blanc-ok");
+    resumeCi(`✅ À blanc : **${id}** peut être mis en service (prérequis remplis, export d'essai conforme à attendus.json, ${fichiers.length} fichiers d'entrée). Rien n'a été commité, poussé ni déployé.`);
+    return;
+  }
+  ecrireEnService(id, true);
   lancer("git", ["add", path.relative(RACINE, CONFIG)]);
   lancer("git", ["add", "-f", ...fichiers]);
+  // Le scellé ne sert plus : les fichiers sont désormais en clair dans le dépôt.
+  if (scelleSuivi) lancer("git", ["rm", "-q", scelle]);
   lancer("git", ["commit", "-m", `Présidentielle 2027 : mise en service du programme ${id}`]);
   lancer("git", ["push", "origin", "main"]);
+  // À partir d'ici les fichiers sont publics dans le dépôt : un échec ne se rattrape plus par un nouvel
+  // essai (déjà en service), mais en relançant refresh.yml.
+  sortieCi("etat", "pousse");
+  resumeCi(`Commit ${lire("git", ["rev-parse", "--short", "HEAD"])} (mise en service de **${id}**) poussé sur main.`);
   await lancerRefresh();
 
   // Vérification en production.
@@ -282,18 +362,26 @@ async function activer(id: string) {
   if (!js.includes("presidentielle_open")) erreurs.push("le bundle de scrutoir.fr ne contient pas la rubrique (version déployée ?)");
   if (erreurs.length) {
     console.error(`\n⚠️ Vérification en production incomplète :\n  - ${erreurs.join("\n  - ")}\n  Retour arrière : npm run presidentielle:desactiver -- ${id}`);
+    sortieCi("etat", "verification-incomplete");
+    resumeCi(`⚠️ **${id}** a été poussé et le refresh a tourné, mais la vérification en production est incomplète :\n\n${erreurs.map((e) => `- ${e}`).join("\n")}\n\nRetour arrière (depuis le Mac) : \`npm run presidentielle:desactiver -- ${id}\``);
     process.exit(1);
   }
-  console.log(`\n✅ ${id} EN SERVICE en ${duree(Date.now() - debut)}. Données et comptes vérifiés en production.`);
+  const heure = new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
+  console.log(`\n✅ ${id} EN SERVICE en ${duree(Date.now() - debut)} (${heure}, heure de Paris). Données et comptes vérifiés en production.`);
   console.log("   À contrôler à l'œil (le script ne lance pas de navigateur) : la carte d'accueil, puis le lien du programme.");
-  console.log("\nLiens pour Instagram :");
-  console.log(`   Bio                          : ${APP_PROD}/?open=presidentielle`);
-  console.log(`   Carrousel « confrontation »  : ${APP_PROD}/?open=programme:${id}`);
+  const liens = [
+    `Bio : ${APP_PROD}/?open=presidentielle`,
+    `Carrousel « confrontation » : ${APP_PROD}/?open=programme:${id}`,
+  ];
   const lignes = (prog.data?.listeChiffrees ?? []) as { code: string; libelle: string }[];
   if (lignes.length) {
-    console.log(`   Carrousel « chiffrage »      : ${APP_PROD}/?open=programme:${id} (puis « Chiffrées par le parti »), ou ligne par ligne :`);
-    for (const l of lignes) console.log(`     ${l.code}  ${APP_PROD}/?open=mesure:${id}.${l.code}   ${l.libelle}`);
+    liens.push(`Carrousel « chiffrage » : ${APP_PROD}/?open=programme:${id} (puis « Chiffrées par le parti »), ou ligne par ligne :`);
+    for (const l of lignes) liens.push(`  ${l.code} ${APP_PROD}/?open=mesure:${id}.${l.code} (${l.libelle})`);
   }
+  console.log("\nLiens pour Instagram :");
+  for (const l of liens) console.log(`   ${l}`);
+  sortieCi("etat", "en-service");
+  resumeCi(`✅ **${id} EN SERVICE** à ${heure} (heure de Paris), en ${duree(Date.now() - debut)}. Données et comptes vérifiés en production.\n\nÀ contrôler à l'œil : la carte d'accueil, puis le lien du programme.\n\nLiens pour Instagram :\n\n${liens.map((l) => (l.startsWith("  ") ? `  - ${l.trim()}` : `- ${l}`)).join("\n")}`);
 }
 
 async function desactiver(id: string) {
@@ -317,6 +405,90 @@ async function desactiver(id: string) {
   console.log("   Les fichiers d'entrée restent dans l'historique git (le dépôt est public).");
 }
 
+// ---------------------------------------------------------------------------------------------
+// Scellé : données d'un programme dormant, chiffrées pour la mise en service sur GitHub Actions
+
+const CLE_LOCALE = ".cle-scelle";
+const SECRET_CLE = "PRESIDENTIELLE_CLE";
+const cheminScelle = (p: ConfigProgramme) => path.join(DOSSIER_PROGRAMMES, `${p.dossier}.scelle`);
+/** Ce que le scellé emporte : les entrées de l'export + de quoi contrôler les prérequis en CI. */
+const aSceller = (p: ConfigProgramme) => [...entrees(p), "PREREQUIS.md", "prerequis.json"];
+const lireDisque = (dossier: string, rels: string[]) =>
+  Object.fromEntries(rels.map((r) => [r, fs.existsSync(path.join(dossier, r)) ? fs.readFileSync(path.join(dossier, r)) : undefined]));
+
+/** (Mac) Scelle les fichiers du programme ; pose la clé dans le secret GitHub à sa création. */
+async function scellerProgramme(id: string, options: Set<string>) {
+  if (process.env.CI) throw new Error("presidentielle:sceller se lance depuis le Mac, jamais en CI.");
+  const p = programme(id);
+  if (p.enService) throw new Error(`${id} est déjà en service : ses fichiers sont dans git, rien à sceller.`);
+  const dossier = path.join(DOSSIER_PROGRAMMES, p.dossier);
+  if (!fs.existsSync(path.join(dossier, "mesures.json"))) throw new Error(`${dossier} : données du programme introuvables.`);
+  const fScelle = cheminScelle(p);
+  const fCle = path.join(dossier, CLE_LOCALE);
+  const rels = aSceller(p);
+
+  if (options.has("--verifier")) {
+    if (!fs.existsSync(fScelle)) throw new Error(`${path.relative(RACINE, fScelle)} introuvable : rien de scellé.`);
+    if (!fs.existsSync(fCle)) throw new Error(`${path.relative(RACINE, fCle)} introuvable : clé du scellé absente de ce Mac.`);
+    const o = desceller(id, fs.readFileSync(fScelle), lireCle(fs.readFileSync(fCle, "utf8")));
+    const diff = ecarts(o.fichiers, lireDisque(dossier, [...new Set([...rels, ...Object.keys(o.fichiers)])]));
+    if (diff.length) {
+      console.log(`❌ Le scellé de ${id} (du ${o.scelleLe}) ne correspond plus au disque (${diff.length}) :\n  - ${diff.join("\n  - ")}\n  Resceller : npm run presidentielle:sceller -- ${id}, puis committer et pousser le scellé.`);
+      process.exit(1);
+    }
+    console.log(`✅ Le scellé de ${id} (du ${o.scelleLe}) correspond aux ${rels.length} fichiers du disque.`);
+    return;
+  }
+
+  const manques = await verifierPrerequis(p);
+  if (manques.length) {
+    console.error(`❌ Prérequis de ${id} non remplis (${manques.length}) : scellé refusé.\n  - ${manques.join("\n  - ")}`);
+    process.exit(1);
+  }
+  const nouvelle = !fs.existsSync(fCle);
+  if (nouvelle) fs.writeFileSync(fCle, nouvelleCle() + "\n", { mode: 0o600 });
+  const cle = lireCle(fs.readFileSync(fCle, "utf8"));
+  const contenu = lireDisque(dossier, rels) as Record<string, Buffer>;
+  for (const r of rels) if (!contenu[r]) throw new Error(`${r} introuvable dans ${dossier}`);
+  // Scellé déjà à jour : on ne le réécrit pas (un nouveau chiffrement changerait le fichier pour rien).
+  if (!nouvelle && fs.existsSync(fScelle)) {
+    try {
+      const o = desceller(id, fs.readFileSync(fScelle), cle);
+      if (!ecarts(o.fichiers, contenu).length) {
+        console.log(`✅ Scellé de ${id} déjà à jour (du ${o.scelleLe}) : rien n'est réécrit.`);
+        return;
+      }
+    } catch {
+      // illisible avec cette clé : on rescelle
+    }
+  }
+  const s = sceller(id, contenu, cle);
+  fs.writeFileSync(fScelle, s);
+  console.log(`✅ ${path.relative(RACINE, fScelle)} écrit : ${rels.length} fichiers, ${Math.round(s.length / 1024)} Ko, empreinte ${empreinte(s).slice(0, 12)}.`);
+  if (nouvelle || options.has("--poser-secret")) {
+    lancerAvecEntree(GH, ["secret", "set", SECRET_CLE, "--repo", DEPOT], cle.toString("base64"));
+    console.log(`   Clé posée dans le secret GitHub ${SECRET_CLE} (copie locale : ${path.relative(RACINE, fCle)}, non suivie).`);
+  }
+  console.log("   À committer et pousser sur main avant la mise en service. Contrôle : npm run presidentielle:sceller -- " + id + " --verifier");
+}
+
+/** (CI) Ouvre le scellé avec la clé de PRESIDENTIELLE_CLE et écrit les fichiers du programme. */
+async function descellerProgramme(id: string) {
+  const p = programme(id);
+  const fScelle = cheminScelle(p);
+  if (!fs.existsSync(fScelle)) throw new Error(`${path.relative(RACINE, fScelle)} introuvable : rien à desceller.`);
+  const o = desceller(id, fs.readFileSync(fScelle), lireCle(process.env[SECRET_CLE]));
+  const dossier = path.join(DOSSIER_PROGRAMMES, p.dossier);
+  const existants = lireDisque(dossier, Object.keys(o.fichiers));
+  const conflits = Object.keys(o.fichiers).filter((r) => existants[r] && !existants[r]!.equals(o.fichiers[r]));
+  if (conflits.length) throw new Error(`fichiers déjà présents et différents du scellé, rien n'est écrasé : ${conflits.join(", ")}`);
+  for (const [rel, b] of Object.entries(o.fichiers)) {
+    fs.mkdirSync(path.dirname(path.join(dossier, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dossier, rel), b);
+  }
+  console.log(`✅ Scellé de ${id} (du ${o.scelleLe}) ouvert : ${Object.keys(o.fichiers).length} fichiers dans ${path.relative(RACINE, dossier)}/.`);
+}
+
 /** Contrôle à blanc des prérequis (rien n'est modifié). */
 async function verifier(id: string) {
   const p = programme(id);
@@ -328,13 +500,15 @@ async function verifier(id: string) {
   console.log(`Mise en service de ${id} : prérequis remplis.`);
 }
 
-const [action, id] = process.argv.slice(2);
-const actions: Record<string, (id: string) => Promise<void>> = { apercu, activer, desactiver, verifier };
+const [action, id, ...options] = process.argv.slice(2);
+const actions: Record<string, (id: string, options: Set<string>) => Promise<void>> = {
+  apercu, activer, desactiver, verifier, sceller: scellerProgramme, desceller: descellerProgramme,
+};
 if (!actions[action]) {
-  console.error("Usage : npm run presidentielle:apercu|activer|desactiver|verifier -- <id>");
+  console.error("Usage : npm run presidentielle:apercu|activer|desactiver|verifier|sceller|desceller -- <id> [--a-blanc|--verifier]");
   process.exit(1);
 }
-actions[action](id).catch((e) => {
+actions[action](id, new Set(options)).catch((e) => {
   console.error(`\n❌ ${(e as Error).message}`);
   process.exit(1);
 });

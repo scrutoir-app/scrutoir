@@ -1,0 +1,173 @@
+name: Présidentielle — mise en service d'un programme
+
+# Met en service un programme de la rubrique Présidentielle 2027, ou le vérifie à blanc, sans le Mac.
+#
+# Le dépôt est public et les fichiers d'analyse d'un programme dormant ne doivent sortir qu'à sa mise
+# en service : ils voyagent chiffrés dans pipeline/programmes/<id>.scelle (npm run
+# presidentielle:sceller, depuis le Mac) et la clé est le secret PRESIDENTIELLE_CLE. La mise en
+# service fait ce que fait le Mac (presidentielle:activer) : prérequis, enService: true, commit + push
+# sur main (le scellé est retiré du dépôt), refresh.yml, vérification en production.
+#
+# Déclenchement à l'heure dite : le Worker Cloudflare « scrutoir-declencheur » (dossier declencheur/,
+# cron Cloudflare, offre gratuite) appelle workflow_dispatch. Pas de « schedule » GitHub ici : sur ce
+# dépôt, le cron de refresh.yml (05:10 UTC) a démarré avec 4 à 24 h de retard d'octobre à décembre
+# 2026, alors qu'un workflow_dispatch démarre en quelques secondes.
+# Secours à la main : onglet Actions → ce workflow → Run workflow (aussi depuis l'appli GitHub mobile).
+#
+# Sur une PR qui touche ce mécanisme : passage à blanc (jeton en lecture seule, rien n'est poussé).
+# Résultat d'un lancement manuel ou programmé : une issue (GitHub prévient par mail et sur mobile).
+on:
+  workflow_dispatch:
+    inputs:
+      programme:
+        description: "Programme (id dans pipeline/programmes/presidentielle.json)"
+        type: string
+        default: villepin-2027
+      mode:
+        description: "a-blanc : vérifier seulement. mise-en-service : PUBLIER le programme."
+        type: choice
+        options: [a-blanc, mise-en-service]
+        default: a-blanc
+  pull_request:
+    paths:
+      - .github/workflows/activer-programme.yml
+      - .github/scripts/avis-activation.cjs
+      - pipeline/programmes/*.scelle
+      - pipeline/src/presidentielleCli.ts
+      - pipeline/src/presidentielleScelle.ts
+      - pipeline/src/exportPresidentielle.ts
+
+# Deux mises en service ne tournent jamais ensemble : un 2e déclenchement (rattrapage) attend la fin du
+# 1er, puis ne fait rien. Les passages à blanc ont leur propre file : une PR ne peut pas annuler une
+# mise en service en attente.
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'mise-en-service' && 'activer-programme' || format('activer-programme-a-blanc-{0}', github.ref) }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  # Sur une PR, le programme vérifié à blanc est celui de la prochaine mise en service.
+  PROGRAMME: ${{ inputs.programme || 'villepin-2027' }}
+
+jobs:
+  a-blanc:
+    name: À blanc (rien n'est publié)
+    if: github.event_name == 'pull_request' || inputs.mode == 'a-blanc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          # Lancement manuel ou programmé : le code de main, comme le jour J. Sur une PR : celui de la PR.
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || '' }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: État du programme
+        id: etat
+        run: node .github/scripts/etat-programme.cjs
+
+      - name: Setup Node
+        if: steps.etat.outputs.en_service == 'false'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: pipeline/package-lock.json
+
+      - name: Installer les dépendances (pipeline)
+        if: steps.etat.outputs.en_service == 'false'
+        working-directory: pipeline
+        run: npm ci
+
+      - name: Ouvrir le scellé
+        if: steps.etat.outputs.en_service == 'false'
+        working-directory: pipeline
+        env:
+          PRESIDENTIELLE_CLE: ${{ secrets.PRESIDENTIELLE_CLE }}
+        run: npm run -s presidentielle:desceller -- "$PROGRAMME"
+
+      - name: Mise en service à blanc
+        id: activer
+        if: steps.etat.outputs.en_service == 'false'
+        working-directory: pipeline
+        env:
+          PRESIDENTIELLE_ACTIVATION_CI: "1"
+        run: npm run -s presidentielle:activer -- "$PROGRAMME" --a-blanc
+
+      - name: Prévenir (issue)
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          MODE: a-blanc
+          STATUT: ${{ job.status }}
+          ETAT: ${{ steps.activer.outputs.etat || (steps.etat.outputs.en_service == 'true' && 'deja-en-service') || '' }}
+        with:
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/avis-activation.cjs`)({ github, context })
+
+  mise-en-service:
+    name: Mise en service (publie le programme)
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'mise-en-service'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # commit + push sur main
+      actions: write # lancer refresh.yml (un workflow_dispatch par le jeton du dépôt crée bien un run)
+      issues: write # prévenir Anthony
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: État du programme
+        id: etat
+        run: node .github/scripts/etat-programme.cjs
+
+      - name: Setup Node
+        if: steps.etat.outputs.en_service == 'false'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: pipeline/package-lock.json
+
+      - name: Installer les dépendances (pipeline)
+        if: steps.etat.outputs.en_service == 'false'
+        working-directory: pipeline
+        run: npm ci
+
+      - name: Ouvrir le scellé
+        if: steps.etat.outputs.en_service == 'false'
+        working-directory: pipeline
+        env:
+          PRESIDENTIELLE_CLE: ${{ secrets.PRESIDENTIELLE_CLE }}
+        run: npm run -s presidentielle:desceller -- "$PROGRAMME"
+
+      - name: Mise en service (commit, push, refresh.yml, vérification en production)
+        id: activer
+        if: steps.etat.outputs.en_service == 'false'
+        working-directory: pipeline
+        env:
+          PRESIDENTIELLE_ACTIVATION_CI: "1"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "scrutoir-app"
+          git config user.email "295361876+scrutoir-app@users.noreply.github.com"
+          npm run -s presidentielle:activer -- "$PROGRAMME"
+
+      - name: Prévenir (issue)
+        if: always()
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          MODE: mise-en-service
+          STATUT: ${{ job.status }}
+          ETAT: ${{ steps.activer.outputs.etat || (steps.etat.outputs.en_service == 'true' && 'deja-en-service') || '' }}
+        with:
+          script: await require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/avis-activation.cjs`)({ github, context })

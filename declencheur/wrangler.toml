@@ -1,0 +1,19 @@
+name = "scrutoir-declencheur"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+# Aucune route HTTP : le Worker ne sert qu'aux crons.
+workers_dev = false
+
+# Crons en UTC (Paris = UTC+1 en décembre). Chacun doit figurer dans PLAN (src/lancer.ts).
+#   10/12 17:07 UTC = 18 h 07 : vérification à blanc, la veille.
+#   11/12 06:25 UTC =  7 h 25 : mise en service, 35 min avant le Reel de 8 h.
+#   11/12 06:40 UTC =  7 h 40 : rattrapage, sans effet si le programme est déjà en service.
+[triggers]
+crons = ["7 17 10 12 *", "25 6 11 12 *", "40 6 11 12 *"]
+
+[vars]
+DEPOT = "scrutoir-app/scrutoir"
+WORKFLOW = "activer-programme.yml"
+PROGRAMME = "villepin-2027"
+# Les crons reviennent chaque année : seule celle-ci déclenche quelque chose.
+ANNEE = "2026"
