@@ -11,22 +11,49 @@ export { indexValide };
 let etat: IndexPresidentielle | null = null; // null = pas encore lu
 let enCours: Promise<IndexPresidentielle> | null = null;
 const abonnes = new Set<(i: IndexPresidentielle) => void>();
+// Incrémenté à chaque relecture : une lecture lancée AVANT (réponse servie par le cache, donc
+// périmée) ne doit pas écraser l'index frais si elle arrive après lui.
+let generation = 0;
+
+function publier(i: IndexPresidentielle) {
+  etat = i;
+  abonnes.forEach((f) => f(i));
+}
 
 /** Lit l'index (une fois). Ne rejette jamais : en cas d'échec, « aucun programme ». */
 export function chargerIndexPresidentielle(): Promise<IndexPresidentielle> {
   if (etat) return Promise.resolve(etat);
   if (!enCours) {
+    const g = generation;
     enCours = lireDonnee<unknown>("presidentielle/index")
       .then(indexValide)
       .catch(() => VIDE)
       .then((i) => {
-        etat = i;
         enCours = null;
-        abonnes.forEach((f) => f(i));
+        if (g !== generation) return etat ?? i; // une relecture plus récente a la main
+        publier(i);
         return i;
       });
   }
   return enCours;
+}
+
+/**
+ * Relit l'index quand de nouvelles données sont publiées (message `scrutoir:data-updated`
+ * du service worker, cf. swUpdate.ts) : un programme mis en service apparaît dans l'appli
+ * déjà ouverte, sans qu'il faille la fermer. L'ancien index reste affiché jusqu'à l'arrivée
+ * du nouveau ; en cas d'échec réseau, on le garde (la rubrique ne disparaît pas).
+ */
+export function rechargerIndexPresidentielle(): Promise<IndexPresidentielle> {
+  const g = ++generation;
+  enCours = null;
+  return lireDonnee<unknown>("presidentielle/index")
+    .then(indexValide)
+    .then((i) => {
+      if (g === generation) publier(i);
+      return i;
+    })
+    .catch(() => etat ?? VIDE);
 }
 
 /** Index courant (null tant qu'il n'est pas lu). */
