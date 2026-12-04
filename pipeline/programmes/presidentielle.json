@@ -40,7 +40,7 @@
     {
       "id": "ecologistes-2027",
       "dossier": "ecologistes-2027",
-      "enService": false,
+      "enService": true,
       "alias": [
         "ecologistes"
       ],

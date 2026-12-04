@@ -1,0 +1,452 @@
+[
+ {
+  "id": "p2c11-002",
+  "partie": "Partie 2 – Préserver la souveraineté alimentaire",
+  "chapitre": "Chapitre 11 : Créer un droit à l'alimentation de qualité",
+  "section": null,
+  "texte": "Lutter contre les déserts alimentaires en soutenant l’acquisition publique du foncier commercial pour des petits commerces dans les ruralités et les quartiers populaires. Développer les groupements d’achats, les épiceries sociales et les restaurants solidaires à tarification différenciée.",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=45",
+  "mesure_cle": false,
+  "sous_mesure_de": null,
+  "verdict": "Pas de vote représentatif",
+  "constat": "même sens : 1 scrutin(s), groupe pour 1 ; sens inverse : 4 scrutin(s), groupe contre 4. Dont 5 position(s) non représentative(s) (3 députés ou moins).",
+  "regle_recherche": [
+   "desert*+alimentaire*|epicerie*+sociale*|epicerie*+solidaire*|restaurant*+solidaire*|groupement*+achat* --disp deserts? alimentaires?|epiceries? (sociales?|solidaires?)|restaurants? solidaires?|groupements? d.achat",
+   "preemption commerc*|fonds+commerce|artisanal* --disp preemption.{0,120}(commerc|artisan)|(commerc|artisan).{0,120}preemption",
+   "fonciere*+commerce*|fonciere*+revitalisation|petit*+commerce* foncier* --disp foncieres? (de )?(commerce|revitalisation)|acquisition.{0,80}(locaux|fonds) commerc"
+  ],
+  "n_trouves": 5,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V5428",
+    "numero": 5428,
+    "date": "2026-02-16",
+    "intitule": "l'amendement n° 2 de M. Vos à l'article unique de la proposition de loi visant à l'extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières (première lecture).",
+    "dossier": "Extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières",
+    "sens": "sens inverse",
+    "base": "dispositif",
+    "extrait": "s’exerce par priorité sur le droit de préemption institué au présent article",
+    "ecart": "Action : soutenir l'acquisition publique du foncier commercial. Amendement d'un autre groupe au texte qui porte cette variante : le droit de préemption du preneur à bail passe avant celui de la commune.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 1,
+     "abstention": 0,
+     "votants": 1
+    },
+    "auteur": "Frédéric-Pierre Vos",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5428",
+    "vigilance": [
+     "seuls 1 député du groupe a voté : position non représentative (arbitrage 9)"
+    ]
+   },
+   {
+    "uid": "VTANR5L17V5429",
+    "numero": 5429,
+    "date": "2026-02-16",
+    "intitule": "l'amendement n° 1 de M. Vos à l'article unique de la proposition de loi visant à l'extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières (première lecture).",
+    "dossier": "Extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières",
+    "sens": "sens inverse",
+    "base": "dispositif",
+    "extrait": "substituer au mot : « majorité » le mot : « totalité »",
+    "ecart": "Action : soutenir l'acquisition publique du foncier commercial. Amendement d'un autre groupe au texte qui porte cette variante : la préemption ne vise plus la cession de la majorité des parts mais leur totalité.",
+    "note": "Objet lisible par l'intitulé du texte (préemption de baux commerciaux) ; le dispositif ne fait que remplacer un mot.",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 2,
+     "abstention": 0,
+     "votants": 2
+    },
+    "auteur": "Frédéric-Pierre Vos",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5429",
+    "vigilance": [
+     "seuls 2 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   },
+   {
+    "uid": "VTANR5L17V5430",
+    "numero": 5430,
+    "date": "2026-02-16",
+    "intitule": "l'amendement n° 3 de M. Vos à l'article unique de la proposition de loi visant à l'extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières (première lecture).",
+    "dossier": "Extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières",
+    "sens": "sens inverse",
+    "base": "dispositif",
+    "extrait": "Si la cession est partielle, le droit de préemption ne saurait s’exercer contre le droit de préférence des autres associés",
+    "ecart": "Action : soutenir l'acquisition publique du foncier commercial. Amendement d'un autre groupe au texte qui porte cette variante : la préemption est écartée en cas de cession partielle face au droit de préférence des associés, et quand l'acquéreur est détenu en majorité par un associé.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 2,
+     "abstention": 0,
+     "votants": 2
+    },
+    "auteur": "Frédéric-Pierre Vos",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5430",
+    "vigilance": [
+     "seuls 2 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   },
+   {
+    "uid": "VTANR5L17V5431",
+    "numero": 5431,
+    "date": "2026-02-16",
+    "intitule": "l'amendement n° 4 de M. Vos à l'article unique de la proposition de loi visant à l'extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières (première lecture).",
+    "dossier": "Extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières",
+    "sens": "sens inverse",
+    "base": "dispositif",
+    "extrait": "Le droit de préemption ne peut être exercé lorsque l’acquéreur des parts sociales a la qualité de commerçant",
+    "ecart": "Action : soutenir l'acquisition publique du foncier commercial. Amendement d'un autre groupe au texte qui porte cette variante : la préemption est exclue quand l'acquéreur des parts est commerçant.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 2,
+     "abstention": 0,
+     "votants": 2
+    },
+    "auteur": "Frédéric-Pierre Vos",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5431",
+    "vigilance": [
+     "seuls 2 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   },
+   {
+    "uid": "VTANR5L17V5432",
+    "numero": 5432,
+    "date": "2026-02-16",
+    "intitule": "l'ensemble de la proposition de loi visant à l'extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières (première lecture).",
+    "dossier": "Extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières",
+    "sens": "même sens",
+    "base": "intitulé",
+    "extrait": "proposition de loi visant à l'extension de la possibilité de préemption de baux commerciaux dans les mairies aux sociétés civiles immobilières",
+    "ecart": "Action : soutenir l'acquisition publique du foncier commercial pour des petits commerces. Variante : étend le droit de préemption des communes aux cessions de parts de sociétés civiles immobilières détenant des locaux commerciaux ; pas de ciblage sur les ruralités, les quartiers populaires ni l'alimentation.",
+    "note": "Vote sur l'ensemble de la proposition de loi.",
+    "sort": "adopte",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 2,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 2
+    },
+    "auteur": null,
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5432",
+    "vigilance": [
+     "seuls 2 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   }
+  ],
+  "commentaire": "Doute sur le classement : la mesure parle d'acquisition publique « pour des petits commerces dans les ruralités et les quartiers populaires » ; la proposition de loi retenue porte sur la préemption communale en général. Aucun scrutin trouvé sur les épiceries sociales ou les restaurants solidaires.",
+  "motif_confrontable": "Loi : droit de préemption des communes sur le foncier commercial ; soutien aux épiceries sociales"
+ },
+ {
+  "id": "p2c12-009",
+  "partie": "Partie 2 – Préserver la souveraineté alimentaire",
+  "chapitre": "Chapitre 12 : Transformer notre modèle agricole",
+  "section": null,
+  "texte": "Renforcer les systèmes pastoraux extensifs. Intégrer dans le maintien des activités pastorales des objectifs de préservation de la biodiversité et de respect des impacts sur l’eau et les sols. Renforcer les soutiens aux pâturages en particulier les prairies permanentes. Permettre la cohabitation entre le pastoralisme et les grands prédateurs comme le loup en accompagnant davantage les éleveur·ses humainement et financièrement y compris dans les nouvelles zones de colonisation en plaine. Accompagner le déploiement du sylvopastoralisme notamment dans les territoires exposées aux incendies.",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=48",
+  "mesure_cle": false,
+  "sous_mesure_de": null,
+  "verdict": "Pas de vote représentatif",
+  "constat": "même sens : 1 scrutin(s), groupe pour 1. Dont 1 position(s) non représentative(s) (3 députés ou moins).",
+  "regle_recherche": [
+   "--disp pastora|transhuman|estives?|sylvo.?pastora|prairies? permanentes?|paturages?",
+   "--disp (\\bloups?\\b|canis lupus|grands predateurs|predation).{0,300}(indemnis|accompagn|aides?|financ|chiens? de protection|bergers?|moyens de protection)|(indemnis|accompagn|aides?|financ|chiens? de protection|bergers?|moyens de protection).{0,300}(\\bloups?\\b|canis lupus|grands predateurs|predation)"
+  ],
+  "n_trouves": 9,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V9460",
+    "numero": 9460,
+    "date": "2026-11-02",
+    "intitule": "l'amendement n° 2017 de M. Courbon après l'article 15 du projet de loi de finances pour 2027 (première lecture).",
+    "dossier": "Projet de loi de finances pour 2027",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "3° De permettre l’accès au plein air ou au pâturage",
+    "ecart": "Action : renforcer les soutiens aux pâturages. Version partielle : crédit d'impôt 2027-2030 sur les investissements d'amélioration du logement des animaux, dont l'accès au pâturage.",
+    "note": "",
+    "sort": "adopte",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 2,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 2
+    },
+    "auteur": "Pierrick Courbon",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9460",
+    "vigilance": [
+     "seuls 2 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   }
+  ],
+  "commentaire": "Cas incertain : les amendements à l'article 14 du projet de loi d'urgence agricole sur le loup (n° 6904, 6921, 6925, 6928, 6929 renvoyés par la règle ; aussi n° 6906, 6907, 6911, 6915, 6926, 6945 à 6948, 6954 à 6956) portent sur les tirs et la gestion de l'espèce, pas sur l'accompagnement humain et financier des éleveurs que vise la mesure : classés hors objet. Hors objet aussi : n° 6621 (constructions en estive), n° 7139, n° 9549.",
+  "motif_confrontable": "Loi / loi de finances : soutien au pastoralisme et aux prairies, accompagnement des éleveurs face au loup"
+ },
+ {
+  "id": "p3c17-008",
+  "partie": "Partie 3 – Reprendre le contrôle de l'économie",
+  "chapitre": "Chapitre 17 : Refonder le pacte fiscal",
+  "section": null,
+  "texte": "Renforcer les moyens de lutte contre la fraude, l’évasion fiscale et les paradis fiscaux qui mine le consentement à l’impôt. Soutenir le processus de négociation engagé aux Nations unies pour une Convention-cadre sur la coopération fiscale internationale en défendant un taux minimum d’imposition de 25 % sans dérogations pour les multinationales. Augmenter les capacités d’enquête, de contrôle et de coopération internationale de l’administration fiscale. Généraliser la transparence sur les bénéficiaires effectifs. Supprimer les scores de risque qui ciblent les personnes pauvres. Engager un réexamen systématique des 125 conventions fiscales bilatérales afin d’identifier celles qui limitent abusivement les droits d’imposition des pays partenaires afin de contribuer à une véritable justice fiscale internationale. Supprimer les clauses visant à exempter d’impôts les investissements fossiles ou extractivistes (en particulier minier).",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=65",
+  "mesure_cle": false,
+  "sous_mesure_de": null,
+  "verdict": "Pas de vote représentatif",
+  "constat": "même sens : 1 scrutin(s), groupe pour 1. Dont 1 position(s) non représentative(s) (3 députés ou moins).",
+  "regle_recherche": [
+   "beneficiaires+effectifs|beneficiaire+effectif|registre+beneficiaires",
+   "score*+risque|data+mining|datamining|exploration+donnees|algorithme* allocataire*|caf|prestations|fraude*|controle*",
+   "convention*+fiscale* fossile*|extracti*|minier*|reexamen|denonciation",
+   "conventions+fiscales+bilaterales|convention+cadre+nations+unies|cooperation+fiscale+internationale",
+   "evasion+fiscale|paradis+fiscaux|etat*+non+cooperatif*|territoires+non+cooperatifs|optimisation+fiscale+agressive",
+   "administration+fiscale enquete*|agents+habilites|pouvoirs+enquete|police+fiscale|effectifs|recrutement*|cooperation+internationale|assistance+administrative",
+   "--disp algorithm|traitements? automatis|score|notation des risques|profilage|ciblage|data.?mining|exploration de donnees"
+  ],
+  "n_trouves": 82,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V5859",
+    "numero": 5859,
+    "date": "2026-03-30",
+    "intitule": "l'amendement n° 1012 de M. Corbière à l'article 4 du projet de loi relatif à la lutte contre les fraudes sociales et fiscales (première lecture).",
+    "dossier": "Projet de loi relatif à la lutte contre les fraudes sociales et fiscales",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "systèmes de notation de risques",
+    "ecart": "Action : supprimer les scores de risque qui ciblent les personnes pauvres. Version partielle : les traitements automatisés et scores de risque des organismes sociaux ne peuvent se fonder exclusivement sur la situation sociale, les ressources ou les minima sociaux ; pas de suppression.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 3,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 3
+    },
+    "auteur": "Alexis Corbière",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5859",
+    "vigilance": [
+     "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   }
+  ],
+  "commentaire": "Doute : l'ensemble du projet de loi relatif à la lutte contre les fraudes sociales et fiscales (n° 6023, 6319) est classé hors objet : texte mixte (fraude sociale et fiscale) dont l'intitulé ne nomme pas les actions de la mesure. Les sanctions de l'évasion fiscale (exclusion des marchés n° 5958, avantages fiscaux et États non coopératifs n° 268, 4119, 9182, déclaration d'opérations n° 5898) ne correspondent à aucune action listée : hors objet. Le soutien à la convention fiscale des Nations unies et le réexamen des conventions bilatérales relèvent de l'action diplomatique. Aucun scrutin sur le registre des bénéficiaires effectifs.",
+  "motif_confrontable": "Loi : moyens de contrôle de l'administration fiscale, transparence des bénéficiaires effectifs, scores de risque des organismes sociaux"
+ },
+ {
+  "id": "p4c26-004",
+  "partie": "Partie 4 – Redonner vie aux services publics",
+  "chapitre": "Chapitre 26 : Ouvrir la politique culturelle",
+  "section": null,
+  "texte": "Faire du matrimoine et du patrimoine des biens communs. Mettre en lumière les femmes oubliées qui ont contribué à l’histoire de France. Abonder un fonds pour le petit patrimoine afin de soutenir les collectivités locales dans l’entretien et la valorisation de leur patrimoine local. Faire du label « Musée de France» un véritable outil de la politique culturelle en investissant dans le soutien, la modernisation et la visibilisation des musées. Signer et ratifier la convention de Faro pour la préservation, la connaissance et la pratique du patrimoine culturel. Valoriser les échanges culturels internationaux qui ont constitué le patrimoine en opposition à une vision rance, étriquée et mensongère promue par l’extrême-droite.",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=98",
+  "mesure_cle": false,
+  "sous_mesure_de": null,
+  "verdict": "Pas de vote représentatif",
+  "constat": "même sens : 1 scrutin(s), groupe contre 1. Dont 1 position(s) non représentative(s) (3 députés ou moins).",
+  "regle_recherche": [
+   "faro|valeur+patrimoine+culturel+societe|convention+cadre+patrimoine",
+   "patrimoine* monument*|historique*|petit+patrimoine|non+protege|rural|fondation+patrimoine|culturel",
+   "musee*+france|label+musee",
+   "matrimoine"
+  ],
+  "n_trouves": 30,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V303",
+    "numero": 303,
+    "date": "2024-11-07",
+    "intitule": "l'amendement n° 1033 de M. Lottiaux après l'article 16 du projet de loi de finances pour 2025 (première lecture).",
+    "dossier": "Projet de loi de finances pour 2025",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "entretien ou de restauration de tout élément du patrimoine local",
+    "ecart": "Action : soutenir les collectivités locales dans l'entretien de leur patrimoine local. Affectation possible de la taxe de séjour, majorable de 20 %, à l'entretien et à la restauration du patrimoine local : recette locale et non fonds national.",
+    "note": "",
+    "sort": "adopte",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 1,
+     "abstention": 0,
+     "votants": 1
+    },
+    "auteur": "Philippe Lottiaux",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/303",
+    "vigilance": [
+     "seuls 1 député du groupe a voté : position non représentative (arbitrage 9)"
+    ]
+   }
+  ],
+  "commentaire": "Doute : le n° 303 passe par une recette locale, pas par un fonds. Aucun scrutin sur la convention de Faro. Le n° 3744 (dons pour Chambord) ne vise pas le petit patrimoine.",
+  "motif_confrontable": "Ratification de la convention de Faro ; loi de finances : soutien aux collectivités pour le patrimoine local"
+ },
+ {
+  "id": "p5c33-004",
+  "partie": "Partie 5 – Passer à la sécurité sociale écologique",
+  "chapitre": "Chapitre 33 : Lutter contre l'épidémie de solitude",
+  "section": null,
+  "texte": "Étendre les possibilités d’engagement bénévole sur le temps de travail. Faire connaître le congé d’engagement associatif à travers des campagnes publiques, l’élargir à tou·tes les bénévoles et non aux seul·es responsables de structure. Organiser une conférence sociale pour inviter les partenaires sociaux à inscrire le congé bénévole dans plus de branches professionnelles. Former les managers à repérer l’isolement, avec une attention particulière aux personnes qui télétravaillent. Rendre obligatoire l’établissement d’une charte de télétravail négociée entre employeurs et salarié·es.",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=121",
+  "mesure_cle": false,
+  "sous_mesure_de": null,
+  "verdict": "Pas de vote représentatif",
+  "constat": "même sens : 2 scrutin(s), groupe pour 2. Dont 2 position(s) non représentative(s) (3 députés ou moins).",
+  "regle_recherche": [
+   "--disp conge d.engagement|conge (de )?benevol|engagement associatif|benevoles?|l\\.? ?3142-54",
+   "--disp teletravail|l\\.? ?1222-9",
+   "--disp autorisations? d.absence|conges? speciale?s? (supplementaires? )?(leur )?permettant|l\\.? ?724-7 du code"
+  ],
+  "n_trouves": 31,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V1224",
+    "numero": 1224,
+    "date": "2025-04-03",
+    "intitule": "l'amendement n° 21 (rect.) de M. Cernon après l'article 2 de la proposition de loi visant à valoriser la réserve communale de sécurité civile (première lecture).",
+    "dossier": "Valoriser la réserve communale de sécurité civile",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "bénéficie d’un droit à une autorisation d’absence",
+    "ecart": "Action : étendre les possibilités d'engagement bénévole sur le temps de travail. Périmètre plus étroit : autorisation d'absence de droit pour servir dans la réserve communale de sécurité civile (article L. 724-7 du code de la sécurité intérieure), pas le congé d'engagement associatif.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 3,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 3
+    },
+    "auteur": "Bérenger Cernon",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/1224",
+    "vigilance": [
+     "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   },
+   {
+    "uid": "VTANR5L17V1225",
+    "numero": 1225,
+    "date": "2025-04-03",
+    "intitule": "l'amendement n° 22 de M. Cernon après l'article 2 de la proposition de loi visant à valoriser la réserve communale de sécurité civile (première lecture).",
+    "dossier": "Valoriser la réserve communale de sécurité civile",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "Les réservistes bénéficient d’un congé spécial supplémentaire leur permettant d’être mobilisés",
+    "ecart": "Action : étendre les possibilités d'engagement bénévole sur le temps de travail. Périmètre plus étroit : congé spécial supplémentaire pour les réservistes communaux de sécurité civile, refus seulement pour nécessités de service.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 3,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 3
+    },
+    "auteur": "Bérenger Cernon",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/1225",
+    "vigilance": [
+     "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   }
+  ],
+  "commentaire": "Doute : la réserve communale de sécurité civile est rattachée à l'engagement bénévole ; le dispositif ne dit pas « bénévole ». Les n° 1221 et 1222 raccourcissent le délai de notification du refus de l'employeur : laissés hors objet (procédure). Aucun scrutin sur le congé d'engagement associatif (article L. 3142-54-1 du code du travail) ni sur une charte de télétravail.",
+  "motif_confrontable": "Code du travail : congé d'engagement associatif élargi à tous les bénévoles, charte de télétravail obligatoire"
+ },
+ {
+  "id": "p7c58-005",
+  "partie": "Partie 7 – Défendre l'état de droit",
+  "chapitre": "Chapitre 58 : Lutter contre le narcotrafic",
+  "section": null,
+  "texte": "Protéger les enfants de l’entrée dans le trafic. Investir dans la prévention et la protection des enfants pour garantir leurs droits fondamentaux. Toute « offre d’emploi » liée au trafic et publiée sur un réseau social doit être considérée comme une provocation d’un mineur au trafic de stupéfiants et signalée à la Justice. Renforcer les obligations des plateformes en ligne à retirer rapidement les contenus incitant au trafic ou au recrutement de mineurs. Développer des programmes de prévention à l’école et assurer un accompagnement éducatif des mineurs consommateurs. Soutenir les projets sociaux et économiques dans les quartiers touchés par le trafic de drogue par des fonds publics permettant d’investir dans la création d’entreprise (afin d’éviter le blanchiment ou que les seuls fonds disponibles soient d’origine criminelle), par des programmes de formation professionnelle sur d’autres territoires et par des structures socio-éducatives pour les jeunes enfants.",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=183",
+  "mesure_cle": false,
+  "sous_mesure_de": null,
+  "verdict": "Pas de vote représentatif",
+  "constat": "même sens : 2 scrutin(s), groupe contre 2. Dont 2 position(s) non représentative(s) (3 députés ou moins).",
+  "regle_recherche": [
+   "provocation+mineur*|recrutement+mineur*|mineur*+trafic*",
+   "--disp 227-18|227-18-1",
+   "contenu*+stupefiant*|offre+stupefiant*|cession+offre+stupefiant*",
+   "plateforme*+retrait*|retrait+contenu*",
+   "prevention+stupefiant*|prevention+drogue*|prevention+addiction*"
+  ],
+  "n_trouves": 11,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V8164",
+    "numero": 8164,
+    "date": "2026-07-09",
+    "intitule": "l'amendement n° 322 de M. Taverne de rétablissement de l'article 7 bis (supprimé) du projet de loi visant à offrir des réponses immédiates aux phénomènes troublant l'ordre public, la sécurité et la tranquillité de nos concitoyens (première lecture).",
+    "dossier": "Projet de loi visant à offrir des réponses immédiates aux phénomènes troublant l’ordre public, la sécurité et la tranquillité de nos concitoyens",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "et les contenus relatifs à la cession ou l’offre de stupéfiants ou provoquant des troubles graves à l’ordre public",
+    "ecart": "Action : obligations de retrait des contenus incitant au trafic. Amendement d'un autre groupe au projet de loi sur l'ordre public : étend le régime de retrait de la LCEN aux contenus relatifs à la cession ou l'offre de stupéfiants (et à d'autres contenus) ; ne vise pas spécifiquement le recrutement de mineurs.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 3,
+     "abstention": 0,
+     "votants": 3
+    },
+    "auteur": "Michaël Taverne",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8164",
+    "vigilance": [
+     "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   },
+   {
+    "uid": "VTANR5L17V8165",
+    "numero": 8165,
+    "date": "2026-07-09",
+    "intitule": "l'amendement n° 307 de M. Taverne de rétablissement de l'article 7 bis (supprimé) du projet de loi visant à offrir des réponses immédiates aux phénomènes troublant l'ordre public, la sécurité et la tranquillité de nos concitoyens (première lecture).",
+    "dossier": "Projet de loi visant à offrir des réponses immédiates aux phénomènes troublant l’ordre public, la sécurité et la tranquillité de nos concitoyens",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "et les contenus relatifs à la cession ou l’offre de stupéfiants ou provoquant des troubles graves à l’ordre public",
+    "ecart": "Action : obligations de retrait des contenus incitant au trafic. Amendement identique dans son objet (autre rédaction du même article) ; ne vise pas spécifiquement les mineurs.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 3,
+     "abstention": 0,
+     "votants": 3
+    },
+    "auteur": "Michaël Taverne",
+    "effet": "non représentatif",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8165",
+    "vigilance": [
+     "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+    ]
+   }
+  ],
+  "commentaire": "Le financement des projets sociaux et la prévention à l'école relèvent de l'exécutif ou de crédits non identifiés. Les autres résultats sont hors objet (trafic armé, Mayotte, plateformes de travail).",
+  "motif_confrontable": "Loi ordinaire : provocation des mineurs au trafic et obligations de retrait des plateformes (LCEN)"
+ }
+]

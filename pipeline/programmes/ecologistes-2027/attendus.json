@@ -1,0 +1,34 @@
+{
+ "_doc": "Comptes attendus du calcul « groupe » (choisir_calcul.py). Contrôle bloquant de l'export.",
+ "calcul": "groupe",
+ "mesures": 558,
+ "confrontables": 472,
+ "horsChamp": 86,
+ "cles": 66,
+ "clesConfrontables": 60,
+ "chiffrees": 13,
+ "chapitres": 66,
+ "verdicts": {
+  "all": {
+   "c": 155,
+   "t": 72,
+   "s": 191,
+   "j": 48,
+   "r": 6
+  },
+  "cle": {
+   "c": 19,
+   "t": 13,
+   "s": 21,
+   "j": 7,
+   "r": 0
+  },
+  "ch": {
+   "c": 4,
+   "t": 1,
+   "s": 6,
+   "j": 2,
+   "r": 0
+  }
+ }
+}

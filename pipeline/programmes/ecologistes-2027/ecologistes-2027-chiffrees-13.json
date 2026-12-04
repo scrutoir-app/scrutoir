@@ -1,0 +1,1682 @@
+{
+ "sources": [
+  {
+   "titre": "Pour une prospérité écologique. Le nouveau programme des Écologistes",
+   "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
+   "date": "juillet 2026",
+   "role": "programme"
+  },
+  {
+   "titre": "Budget 2027 : la grande transmission doit financer la grande transition (dossier de presse)",
+   "url": "https://lesecologistes.fr/document/3uFsOCRc1JbiqUtDqkoLVd/dossierpresse-budget2027.pdf",
+   "date": "26 août 2026",
+   "role": "chiffrage",
+   "pages": 8,
+   "sha256": "67559d1e958f9277b9bf46c429e717b5a2019d0fd4230d0259306a42044e50a5",
+   "octets": 1380523,
+   "consulte_le": "2026-11-27 (lu dans le navigateur : le serveur du parti refuse les téléchargements automatisés)"
+  }
+ ],
+ "base_scrutins": "10116 scrutins publics de l'Assemblée nationale (XVIIe législature, 08/10/2024 → 25/11/2026), data.scrutoir.fr du 2026-11-26",
+ "enveloppes_signalees_a_part": [
+  {
+   "source": "Budget 2027, p. 6",
+   "montant": "15 Md€ par an « en régime de croisière »",
+   "extrait": "le rendement pourrait atteindre 15 milliards d’euros par an en régime de croisière",
+   "objet": "Réforme de la fiscalité des héritages : contribution pour les générations futures (10 % au-delà de 4 M€, 10 % de plus au-delà de 13 M€), réduction du pacte Dutreil et des avantages du démembrement, taxation des plus-values latentes au-delà de 4 M€.",
+   "pourquoi_a_part": "Un rendement global pour trois dispositifs, sans répartition : il ne chiffre aucune mesure en particulier (E3).",
+   "mesure_voisine": "p3c17-002"
+  }
+ ],
+ "mesures": [
+  {
+   "code": "D01",
+   "type": "depense",
+   "libelle_chiffrage": "Régénération et modernisation du réseau de transport ferroviaire",
+   "source": "Budget 2027, p. 7",
+   "montant": "+1 Md€ (2027)",
+   "extrait_source": "la régénération et la modernisation du réseau de transport ferroviaire ( +1Md€ )",
+   "confronte_avec": {
+    "mesure_programme": "p1c3-011",
+    "texte": "Adopter une loi de programmation des infrastructures ferroviaires à 10 ans, sécurisant les financements nécessaires pour que 90 % de la population vive à moins de 30 minutes d’une gare fortement desservie (cadencement d’au moins six trains par jour relevant de dessertes). Régénérer et moderniser le réseau existant (réseau structurant et «petites » lignes desservant les territoires ruraux) et les Trains d’Equilibre du Territoire. Financer les projets de « RER métropolitain » (Service Express Régional Métropolitain ou SERM). Créer des lignes de train de nuit en particulier les transversales Bordeaux-Lyon ou Bordeaux-Nice. Inclure un calendrier des mises en service, et un objectif d’accessibilité de l’ensemble du territoire national."
+   },
+   "verdict": "Pas de scrutin public",
+   "constat": "Aucun scrutin public trouvé par la règle de recherche indiquée (dispositif ou intitulé).",
+   "scrutins": [],
+   "mesures_secondaires": [
+    {
+     "id": "p6c45-005",
+     "verdict": "Pas de scrutin public"
+    }
+   ]
+  },
+  {
+   "code": "D02",
+   "type": "depense",
+   "libelle_chiffrage": "Développement des « RER métropolitains »",
+   "source": "Budget 2027, p. 7",
+   "montant": "0,5 Md€ (2027)",
+   "extrait_source": "le développement des “RER métropolitains” ( 0,5 Md€ )",
+   "confronte_avec": {
+    "libelle_chiffrage": "Développement des « RER métropolitains » (Services express régionaux métropolitains, SERM) : 0,5 Md€ en 2027 (dossier de presse « Budget 2027 », 26/08/2026)."
+   },
+   "verdict": "Pas de scrutin public",
+   "constat": "Aucun scrutin public trouvé par la règle de recherche indiquée (dispositif ou intitulé).",
+   "scrutins": [],
+   "mesures_secondaires": [
+    {
+     "id": "p1c3-011",
+     "verdict": "Pas de scrutin public"
+    }
+   ]
+  },
+  {
+   "code": "D03",
+   "type": "depense",
+   "libelle_chiffrage": "Mobilités actives (Plan Vélo et Marche)",
+   "source": "Budget 2027, p. 7",
+   "montant": "« +0,5M€ » tel qu'écrit dans le document (2027)",
+   "extrait_source": "des mobilités actives (Plan Vélo et Marche +0,5M€ )",
+   "confronte_avec": {
+    "mesure_programme": "p1c3-003",
+    "texte": "Doubler le kilométrage de voies cyclables continues en 3 ans pour atteindre 120 000 km en 2032 par l’inscription obligatoire de voies piétonnes et cyclables dans les plans de mobilité (conformément à la loi LOM). Porter une attention spécifique à l’aménagement en zone rurale. Requalifier une partie des voiries secondaires pour en faire des voies vélos rapides. Généraliser les maisons du vélo dans toutes les gares des communes de plus de 10 000 habitants. Créer un crédit d’impôt sur l’achat de vélos à assistance électrique. Requalifier les draisiennes comme des scooters. Soutenir l’industrie française du vélo dans la production et la réparation."
+   },
+   "verdict": "Pas de scrutin public",
+   "constat": "Aucun scrutin public trouvé par la règle de recherche indiquée (dispositif ou intitulé).",
+   "scrutins": [],
+   "mesures_secondaires": [
+    {
+     "id": "p6c45-005",
+     "verdict": "Pas de scrutin public"
+    }
+   ]
+  },
+  {
+   "code": "D04",
+   "type": "depense",
+   "libelle_chiffrage": "Augmentation du leasing social (voiture électrique)",
+   "source": "Budget 2027, p. 7",
+   "montant": "+1 Md€ (2027)",
+   "extrait_source": "L’augmentation du leasing social pour que les classes populaires et les classes moyennes puissent bénéficier d’une voiture électrique ( +1Md€ )",
+   "confronte_avec": {
+    "mesure_programme": "p1c3-001",
+    "texte": "Créer un parc social de voitures électriques. Créer une offre de location sociale (leasing social) d’un million de véhicules sur le quinquennat en favorisant les véhicules européens. Conditionner les aides aux constructeurs à trois critères simples : leur score environnemental, la relocalisation de la production de 75 % des équipements et composants en Europe et un prix accessible. Mettre fin aux dérogations des loueurs de véhicules sur la fiscalité des voitures thermiques. Maintenir l’objectif de 100 % de véhicules zéro émission en 2035 pour les ventes de véhicules neufs. Augmenter la réparabilité des voitures. Créer un parc social de voiture bas carbone en milieu rural et périurbain en s’appuyant sur les expériences d’autopartage et en développant le marché de l’occasion. Augmenter plus rapidement le malus de poids en adoptant une trajectoire de baisse des poids des véhicules au niveau européen/français. Développer les stations de recharge partout sur le territoire et en priorité dans les zones avec une forte concentration de HLM. Soutenir la production de batteries en France et en Europe en intégrant une obligation d’une part de composants produits localement."
+   },
+   "verdict": "Cohérent",
+   "constat": "même sens : 7 scrutin(s), groupe pour 7 ; sens inverse : 7 scrutin(s), groupe contre 7.",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V278",
+     "numero": 278,
+     "date": "2024-11-06",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 22,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 22
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1324 de M. Thiébaut et l'amendement identique suivant après l'article 13 du projet de loi de finances pour 2025 (première lecture).",
+     "ecart": "Action : développer les stations de recharge. Divise par deux la taxe sur les bureaux pour les places de stationnement équipées de recharge (et pour les vélos) ; incitation fiscale limitée au périmètre de cette taxe ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/278"
+    },
+    {
+     "uid": "VTANR5L17V3821",
+     "numero": 3821,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 13,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1462 (rect.) de Mme Lejeune à l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter plus vite le malus au poids. Nouveau barème dès 1 400 kg en 2026 (10 € à 150 € par kilogramme selon la tranche), durci les années suivantes ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3821"
+    },
+    {
+     "uid": "VTANR5L17V3822",
+     "numero": 3822,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 15,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 15
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1179 (rect.) de M. Le Coq à l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter le malus au poids. Abroge l'article L. 421-79 du code des impositions sur les biens et services (exonérations du malus masse) ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3822"
+    },
+    {
+     "uid": "VTANR5L17V3826",
+     "numero": 3826,
+     "date": "2025-11-17",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 15,
+      "abstention": 0,
+      "votants": 15
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2688 de M. Fugit et l'amendement identique suivant à l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter le malus au poids. Maintient l'exonération du malus masse pour tous les véhicules électriques et à hydrogène, et pas seulement ceux à faible empreinte carbone.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3826"
+    },
+    {
+     "uid": "VTANR5L17V3829",
+     "numero": 3829,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 14,
+      "abstention": 0,
+      "votants": 14
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 688 de Mme Lise Magnier et l'amendement identique suivant après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : mettre fin aux dérogations des loueurs. Crée un abattement de 100 kg sur le malus masse pour les loueurs de courte durée.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3829"
+    },
+    {
+     "uid": "VTANR5L17V3833",
+     "numero": 3833,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 14,
+      "abstention": 0,
+      "votants": 14
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 689 de Mme Lise Magnier et l'amendement identique suivant après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : mettre fin aux dérogations des loueurs sur la fiscalité des voitures thermiques. Crée un abattement de 5 g de CO2/km sur le malus pour les loueurs de courte durée.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3833"
+    },
+    {
+     "uid": "VTANR5L17V3834",
+     "numero": 3834,
+     "date": "2025-11-17",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 14,
+      "abstention": 0,
+      "votants": 14
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 531 de M. de Courson après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : mettre fin aux dérogations des loueurs. Abattement de 20 % (malus CO2, article L. 421-70-2) pour les véhicules des loueurs destinés à une location de moins de 24 mois.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3834"
+    },
+    {
+     "uid": "VTANR5L17V3835",
+     "numero": 3835,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 14,
+      "contre": 1,
+      "abstention": 0,
+      "votants": 15
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1463 de M. Le Coq après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter le malus au poids. Étend le malus masse aux véhicules électriques et à hydrogène avec un abattement de 300 kg pour la batterie ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3835"
+    },
+    {
+     "uid": "VTANR5L17V3836",
+     "numero": 3836,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 11,
+      "contre": 0,
+      "abstention": 1,
+      "votants": 12
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1464 de Mme Maximi après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter le malus au poids. Barème 2026 du malus masse dès 1 400 kg (10, 50, 100 puis 150 € par kilogramme) ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3836"
+    },
+    {
+     "uid": "VTANR5L17V3837",
+     "numero": 3837,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 12,
+      "abstention": 0,
+      "votants": 12
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 265 (rect.) de Mme Sylvie Bonnet suivant après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter plus vite le malus au poids. Repousse de 2026 à 2028 l'entrée en vigueur du barème durci de l'article L. 421-75.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3837"
+    },
+    {
+     "uid": "VTANR5L17V3838",
+     "numero": 3838,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 12,
+      "abstention": 0,
+      "votants": 12
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 398 de M. le Fur et l'amendement identique suivant après l'article 13 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : augmenter plus vite le malus au poids. Repousse de 2026 à 2027 le barème durci de l'article L. 421-75.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3838"
+    },
+    {
+     "uid": "VTANR5L17V5075",
+     "numero": 5075,
+     "date": "2026-01-15",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 6,
+      "abstention": 0,
+      "votants": 6
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 176 de M. Jean-Philippe Tanguy à l'article 13 du projet de loi de finances pour 2026 (nouvelle lecture).",
+     "ecart": "Action : augmenter le malus au poids. Exonère du malus masse tous les véhicules électriques et à hydrogène et ceux des familles de trois enfants et plus ; nouvelle lecture.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/5075"
+    },
+    {
+     "uid": "VTANR5L17V9531",
+     "numero": 9531,
+     "date": "2026-11-02",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2583 (rect.) de Mme Lejeune à l'article 25 du projet de loi de finances pour 2027 (première lecture).",
+     "ecart": "Action : augmenter plus vite le malus au poids. Barème dès 1 400 kg à compter de 2027, puis barèmes plus progressifs ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9531"
+    },
+    {
+     "uid": "VTANR5L17V9623",
+     "numero": 9623,
+     "date": "2026-11-03",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 10,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 10
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 4024 de Mme Lejeune à l'article 28 du projet de loi de finances pour 2027 (première lecture).",
+     "ecart": "Action : augmenter le malus au poids. Abroge l'article L. 421-79 (exonérations du malus masse) ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9623"
+    }
+   ],
+   "mesures_secondaires": []
+  },
+  {
+   "code": "D05",
+   "type": "depense",
+   "libelle_chiffrage": "Plan d'urgence climatique dans les territoires dits d'outre-mer",
+   "source": "Budget 2027, p. 7",
+   "montant": "+0,4 Md€ (2027)",
+   "extrait_source": "L’adoption d’un plan d'urgence dans les territoires dits d’outre-mer qui sont en première ligne face au réchauffement climatique ( +0,4 Md€ )",
+   "confronte_avec": {
+    "mesure_programme": "p6c46-003",
+    "texte": "Accélérer la transition écologique par un plan énergétique visant à une autonomie fondée sur les énergies renouvelables, par une rénovation des bâtiments et des logements et une adaptation des territoires aux conséquences du réchauffement climatique en particulier le long des littoraux. Adopter et financer un plan de lutte contre les sargasses qui généralise le ramassage en mer avant échouage pour limiter les émanations toxiques et étendre la reconnaissance de catastrophe naturelle en cas d’échouage massif."
+   },
+   "verdict": "Pas de scrutin public",
+   "constat": "Aucun scrutin public trouvé par la règle de recherche indiquée (dispositif ou intitulé).",
+   "scrutins": [],
+   "mesures_secondaires": []
+  },
+  {
+   "code": "D06",
+   "type": "depense",
+   "libelle_chiffrage": "Plan « biodiversité »",
+   "source": "Budget 2027, p. 7",
+   "montant": "+1 Md€ (2027)",
+   "extrait_source": "Un plan “biodiversité” afin de préserver les écosystèmes",
+   "confronte_avec": {
+    "mesure_programme": "p1c5-002",
+    "texte": "Adopter et financer une stratégie de restauration de la biodiversité avec une attention particulière à la protection des pollinisateurs. Intégrer un volet spécifique pour protéger la vie dite « sauvage »et assurer son équilibre avec les activités humaines. Permettre un accès équitable à la nature pour toutes et tous et à ses bénéfices sur le bien-être. Protéger l’intégrité physique des animaux sauvages en faisant respecter les mesures de conservation des espèces protégées et en ouvrant des centres de soin dédiés. Protéger leurs habitats naturels dans et hors des zones de protection renforcées."
+   },
+   "verdict": "À juger",
+   "constat": "même sens : 6 scrutin(s), groupe pour 5, absent du scrutin 1 ; sens inverse : 20 scrutin(s), groupe contre 20. Dont 1 scrutin(s) à juger.",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V2141",
+     "numero": 2141,
+     "date": "2025-05-28",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 21,
+      "abstention": 0,
+      "votants": 21
+     },
+     "effet": "cohérent",
+     "intitule": "le sous-amendement n° 2769 de M. Mazars et le sous-amendement identique suivant à l'amendement n° 2582 du Gouvernement après l’article 15 (examen prioritaire) du projet de loi de simplification de la vie économique (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Sous-amendement : l’État statue sur la raison impérative d’intérêt public majeur dès la déclaration de projet, y compris pour des projets antérieurs.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2141"
+    },
+    {
+     "uid": "VTANR5L17V2143",
+     "numero": 2143,
+     "date": "2025-05-28",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 21,
+      "abstention": 0,
+      "votants": 21
+     },
+     "effet": "cohérent",
+     "intitule": "le sous-amendement n° 2768 de M. Mazars à l'amendement n° 2582 du Gouvernement après l’article 15 (examen prioritaire) du projet de loi de simplification de la vie économique (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Sous-amendement : reconnaissance anticipée de la raison impérative d’intérêt public majeur étendue aux projets déclarés avant la loi.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2143"
+    },
+    {
+     "uid": "VTANR5L17V2144",
+     "numero": 2144,
+     "date": "2025-05-28",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 21,
+      "abstention": 0,
+      "votants": 21
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2582 du Gouvernement après l’article 15 (examen prioritaire) du projet de loi de simplification de la vie économique (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Amendement du Gouvernement : la raison impérative d’intérêt public majeur, condition de la dérogation espèces protégées, peut être reconnue dès la déclaration de projet et n’est plus contestable contre la dérogation.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2144"
+    },
+    {
+     "uid": "VTANR5L17V2145",
+     "numero": 2145,
+     "date": "2025-05-28",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 16,
+      "abstention": 0,
+      "votants": 16
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 135 de M. Rolland après l’article 15 (examen prioritaire) du projet de loi de simplification de la vie économique (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Nouveau motif de dérogation espèces protégées pour l’aménagement des domaines skiables.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2145"
+    },
+    {
+     "uid": "VTANR5L17V2208",
+     "numero": 2208,
+     "date": "2025-06-02",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "absent du scrutin",
+      "pour": 0,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 0
+     },
+     "effet": "à juger",
+     "intitule": "la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi relative à la raison impérative d'intérêt public majeur de la liaison autoroutière entre Castres et Toulouse (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées et protéger les habitats. Motion de rejet préalable d’une proposition de loi qui reconnaît la raison impérative d’intérêt public majeur (condition de dérogation à la protection des espèces) d’une liaison autoroutière.",
+     "vigilance": [
+      "à juger (arbitrage 10) : L'intitulé ne nomme ni les espèces protégées ni leurs habitats : le lien passe par le régime de dérogation que suppose la raison impérative d'intérêt public majeur, et l'objet direct est une autoroute."
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2208"
+    },
+    {
+     "uid": "VTANR5L17V6904",
+     "numero": 6904,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 13,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 87 de Mme Pochon à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Réécriture de l’article sur le loup : mesures de gestion fondées sur des données scientifiques annuelles et sur le bon état écologique de la population.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6904"
+    },
+    {
+     "uid": "VTANR5L17V6907",
+     "numero": 6907,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 11,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1087 de Mme Brulebois et les amendements identiques suivants à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Tirs létaux sur le loup par l’éleveur pendant huit jours après une attaque, délégables sans condition préalable.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6907"
+    },
+    {
+     "uid": "VTANR5L17V6908",
+     "numero": 6908,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 11,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 89 de M. Tivoli à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Remplace l’objectif de maintien du loup dans un état de conservation favorable par celui de « préservation de l’espèce ».",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6908"
+    },
+    {
+     "uid": "VTANR5L17V6910",
+     "numero": 6910,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 11,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 78 de Mme Pochon à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Gestion du loup graduée : protection des troupeaux, effarouchement non létal, puis tir létal.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6910"
+    },
+    {
+     "uid": "VTANR5L17V6915",
+     "numero": 6915,
+     "date": "2026-05-26",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 19,
+      "abstention": 0,
+      "votants": 19
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 895 de Mme Pantel à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Intervention des lieutenants de louveterie autorisée par le préfet même sur un élevage non protégé.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6915"
+    },
+    {
+     "uid": "VTANR5L17V6916",
+     "numero": 6916,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 19,
+      "abstention": 0,
+      "votants": 19
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 897 de Mme Pantel à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Procédures simplifiées pour les mesures de gestion du loup sur des exploitations en zones protégées et non protégées.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6916"
+    },
+    {
+     "uid": "VTANR5L17V6918",
+     "numero": 6918,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 19,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 19
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 79 de Mme Pochon à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Destruction de loups conditionnée à la mise en place de moyens de protection des troupeaux.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6918"
+    },
+    {
+     "uid": "VTANR5L17V6921",
+     "numero": 6921,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 17,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 17
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 80 de Mme Pochon à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Ordre de priorité des mesures (protection, effarouchement, tirs non létaux, tirs létaux, tirs de défense) et suspension possible pour garantir un état de conservation favorable.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6921"
+    },
+    {
+     "uid": "VTANR5L17V6922",
+     "numero": 6922,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 18,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 18
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 81 de Mme Pochon à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Moyens de protection des troupeaux placés avant les autres mesures de gestion du loup.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6922"
+    },
+    {
+     "uid": "VTANR5L17V6923",
+     "numero": 6923,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 13,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 372 de Mme Grangier à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. La réduction de la vulnérabilité des bovins et équins ne conditionne plus les mesures de destruction.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6923"
+    },
+    {
+     "uid": "VTANR5L17V6924",
+     "numero": 6924,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 13,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 91 de M. Tivoli à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Hausse des quotas de prélèvement de loups par le préfet, jusqu’à 15 % du quota initial.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6924"
+    },
+    {
+     "uid": "VTANR5L17V6925",
+     "numero": 6925,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 13,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 392 de Mme Florence Goulet à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Autorisation de tirs de défense immédiate du loup en cas d’attaque ou de menace imminente.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6925"
+    },
+    {
+     "uid": "VTANR5L17V6926",
+     "numero": 6926,
+     "date": "2026-05-26",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 13,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 394 de Mme Florence Goulet à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Dérogation permettant des dispositifs de vision thermique sur les armes pour les tirs de défense contre le loup.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6926"
+    },
+    {
+     "uid": "VTANR5L17V6929",
+     "numero": 6929,
+     "date": "2026-05-26",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 7,
+      "abstention": 0,
+      "votants": 7
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1422 de M. David Magnier à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Tir de défense contre le loup présumé légitime, sans autorisation préalable.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6929"
+    },
+    {
+     "uid": "VTANR5L17V6945",
+     "numero": 6945,
+     "date": "2026-05-27",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 11,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 624 (rect.) de Mme Allemand à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Lunettes de tir thermiques autorisables pour les éleveurs, 30 jours, sous conditions de formation.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6945"
+    },
+    {
+     "uid": "VTANR5L17V6946",
+     "numero": 6946,
+     "date": "2026-05-27",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 11,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 179 de M. Warsmann et les amendements identiques suivants à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Lunettes de tir à intensification de lumière ou infrarouge autorisables pour les éleveurs, 30 jours, sous conditions de formation.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6946"
+    },
+    {
+     "uid": "VTANR5L17V6947",
+     "numero": 6947,
+     "date": "2026-05-27",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 9,
+      "abstention": 2,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 181 de M. Warsmann et l'amendement identique suivant à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Dispositifs de repérage thermique ou à amplification de lumière ouverts aux éleveurs pour les tirs de défense.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6947"
+    },
+    {
+     "uid": "VTANR5L17V6949",
+     "numero": 6949,
+     "date": "2026-05-27",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 11,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 477 de M. Blairy à l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Réquisition des lieutenants de louveterie par les maires en cas de prédation du loup.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6949"
+    },
+    {
+     "uid": "VTANR5L17V6954",
+     "numero": 6954,
+     "date": "2026-05-27",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 5,
+      "abstention": 0,
+      "votants": 5
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1217 de M. Dutremble après l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Gestion des espèces prédatrices, dont le loup, subordonnée en priorité à la préservation des troupeaux.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6954"
+    },
+    {
+     "uid": "VTANR5L17V6955",
+     "numero": 6955,
+     "date": "2026-05-27",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 5,
+      "abstention": 0,
+      "votants": 5
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1076 de M. Schreck après l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Élevages attaqués ou menacés réputés relever d’une raison impérative d’intérêt public majeur pour les dérogations.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6955"
+    },
+    {
+     "uid": "VTANR5L17V6956",
+     "numero": 6956,
+     "date": "2026-05-27",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 6,
+      "abstention": 0,
+      "votants": 6
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 926 de M. Dutremble après l'article 14 (examen prioritaire) du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+     "ecart": "Action : faire respecter les mesures de conservation des espèces protégées. Irresponsabilité pénale de l’éleveur qui détruit un loup pour défendre son troupeau.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6956"
+    }
+   ],
+   "mesures_secondaires": [
+    {
+     "id": "p1c5-006",
+     "verdict": "Cohérent"
+    }
+   ]
+  },
+  {
+   "code": "D07",
+   "type": "depense",
+   "libelle_chiffrage": "Rénovation des logements : hausse de MaPrimeRénov'",
+   "source": "Budget 2027, p. 8",
+   "montant": "+1,4 Md€ (2027)",
+   "extrait_source": "La rénovation des logements en augmentant MaPrimeRénov de +1,4 Md€",
+   "confronte_avec": {
+    "mesure_programme": "p1c2-008",
+    "texte": "Sortir un million de personnes chaque année de la précarité énergétique en atteignant 500 000 rénovations performantes par an via MaPrimeRénov’. Prendre en charge directement le coût des rénovations pour les propriétaires à faible revenu en simplifiant les démarches, en créant un guichet unique d’accompagnement. Augmenter le plafond et élargir les conditions d’octroi de l’Éco-prêt à taux zéro pour les classes moyennes. Développer le « prêt avance rénovation » permettant un prêt hypothécaire finançant le reste à charge et récupérable lors de la vente future du logement ou lors de la succession. Préciser le diagnostic de performance énergétique (DPE) en développant l’étiquette « confort d’été » et en vérifiant que la norme Bâtiment Basse Consommation (BBC) implique une consommation inférieure au maximum de la classe A. Maintenir l'interdiction de la remise en location des logements classés F en 2028 et E en 2034 et n’envisager des exceptions pour les petits propriétaires que sous réserve d’une baisse de loyer temporaire de 30 % et d’un engagement à réaliser des travaux de rénovation dans les deux ans."
+   },
+   "verdict": "Tension",
+   "constat": "même sens : 8 scrutin(s), groupe pour 5, non votant 3 ; sens inverse : 6 scrutin(s), groupe contre 6.",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V661",
+     "numero": 661,
+     "date": "2025-01-29",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 12,
+      "abstention": 0,
+      "votants": 12
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 25 de M. Alfandari et l'amendement identique suivant à l'article premier de la proposition de loi visant à prévenir les litiges relatifs aux obligations de décence énergétique et à sécuriser leur application en copropriété (première lecture).",
+     "ecart": "Action : maintenir l'interdiction de louer les logements F en 2028 et E en 2034. Repousse le calendrier : G exclu en 2029, F en 2032, E en 2038.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/661"
+    },
+    {
+     "uid": "VTANR5L17V665",
+     "numero": 665,
+     "date": "2025-01-29",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 10,
+      "abstention": 0,
+      "votants": 10
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 24 de M. Jolivet à l'article premier de la proposition de loi visant à prévenir les litiges relatifs aux obligations de décence énergétique et à sécuriser leur application en copropriété (première lecture).",
+     "ecart": "Action : exceptions seulement avec baisse de loyer de 30 % et travaux sous deux ans. Ajoute une exception à l'obligation de décence énergétique en copropriété dès qu'un fonds de travaux est alimenté, sans baisse de loyer ni délai.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/665"
+    },
+    {
+     "uid": "VTANR5L17V666",
+     "numero": 666,
+     "date": "2025-01-29",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 11,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 48 de M. Cosson à l'article premier de la proposition de loi visant à prévenir les litiges relatifs aux obligations de décence énergétique et à sécuriser leur application en copropriété (première lecture).",
+     "ecart": "Action : exceptions seulement avec baisse de loyer de 30 % et travaux sous deux ans. Exception à la décence énergétique dès la signature d'un contrat de travaux réalisés « dans un délai raisonnable », sans baisse de loyer et pour tout bailleur.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/666"
+    },
+    {
+     "uid": "VTANR5L17V670",
+     "numero": 670,
+     "date": "2025-01-29",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 13,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 26 de M. Alfandari à l'article premier de la proposition de loi visant à prévenir les litiges relatifs aux obligations de décence énergétique et à sécuriser leur application en copropriété (première lecture).",
+     "ecart": "Action : maintenir l'interdiction de louer les passoires. Remplace les conséquences de l'indécence énergétique par une révision du loyer à la demande du locataire.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/670"
+    },
+    {
+     "uid": "VTANR5L17V2591",
+     "numero": 2591,
+     "date": "2025-06-19",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "non votant",
+      "pour": 0,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 0
+     },
+     "effet": "tension",
+     "intitule": "l'amendement n° 475 de M. Fugit à l'article 9 de la proposition de loi portant programmation nationale énergie et climat pour les années 2025 à 2035 (première lecture).",
+     "ecart": "Action : prise en charge des rénovations des ménages modestes et MaPrimeRénov'. Objectif de reste à charge soutenable et pérennisation de la prime, sans chiffre ; amendement d'un autre groupe.",
+     "vigilance": [
+      "aucun député du groupe votant : compté comme tension (arbitrage 6)"
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2591"
+    },
+    {
+     "uid": "VTANR5L17V2592",
+     "numero": 2592,
+     "date": "2025-06-19",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "non votant",
+      "pour": 0,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 0
+     },
+     "effet": "tension",
+     "intitule": "l'amendement n° 442 de M. Lenormand à l'article 9 de la proposition de loi portant programmation nationale énergie et climat pour les années 2025 à 2035 (première lecture).",
+     "ecart": "Action : rénovations performantes via MaPrimeRénov'. Inscrit le soutien de MaPrimeRénov' aux rénovations globales, sans objectif de 500 000 par an ; amendement d'un autre groupe.",
+     "vigilance": [
+      "aucun député du groupe votant : compté comme tension (arbitrage 6)"
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2592"
+    },
+    {
+     "uid": "VTANR5L17V2594",
+     "numero": 2594,
+     "date": "2025-06-19",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "non votant",
+      "pour": 0,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 0
+     },
+     "effet": "tension",
+     "intitule": "l'amendement n° 380 de M. Tavel après l'article 9 de la proposition de loi portant programmation nationale énergie et climat pour les années 2025 à 2035 (première lecture).",
+     "ecart": "Action : prendre en charge le coût des rénovations des propriétaires modestes. Reste à charge zéro pour les ménages les plus modestes en rénovation performante ; amendement d'un autre groupe.",
+     "vigilance": [
+      "aucun député du groupe votant : compté comme tension (arbitrage 6)"
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2594"
+    },
+    {
+     "uid": "VTANR5L17V3816",
+     "numero": 3816,
+     "date": "2025-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 550 de Mme Battistel après l'article 12 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : élargir l'éco-prêt à taux zéro. Ajoute aux travaux éligibles les installations photovoltaïques de 9 kWc au plus ; ne touche pas au plafond ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3816"
+    },
+    {
+     "uid": "VTANR5L17V9368",
+     "numero": 9368,
+     "date": "2026-10-30",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 10,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 10
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2631 de Mme Battistel après l'article 7 du projet de loi de finances pour 2027 (première lecture).",
+     "ecart": "Action : élargir l'éco-prêt à taux zéro. Ajoute aux travaux éligibles les installations photovoltaïques de 9 kWc au plus ; ne touche pas au plafond ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9368"
+    },
+    {
+     "uid": "VTANR5L17V9918",
+     "numero": 9918,
+     "date": "2026-11-17",
+     "sort": "rejeté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 17,
+      "abstention": 0,
+      "votants": 17
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 578 de Mme Rey-Rinchet et l'amendement identique suivant à l'article 6 (examen prioritaire) du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+     "ecart": "Action : maintenir l'interdiction de louer les logements F et E. Rétablit les articles 6 et 20-1 de la loi de 1989 dans leur version antérieure à la loi Climat et résilience et abroge les II et III de son article 160.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9918"
+    },
+    {
+     "uid": "VTANR5L17V9919",
+     "numero": 9919,
+     "date": "2026-11-17",
+     "sort": "adopté",
+     "sens": "sens inverse",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 16,
+      "abstention": 0,
+      "votants": 16
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 85 de M. Falcon à l'article 6 (examen prioritaire) du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+     "ecart": "Action : maintenir l'interdiction de louer les logements F et E. Remplace les classes du DPE par un seuil de consommation, supprime les alinéas 3 à 10 de l'article 6 et abroge les II et III de l'article 160 de la loi Climat et résilience ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9919"
+    },
+    {
+     "uid": "VTANR5L17V9920",
+     "numero": 9920,
+     "date": "2026-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 12,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 12
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 845 de M. Piquemal après l'article 6 (examen prioritaire) du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+     "ecart": "Action : maintenir l'interdiction de louer les passoires. Ajoute une amende administrative (jusqu'à 5 000 € ou 15 000 €) en cas de location contraire à la décence énergétique ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9920"
+    },
+    {
+     "uid": "VTANR5L17V9938",
+     "numero": 9938,
+     "date": "2026-11-17",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 13,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 790 de Mme Trouvé à l'article premier du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+     "ecart": "Action : rénovations performantes. Réserve les financements de rénovation du programme de renouvellement urbain aux opérations atteignant au moins la classe C ; périmètre limité à ce programme ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9938"
+    },
+    {
+     "uid": "VTANR5L17V10021",
+     "numero": 10021,
+     "date": "2026-11-18",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 11,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 902 de M. Nicolas Bonnet après l'article 6 bis du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+     "ecart": "Action : préciser le DPE (confort d'été). Le diagnostic de l'article L. 126-26 tient compte du climat actuel et à venir ; ne crée pas d'étiquette dédiée ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10021"
+    }
+   ],
+   "mesures_secondaires": []
+  },
+  {
+   "code": "D08",
+   "type": "depense",
+   "libelle_chiffrage": "Rétablissement du Fonds vert (adaptation et rafraîchissement des bâtiments publics)",
+   "source": "Budget 2027, p. 8",
+   "montant": "+1,9 Md€ (2027)",
+   "extrait_source": "Le rétablissement du Fonds vert pour permettre aux collectivités de s’adapter et de rafraîchir les bâtiments publics",
+   "confronte_avec": {
+    "libelle_chiffrage": "Rétablissement du Fonds vert pour permettre aux collectivités de s'adapter et de rafraîchir les bâtiments publics (établissements de santé, hôpitaux, EHPAD, crèches) : +1,9 Md€ (dossier de presse « Budget 2027 », 26/08/2026)."
+   },
+   "verdict": "Pas de scrutin public",
+   "constat": "Aucun scrutin public trouvé par la règle de recherche indiquée (dispositif ou intitulé).",
+   "scrutins": [],
+   "mesures_secondaires": [
+    {
+     "id": "p1c4-001",
+     "verdict": "Cohérent"
+    }
+   ]
+  },
+  {
+   "code": "D09",
+   "type": "depense",
+   "libelle_chiffrage": "Plan de rénovation du bâti scolaire",
+   "source": "Budget 2027, p. 8",
+   "montant": "2 Md€ par an de l'État dès 2027",
+   "extrait_source": "un investissement de 2 milliards d’euros par an de la part de l’Etat est à notre sens nécessaire dès 2027",
+   "confronte_avec": {
+    "libelle_chiffrage": "Plan de rénovation du bâti scolaire (isolation thermique, habitabilité en été des écoles, collèges et lycées) : investissement de l'État de 2 milliards d'euros par an dès 2027 (dossier de presse « Budget 2027 », 26/08/2026)."
+   },
+   "verdict": "Pas de scrutin public",
+   "constat": "Aucun scrutin public trouvé par la règle de recherche indiquée (dispositif ou intitulé).",
+   "scrutins": [],
+   "mesures_secondaires": [
+    {
+     "id": "p1c4-001",
+     "verdict": "Cohérent"
+    }
+   ]
+  },
+  {
+   "code": "D10",
+   "type": "depense",
+   "libelle_chiffrage": "Renforcement des flottes aériennes de lutte contre les incendies",
+   "source": "Budget 2027, p. 8",
+   "montant": "260 M€ (2027)",
+   "extrait_source": "Dès 2027, les Écologistes demandent 260 millions d'euros pour renforcer les flottes aériennes de lutte contre les incendies",
+   "confronte_avec": {
+    "mesure_programme": "p1c4-007",
+    "texte": "Adapter les missions et les moyens de la sécurité civile à la nouvelle donne climatique. Faire évoluer les missions des pompiers vers la prévention, l’anticipation et la résilience territoriale. Donner les moyens aux Services Départementaux d’Incendies et de Secours (SDIS) d’anticiper les risques (débroussaillement stratégique, zones tampons…), de sensibiliser les populations et d’affiner leurs plans d’intervention. Doubler les moyens matériels de la sécurité civile avec une flotte aérienne renforcée (Canadair, Dash, hélicoptères lourds), des unités spécialisées interrégionales et des stocks stratégiques de matériel. Pouvoir affronter plusieurs méga-incendies simultanés sur plusieurs régions."
+   },
+   "verdict": "Cohérent",
+   "constat": "même sens : 9 scrutin(s), groupe pour 8, contre 1. Dont 1 position(s) non représentative(s) (3 députés ou moins).",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V302",
+     "numero": 302,
+     "date": "2024-11-07",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 7,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 7
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2568 de Mme Pantel après l'article 16 du projet de loi de finances pour 2025 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Affecte une « part sécurité civile » de la taxe de séjour au service d'incendie et de secours ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/302"
+    },
+    {
+     "uid": "VTANR5L17V304",
+     "numero": 304,
+     "date": "2024-11-07",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 10,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 10
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 626 de Mme Regol après l'article 16 du projet de loi de finances pour 2025 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Taxe additionnelle de 20 % à la taxe de séjour affectée au SDIS.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/304"
+    },
+    {
+     "uid": "VTANR5L17V3124",
+     "numero": 3124,
+     "date": "2025-10-27",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 13,
+      "contre": 0,
+      "abstention": 2,
+      "votants": 15
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2829 de Mme Pantel après l'article 2 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : anticiper les risques (débroussaillement). Crédit d'impôt pour les travaux de débroussaillement obligatoires des particuliers ; soutien aux propriétaires plutôt qu'aux SDIS ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3124"
+    },
+    {
+     "uid": "VTANR5L17V3574",
+     "numero": 3574,
+     "date": "2025-11-08",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 3,
+      "abstention": 0,
+      "votants": 3
+     },
+     "effet": "non représentatif",
+     "intitule": "l'amendement n° 1629 de M. Rancoule et l'amendement identique suivant après l'article 12 du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Expérimentation de trois ans : une fraction de la taxe sur les conventions d'assurance reversée aux SDIS ; amendement d'un autre groupe.",
+     "vigilance": [
+      "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3574"
+    },
+    {
+     "uid": "VTANR5L17V4074",
+     "numero": 4074,
+     "date": "2025-11-20",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 9,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 9
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 3166 de Mme Pantel après l'article 27 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Complète la contribution des communes aux SDIS par une « taxe de séjour sécurité civile » ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4074"
+    },
+    {
+     "uid": "VTANR5L17V4076",
+     "numero": 4076,
+     "date": "2025-11-20",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 11,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 2813 de Mme Regol après l'article 27 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Crée une contribution des assureurs affectée aux SDIS.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4076"
+    },
+    {
+     "uid": "VTANR5L17V4114",
+     "numero": 4114,
+     "date": "2025-11-21",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 3655 de Mme Pantel après l'article 27 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Porte de 6,45 % à 10,45 % la fraction de taxe affectée aux départements et l'oriente vers les SDIS ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4114"
+    },
+    {
+     "uid": "VTANR5L17V8884",
+     "numero": 8884,
+     "date": "2026-10-19",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 13,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 3371 de Mme Pantel après l'article 35 (examen prioritaire) du projet de loi de finances pour 2027 (première lecture).",
+     "ecart": "Action : moyens de prévention des feux de forêt. Rend éligibles au FCTVA l'entretien des pistes, points d'eau et coupures de défense des forêts contre l'incendie ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8884"
+    },
+    {
+     "uid": "VTANR5L17V8924",
+     "numero": 8924,
+     "date": "2026-10-21",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 306 (rect.) de Mme Panonacle après l'article 4 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
+     "ecart": "Action : donner des moyens aux SDIS. Réduction de la cotisation employeur des SDIS à la caisse de retraite des agents locaux sur certaines périodes ; allègement de charges ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8924"
+    }
+   ],
+   "mesures_secondaires": []
+  },
+  {
+   "code": "D11",
+   "type": "depense",
+   "libelle_chiffrage": "Doublement de la fraction de la taxe sur les contrats d'assurance affectée aux services d'incendie et de secours",
+   "source": "Budget 2027, p. 8",
+   "montant": "1,5 Md€ de ressources supplémentaires pour les départements",
+   "extrait_source": "le doublement de la fraction de la taxe sur les contrats d'assurance affectée aux services d'incendie et de secours , soit 1,5 milliard d'euros de ressources supplémentaires pour les départements",
+   "confronte_avec": {
+    "libelle_chiffrage": "Doublement de la fraction de la taxe sur les contrats d'assurance (TSCA) affectée aux services d'incendie et de secours : 1,5 milliard d'euros de ressources supplémentaires pour les départements (dossier de presse « Budget 2027 », 26/08/2026)."
+   },
+   "verdict": "Cohérent",
+   "constat": "même sens : 3 scrutin(s), groupe contre 2, pour 1. Dont 2 position(s) non représentative(s) (3 députés ou moins).",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V3574",
+     "numero": 3574,
+     "date": "2025-11-08",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 3,
+      "abstention": 0,
+      "votants": 3
+     },
+     "effet": "non représentatif",
+     "intitule": "l'amendement n° 1629 de M. Rancoule et l'amendement identique suivant après l'article 12 du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
+     "ecart": "Action : doubler la fraction de TSCA affectée aux services d'incendie et de secours. Reversement intégral aux départements, pour les SDIS, d'une autre fraction de la TSCA (celle du b de l'article 1001), à titre expérimental pendant trois ans.",
+     "vigilance": [
+      "seuls 3 députés du groupe ont voté : position non représentative (arbitrage 9)"
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3574"
+    },
+    {
+     "uid": "VTANR5L17V4114",
+     "numero": 4114,
+     "date": "2025-11-21",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 3655 de Mme Pantel après l'article 27 du projet de loi de finances pour 2026 (première lecture).",
+     "ecart": "Action : doubler la fraction de TSCA affectée aux services d'incendie et de secours. Fraction des départements portée de 6,45 % à 10,45 % (+4 points, contre un doublement à 12,9 %).",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4114"
+    },
+    {
+     "uid": "VTANR5L17V9419",
+     "numero": 9419,
+     "date": "2026-10-30",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "contre",
+      "pour": 0,
+      "contre": 2,
+      "abstention": 0,
+      "votants": 2
+     },
+     "effet": "non représentatif",
+     "intitule": "l'amendement n° 1767 de M. Rancoule à l'article 14 du projet de loi de finances pour 2027 (première lecture).",
+     "ecart": "Action : doubler la fraction de TSCA affectée aux services d'incendie et de secours. Fraction des départements portée de 6,45 % à 7,35 % (+0,9 point, environ 200 M€ selon l'exposé), en remplacement d'une hausse de TSCA affectée à l'État.",
+     "vigilance": [
+      "seuls 2 députés du groupe ont voté : position non représentative (arbitrage 9)"
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9419"
+    }
+   ],
+   "mesures_secondaires": [
+    {
+     "id": "p1c4-007",
+     "verdict": "Cohérent"
+    }
+   ]
+  },
+  {
+   "code": "D12",
+   "type": "depense",
+   "libelle_chiffrage": "Plan national d'adaptation au changement climatique",
+   "source": "Programme, p. 27 (proposition 4-1)",
+   "montant": "7 Md€ par an d'ici 2032",
+   "extrait_source": "Doter de 7 milliards d’euros par an d'ici 2032 le Plan national d’adaptation au changement climatique",
+   "confronte_avec": {
+    "mesure_programme": "p1c4-001",
+    "texte": "Doter de 7 milliards d’euros par an d'ici 2032 le Plan national d’adaptation au changement climatique pour affronter les risques climatiques et protéger efficacement la population. Empêcher la mal-adaptation. Lutter contre les feux de forêts et les inondations. Adapter les infrastructures et la protection des personnes et de leurs biens. Rafraîchir les bâtiments publics (hôpitaux, EHPAD, établissements de santé, crèches, écoles et établissements éducatifs) par la rénovation et l’installation de climatiseurs dans les principaux lieux de vie. Créer un droit opposable à des protections solaires aux fenêtres et en leur absence bénéficier d’une réduction de loyer automatique."
+   },
+   "verdict": "Cohérent",
+   "constat": "même sens : 4 scrutin(s), groupe pour 4.",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V2390",
+     "numero": 2390,
+     "date": "2025-06-13",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 865 de M. Fournier à l'article 20 bis A (supprimé) du projet de loi de simplification de la vie économique (première lecture).",
+     "ecart": "Action : droit à des protections solaires aux fenêtres. Ajoute ces travaux à la liste de l'article L. 632-2-1 du code du patrimoine (procédure allégée en abords protégés) : facilitation, ni droit opposable ni baisse de loyer ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2390"
+    },
+    {
+     "uid": "VTANR5L17V6069",
+     "numero": 6069,
+     "date": "2026-04-08",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 13,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 13
+     },
+     "effet": "cohérent",
+     "intitule": "l'ensemble de la proposition de loi visant à reconnaître une politique nationale d'adaptation au changement climatique et à adapter les mécanismes d'assurance (première lecture).",
+     "ecart": "Action : doter le plan national d'adaptation de 7 Md€ par an. Proposition de loi d'un autre groupe qui reconnaît une politique nationale d'adaptation et adapte l'assurance ; aucun montant dans l'intitulé.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6069"
+    },
+    {
+     "uid": "VTANR5L17V7025",
+     "numero": 7025,
+     "date": "2026-05-28",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 5,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 5
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 71 de Mme Chatelain après l'article 3 de la proposition de loi pour la mobilisation de l'habitat existant en réponse à la crise du logement (première lecture).",
+     "ecart": "Action : droit à des protections solaires aux fenêtres. Facilite leur installation en copropriété (autorisation et travaux d'intérêt collectif) ; ni droit opposable ni baisse de loyer ; amendement d'un autre groupe.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7025"
+    },
+    {
+     "uid": "VTANR5L17V10020",
+     "numero": 10020,
+     "date": "2026-11-18",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 11,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 11
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 848 de M. Ratenon après l'article 6 bis du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+     "ecart": "Action : protections solaires et rafraîchissement des logements. Outre-mer : les travaux de confort d'été de la rénovation performante incluent protections solaires, ventilation et brasseurs d'air ; version locale.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10020"
+    }
+   ],
+   "mesures_secondaires": []
+  },
+  {
+   "code": "D13",
+   "type": "depense",
+   "libelle_chiffrage": "Loi intégrale contre les violences sexistes et sexuelles",
+   "source": "Programme, p. 133 (proposition 38-1)",
+   "montant": "3 Md€",
+   "extrait_source": "Adopter une loi intégrale pour lutter contre les violences sexistes et sexuelles (VSS) dotée de 3 milliards d’euros",
+   "confronte_avec": {
+    "mesure_programme": "p6c38-001",
+    "texte": "Adopter une loi intégrale pour lutter contre les violences sexistes et sexuelles (VSS) dotée de 3 milliards d’euros. Soutenir les associations de défense des droits. Former la haute fonction publique – en particulier dans la justice, la gendarmerie et le corps préfectoral – aux VSS. Lutter contre le harcèlement des femmes en ligne et sur les réseaux sociaux."
+   },
+   "verdict": "À juger",
+   "constat": "même sens : 3 scrutin(s), groupe pour 3. Dont 1 scrutin(s) à juger.",
+   "scrutins": [
+    {
+     "uid": "VTANR5L17V8527",
+     "numero": 8527,
+     "date": "2026-10-05",
+     "sort": "rejeté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 4,
+      "contre": 2,
+      "abstention": 0,
+      "votants": 6
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 336 de Mme Cathala à l'article 3 de la proposition de loi apportant une réponse intégrale au phénomène des violences sexuelles et sexistes contre les femmes et les enfants (première lecture).",
+     "ecart": "Action : former aux VSS, notamment la gendarmerie. Formation préalable exigée des membres des services et unités spécialisés de police judiciaire (article 15-1 du code de procédure pénale) ; périmètre limité à ces enquêteurs.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8527"
+    },
+    {
+     "uid": "VTANR5L17V8539",
+     "numero": 8539,
+     "date": "2026-10-06",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 8,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 8
+     },
+     "effet": "cohérent",
+     "intitule": "l'amendement n° 1169 de Mme Coggia après l'article 3 bis de la proposition de loi apportant une réponse intégrale au phénomène des violences sexuelles et sexistes contre les femmes et les enfants (première lecture).",
+     "ecart": "Action : former la haute fonction publique aux VSS. Périmètre plus étroit : agents des missions diplomatiques et des postes consulaires, formation à l'accueil et à l'orientation des victimes, modalités fixées par décret en Conseil d'État ; justice, gendarmerie et corps préfectoral non visés.",
+     "vigilance": [],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8539"
+    },
+    {
+     "uid": "VTANR5L17V8705",
+     "numero": 8705,
+     "date": "2026-10-13",
+     "sort": "adopté",
+     "sens": "même sens",
+     "vote_groupe": {
+      "position": "pour",
+      "pour": 38,
+      "contre": 0,
+      "abstention": 0,
+      "votants": 38
+     },
+     "effet": "à juger",
+     "intitule": "la proposition de loi apportant une réponse intégrale au phénomène des violences sexuelles et sexistes contre les femmes et les enfants (première lecture).",
+     "ecart": "Action : adopter une loi intégrale contre les VSS dotée de 3 Md€. Vote sur l'ensemble de la proposition de loi en première lecture ; aucun montant de 3 Md€ n'apparaît dans l'intitulé.",
+     "vigilance": [
+      "à juger (arbitrage 10) : Le scrutin porte sur une proposition de loi intégrale contre les violences sexistes et sexuelles, essentiellement pénale, alors que la mesure demande aussi une dotation budgétaire, absente du texte voté. Le même sens se discute."
+     ],
+     "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8705"
+    }
+   ],
+   "mesures_secondaires": []
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "_doc": "Arbitrage 10 (« à juger ») : scrutins dont le même sens se discute. Les raisons sont AFFICHÉES dans l'app : aucune mention interne. Entrées « [audit] … » ajoutées par integre_audit.py ; les autres sont des décisions écrites à la main.",
+ "mesures": {
+  "p6c38-001": {
+   "scrutins": {
+    "8705": "Le scrutin porte sur une proposition de loi intégrale contre les violences sexistes et sexuelles, essentiellement pénale, alors que la mesure demande aussi une dotation budgétaire, absente du texte voté. Le même sens se discute."
+   }
+  },
+  "p1c1-001": {
+   "scrutins": {
+    "2653": "[audit] Le contenu du texte n'est pas visible dans l'intitulé : s'il fixe des objectifs d'énergie décarbonée différents des 44 % d'EnR, le même sens ne vaut que pour la forme d'une loi de programmation."
+   }
+  },
+  "p1c1-003": {
+   "scrutins": {
+    "3957": "[audit] La mesure vise une baisse générale de la fiscalité de l'électricité des consommateurs ; une exonération sectorielle pour quelques industries n'en est qu'un objet voisin.",
+    "4039": "[audit] L'extension du taux réduit au gaz crée un avantage fiscal pour une énergie fossile, alors que la même mesure veut supprimer les niches fiscales favorables aux énergies fossiles.",
+    "4040": "[audit] La baisse ne touche que l'électricité servant à la géothermie : c'est surtout un soutien à cette filière, objet voisin d'une baisse de la fiscalité de l'électricité des consommateurs.",
+    "9543": "[audit] Exonération réservée au chauffage des serres : objet voisin d'une baisse générale de la fiscalité de l'électricité par l'alignement de l'accise sur celle du gaz."
+   }
+  },
+  "p1c1-004": {
+   "scrutins": {
+    "2543": "[audit] La mesure ne soutient qu'un bois-énergie « vertueux » et veut maîtriser les bioénergies ; une mise en avant de la biomasse solide sans condition peut se lire comme un soutien plus large que celui demandé.",
+    "2608": "[audit] C'est une règle sur le périmètre des objectifs (capacités de stockage « éventuellement associées »), sans objectif propre de stockage ; son effet d'accélération du stockage n'est pas explicite.",
+    "2613": "[audit] L'amendement remplace toute la rédaction du 4°, que le dispositif ne montre pas : si elle visait aussi le stockage en général et le pilotage de la demande, l'ajout des STEP s'accompagne d'un retrait."
+   }
+  },
+  "p1c1-005": {
+   "scrutins": {
+    "349": "[audit] Un vote annuel des niveaux d'obligation par la loi n'est pas un débat par mandature sur la part d'économies d'énergie et celle dédiée aux ménages modestes ; l'objet n'est que voisin."
+   }
+  },
+  "p1c1-006": {
+   "scrutins": {
+    "2462": "[audit] La liste omet l'éolien et le solaire, filières centrales de la mesure, et ajoute le nucléaire ; en réécrivant tout le 5° de l'article L. 100-2, l'amendement peut aussi rétrécir l'objectif en vigueur (arbitrage 3).",
+    "3851": "[audit] Le soutien passe par la taxe incitative sur l'énergie renouvelable des transports et non par une aide aux entreprises de la filière ; l'amendement vise aussi des distributeurs de carburants alternatifs « y compris du GNL », fossile.",
+    "4040": "[audit] La mesure demande un soutien fiscal aux entreprises, de la fabrication des composants à la maintenance ; une baisse de TVA pour les usagers ne les aide qu'indirectement.",
+    "7094": "[audit] L'amendement porte sur la compensation due à l'économie agricole, objet voisin du soutien aux entreprises du solaire ; le même scrutin est apparié en sens inverse à p2c12-007 (encadrer l'énergie sur les espaces agricoles), et les deux classements se contredisent."
+   }
+  },
+  "p1c1-008": {
+   "scrutins": {
+    "2523": "[audit] La mesure demande un moratoire sur CIGEO le temps d'étudier la sub-surface ; l'amendement ne prévoit qu'une exploration « complémentaire », qui peut accompagner CIGEO, et parle d'« entreposage » et non de stockage.",
+    "2524": "[audit] Ni la sub-surface ni CIGEO ne sont nommées : l'amendement n'est qu'un objectif général de recherche sur la gestion des déchets, objet voisin de la mesure.",
+    "2616": "[audit] L'amendement réécrit un article existant dont le dispositif ne montre pas l'ancienne rédaction, et l'obligation est tempérée par des « conditions économiquement acceptables »."
+   }
+  },
+  "p1c1-010": {
+   "scrutins": {
+    "2429": "[audit] L'encouragement à l'autoconsommation n'est qu'une petite partie d'une réécriture large des principes de la politique énergétique, sans cadre juridique ni financier pour les communautés énergétiques."
+   }
+  },
+  "p1c2-001": {
+   "scrutins": {
+    "4725": "[audit] Pris seul, l'amendement prolonge l'encadrement (même sens) ; mais il rétrécit un article qui porte déjà la pérennisation (un autre amendement propose de « Supprimer l'alinéa 4 », présenté comme la pérennisation, et les amendes y sont de 10 000 et 30 000 €), ce qui en fait un sens inverse selon l'arbitrage 3.",
+    "4730": "[audit] Le contenu du paragraphe B abrogé n'est pas visible (arbitrage 2) ; seul le retrait de la mention du complément de loyer indique l'objet, et la mesure ne nomme pas le complément de loyer."
+   }
+  },
+  "p1c2-003": {
+   "scrutins": {
+    "3798": "[audit] L'amendement ne touche pas aux sanctions ; il élargit le décompte à des logements privés loués à loyer social, ce qui assouplit l'obligation mais peut se lire comme un alignement sur les logements conventionnés déjà comptés."
+   }
+  },
+  "p1c2-007": {
+   "scrutins": {
+    "1695": "[audit] Le texte garantit les droits à construire du plan local d'urbanisme sans viser le stationnement, les gabarits ni les divisions parcellaires ; son effet sur l'intensification n'est pas explicite.",
+    "1703": "[audit] Le texte garantit les droits à construire du plan local d'urbanisme sans viser le stationnement, les gabarits ni les divisions parcellaires ; son effet sur l'intensification n'est pas explicite."
+   }
+  },
+  "p1c3-007": {
+   "scrutins": {
+    "4081": "[audit] La mesure demande une gratuité ciblée sur les jeunes et les ménages précaires et un ticket unique ; l'amendement ne fait que financer, par une hausse de taxe locale, toute gratuité totale ou partielle."
+   }
+  },
+  "p1c4-002": {
+   "scrutins": {
+    "9979": "[audit] La mesure vise la reconstruction plus résiliente après une catastrophe ; un avantage fiscal pour prévenir les dégâts des argiles avant sinistre n'en est qu'un objet voisin."
+   }
+  },
+  "p1c4-003": {
+   "scrutins": {
+    "6066": "[audit] L'amendement ne crée ni caisse nationale ni cotisation unique ; il limite une tarification selon le risque, ce qui préserve la mutualisation sans la créer, et son lien avec la mesure n'est que voisin."
+   }
+  },
+  "p1c4-007": {
+   "scrutins": {
+    "8775": "[audit] Le débroussaillement est nommé par la mesure, mais comme moyen d'anticipation des SDIS ; une aide fiscale aux propriétaires tenus de débroussailler peut aussi se lire comme une variante de même sens."
+   }
+  },
+  "p1c5-001": {
+   "scrutins": {
+    "7101": "[audit] La bande est facultative (« peuvent être grevées »), limitée à dix mètres et prise sur les terrains à bâtir plutôt que sur les parcelles traitées ; elle protège de futurs riverains sans agrandir l'espace autour des habitations existantes, et l'amendement réécrit tout l'article 11."
+   }
+  },
+  "p1c5-002": {
+   "scrutins": {
+    "2208": "[audit] L'intitulé ne nomme ni les espèces protégées ni leurs habitats : le lien passe par le régime de dérogation que suppose la raison impérative d'intérêt public majeur, et l'objet direct est une autoroute."
+   }
+  },
+  "p1c5-003": {
+   "scrutins": {
+    "7101": "[audit] Les haies ne sont qu'une modalité possible d'une servitude de protection des riverains contre les pesticides ; l'objet est voisin d'un plan de plantation de haies."
+   }
+  },
+  "p1c8-006": {
+   "scrutins": {
+    "9504": "[audit] La mesure cible l'accès au vétérinaire des personnes à faible revenu ; une baisse générale de TVA sans condition de ressources les aide sans les viser."
+   }
+  },
+  "p2c10-004": {
+   "scrutins": {
+    "952": "[audit] La mesure demande d'interdire l'accaparement spéculatif par des fonds et des holdings ; un droit de préemption visant les seuls investisseurs étrangers est un contrôle et non une interdiction, sur un critère de nationalité plutôt que de spéculation.",
+    "956": "[audit] Une simple faculté de vérification avant préemption, centrée sur les investisseurs étrangers, n'interdit rien ; l'objet n'est que voisin de l'interdiction de l'accaparement.",
+    "3391": "[audit] Le n° 3391 figure parmi les niches reclassées « sens inverse, à juger » par les décisions d'audit du 14/11 (partie A des arbitrages) ; si la mesure alors concernée a le même objet, cet arbitrage s'applique ici, alors que, pris seul, le dispositif favorise la vente à de jeunes installés.",
+    "3761": "[audit] Un allègement fiscal à l'installation des jeunes agriculteurs n'organise ni la reprise des fermes ni la lutte contre l'accaparement ; et le dispositif réécrit un article existant dont l'ancien taux n'est pas visible.",
+    "9607": "[audit] Un allègement fiscal à l'installation des jeunes agriculteurs n'organise ni la reprise des fermes ni la lutte contre l'accaparement ; et le dispositif réécrit un article existant dont l'ancien taux n'est pas visible."
+   }
+  },
+  "p2c12-003": {
+   "scrutins": {
+    "3391": "[audit] La mesure demande de financer des contrats de transmission et une dotation sans critère d'âge, alors que l'avantage est réservé aux bénéficiaires des aides jeunes agriculteurs ; et le n° 3391 figure parmi les niches reclassées « sens inverse, à juger » par les décisions d'audit du 14/11."
+   }
+  },
+  "p2c12-006": {
+   "scrutins": {
+    "7180": "[audit] Règle sur l'affectation de la rémunération du capital des associés, sans contrôle des coopératives ni partage de la valeur issue de l'activité ; l'objet n'est que voisin."
+   }
+  },
+  "p2c12-007": {
+   "scrutins": {
+    "2105": "[audit] Le texte n'est pas encore une loi, donc le rejeter n'abroge rien ; et un rejet préalable en première lecture d'une proposition venue du Sénat n'arrête pas forcément la navette (le texte peut aller en commission mixte paritaire).",
+    "7094": "[audit] L'amendement reste dans le cadre légal de l'agrivoltaïsme et porte sur une compensation économique plutôt que sur l'encadrement de la production ; le même scrutin est apparié en même sens à p1c1-006 (soutien au solaire au sol), et les deux classements se contredisent."
+   }
+  },
+  "p2c12-010": {
+   "scrutins": {
+    "7334": "[audit] Le recueil porte sur l'effet des contrôles administratifs et environnementaux et vise à « améliorer les pratiques de contrôle » ; son lien avec l'accompagnement humain est indirect."
+   }
+  },
+  "p2c9-006": {
+   "scrutins": {
+    "6873": "[audit] Le texte mêle des renforcements (délimitation arrêtée par le préfet, programme d'actions pouvant limiter des intrants) et des assouplissements (exonérations, abrogation des « points de prélèvement sensibles » plus loin dans le dispositif) ; le sens d'ensemble se discute."
+   }
+  },
+  "p2c9-007": {
+   "scrutins": {
+    "8609": "[audit] Résolution appariée sur son seul intitulé (arbitrage 8, drapeau ⚠️), sans portée normative ; l'accès continu à l'eau dépend des fuites, mais la rénovation des réseaux n'est pas nommée."
+   }
+  },
+  "p3c13-001": {
+   "scrutins": {
+    "3214": "[audit] L'action demande une baisse du taux réduit ; le dispositif garde ce taux et élargit la tranche de bénéfice qui en bénéficie.",
+    "3437": "[audit] L'allègement ne porte que sur l'intéressement et sert surtout à l'encourager : il ne baisse ni le taux ni l'assiette générale de la taxe sur les salaires des associations.",
+    "9154": "[audit] L'action demande une baisse du taux réduit ; le dispositif garde ce taux et élargit la tranche de bénéfice qui en bénéficie."
+   }
+  },
+  "p3c14-003": {
+   "scrutins": {
+    "3483": "[audit] Une baisse d'exonération incitative n'est pas l'obligation de relever les minima conventionnels que demande l'action, liée au rétablissement du principe de faveur."
+   }
+  },
+  "p3c14-005": {
+   "scrutins": {
+    "5208": "[audit] Amendement du Gouvernement qui réécrit en entier un article du texte portant déjà la mesure ; des sous-amendements sur ce même texte indiquent qu'il en retire des éléments (principe d'exhaustivité, comités locaux), ce qui peut le faire lire comme un rétrécissement (arbitrage 3).",
+    "5217": "[audit] Réécriture complète par le Gouvernement d'un article du texte qui porte déjà la mesure, avec des aides « dans la limite des crédits disponibles » et une aide départementale plafonnée : sans le texte initial, on ne peut dire si elle élargit ou restreint le dispositif."
+   }
+  },
+  "p3c15-004": {
+   "scrutins": {
+    "7062": "[audit] Une préférence locale dans la seule restauration collective n'est qu'un voisin de la révision générale des critères de la commande publique en faveur de l'ESS."
+   }
+  },
+  "p3c15-007": {
+   "scrutins": {
+    "3185": "[audit] Le seul manquement visé est la délocalisation ; l'action vise le non-respect de critères environnementaux et sociaux et des plans de transition."
+   }
+  },
+  "p3c16-001": {
+   "scrutins": {
+    "2447": "[audit] L'objectif d'un tarif réglementé figurait déjà dans le texte : l'amendement le reformule et retire d'autres éléments (prix repère, « diminution »), dont l'effet net n'est pas lisible.",
+    "4725": "[audit] Par rapport au droit en vigueur, l'amendement prolonge l'encadrement de deux ans (même sens) ; c'est l'arbitrage 3, appliqué au texte qui pérennisait l'encadrement (d'après les autres amendements au même article), qui le range en sens inverse."
+   }
+  },
+  "p3c16-004": {
+   "scrutins": {
+    "4377": "[audit] Préférence d'abord nationale et limitée à un secteur, quand l'action demande une préférence européenne de 50 à 80 % dans les marchés publics.",
+    "8610": "[audit] Résolution sans dispositif, appariée sur son intitulé, qui vise la production en France et non une préférence européenne.",
+    "8722": "[audit] L'arbitrage 4 ne vise que les accords UE-Israël et UE-Mercosur ; ici le levier porte sur les seuls achats d'armement d'un fonds européen, objet voisin des marchés publics.",
+    "9767": "[audit] On peut y voir une préférence nationale très étroite dans des contrats publics, donc une variante lointaine de la préférence européenne."
+   }
+  },
+  "p3c17-001": {
+   "scrutins": {
+    "22": "[audit] L'action passe par l'exit tax ; le dispositif crée une imposition fondée sur la nationalité, outil différent pour le même but.",
+    "3292": "[audit] Élargir l'IFI existant n'est pas rétablir un impôt sur toute la fortune ; ces exonérations portent notamment sur des biens ruraux et forestiers, ce qui peut heurter la composante climatique voulue.",
+    "3314": "[audit] L'assiette s'élargit mais le seuil monte, le taux devient unique à 1 % et les titres productifs restent hors champ : on reste loin d'un ISF rétabli, sans être de sens inverse.",
+    "3733": "[audit] La mesure diminue un peu le rendement de l'IFI ; on peut la lire comme de sens inverse, de très faible portée."
+   }
+  },
+  "p3c17-002": {
+   "scrutins": {
+    "76": "[audit] La nouvelle tranche va dans le sens de l'action, les abattements relevés ou créés vont à l'inverse : l'effet net dépend des montants.",
+    "3356": "[audit] La suppression touche aussi les petites transmissions que l'action conserve : plafonner et abolir ne sont pas la même mesure."
+   }
+  },
+  "p3c17-003": {
+   "scrutins": {
+    "129": "[audit] Le taux baisse fortement tandis que l'assiette passe de la réduction de capital à la valeur d'acquisition, bien plus large : l'effet net sur la dissuasion n'est pas lisible dans le dispositif.",
+    "130": "[audit] Le taux baisse tandis que l'assiette passe de la réduction de capital à la valeur d'acquisition, bien plus large : l'effet net sur la dissuasion n'est pas lisible dans le dispositif.",
+    "131": "[audit] Le taux baisse fortement tandis que l'assiette passe de la réduction de capital à la valeur d'acquisition, bien plus large : l'effet net sur la dissuasion n'est pas lisible dans le dispositif.",
+    "132": "[audit] Le taux est divisé par deux : le classement dépend de l'écart entre valeur nominale et valeur de rachat des titres, que le dispositif ne chiffre pas.",
+    "3150": "[audit] La modulation passe par une exonération et réduit l'impôt des grandes entreprises, quand la proposition vise à l'augmenter.",
+    "9140": "[audit] La correction ne joue pas si l'entreprise établit l'absence de montage artificiel : règle anti-abus plus qu'impôt minimal, et sans seuil de chiffre d'affaires."
+   }
+  },
+  "p3c17-005": {
+   "scrutins": {
+    "277": "[audit] Même instrument (taxe exceptionnelle sur les superprofits) appliqué à un autre secteur : on peut y voir une variante de périmètre.",
+    "3188": "[audit] Supprimer un régime fiscal dérogatoire permanent n'est pas créer une taxe exceptionnelle sur les superprofits du commerce maritime."
+   }
+  },
+  "p3c17-006": {
+   "scrutins": {
+    "4039": "[audit] Le gaz est une énergie fossile : baisser sa TVA heurte le critère d'impact environnemental de la TVA verte, même s'il s'agit d'un besoin essentiel.",
+    "4052": "[audit] L'action demande de relever la TVA de la rénovation non énergétique ; étendre le taux réduit de la rénovation énergétique à de nouveaux locaux n'en est qu'un voisin."
+   }
+  },
+  "p3c17-007": {
+   "scrutins": {
+    "287": "[audit] Prolonger un volet réservé aux PME ne retire rien aux grandes entreprises : « recentrer » le crédit d'impôt recherche peut se lire comme une baisse pour celles-ci, dans une proposition qui vise à maîtriser la dépense.",
+    "9192": "[audit] L'extension accroît la dépense fiscale sans rien retirer aux grandes entreprises, alors que la proposition vise à maîtriser les dépenses."
+   }
+  },
+  "p3c17-009": {
+   "scrutins": {
+    "3535": "[audit] L'action cite le tabac ; les sachets de nicotine « ne contenant pas de tabac » en sont un voisin, dans la même logique de prévention."
+   }
+  },
+  "p3c17-012": {
+   "scrutins": {
+    "24": "[audit] Texte large (prolongation, crédit d'impôt, logements meublés, loi SRU) dont le passage au plafond majoré n'est qu'une petite partie.",
+    "3798": "[audit] Texte large sur le logement dont le passage au plafond majoré n'est qu'une petite partie, hors des 1 500 premiers caractères du dispositif.",
+    "8814": "[audit] L'objet principal est un nouveau crédit pour l'adaptation au handicap ; l'exclusion du plafonnement global n'en est qu'une clause.",
+    "9365": "[audit] La portée exacte de la modification du plafonnement global n'est pas lisible, et le crédit est par ailleurs plafonné à 4 000 € par ménage ; l'essentiel du texte prolonge une niche."
+   }
+  },
+  "p3c19-009": {
+   "scrutins": {
+    "7494": "[audit] Sans le texte final, on ne peut vérifier le seuil de 5 000 modèles ni le refus de distinguer fast fashion et ultra fast fashion ; la loi finale peut retenir cette distinction que l'action refuse."
+   }
+  },
+  "p3c20-005": {
+   "scrutins": {
+    "3215": "[audit] Le déclencheur est la cessation d'activité d'une filiale sans financement du plan social, et non la délocalisation visée par l'action."
+   }
+  },
+  "p3c21-002": {
+   "scrutins": {
+    "5157": "[audit] La règle protège les mineurs sans viser la neutralité des algorithmes pour l'ensemble des utilisateurs ni les périodes électorales, qui sont l'objet de l'action."
+   }
+  },
+  "p3c21-007": {
+   "scrutins": {
+    "9768": "[audit] Une simple prise en compte, limitée aux opérateurs d'importance vitale, reste loin de l'obligation d'hébergement des données sensibles que demande l'action."
+   }
+  },
+  "p4c22-002": {
+   "scrutins": {
+    "6030": "[audit] La mesure subordonne l'évolution du statut à un référendum local ; ici la création passe par ordonnance, sans consultation des électeurs visible dans le dispositif.",
+    "6033": "[audit] Une condition d'accord local peut se lire comme proche de l'exigence de référendum local de la mesure, ou comme un frein qui donne un veto à toute la région Grand Est.",
+    "7422": "[audit] Les matières exclues (nationalité, justice, défense, monnaie, droit électoral) sont régaliennes et la mesure ne demande pas de les confier à la Corse : le rétrécissement peut ne pas toucher l'action."
+   }
+  },
+  "p4c23-010": {
+   "scrutins": {
+    "7249": "[audit] Le contrôle renforcé porte sur les violences et la protection des élèves, dans le public comme dans le privé ; la mesure vise une inspection pédagogique périodique du privé : objet voisin."
+   }
+  },
+  "p4c25-008": {
+   "scrutins": {
+    "287": "[audit] Prolonger un crédit d'impôt existant pour les PME n'est ni une réorientation ni un verdissement du CIR, et la mesure préfère une logique de subvention.",
+    "3184": "[audit] La mesure garde le CIR en le réorientant, mais elle préfère aussi une logique de subvention : une suppression peut se lire comme compatible avec l'abandon du crédit d'impôt.",
+    "9137": "[audit] La mesure garde le CIR en le réorientant, mais elle préfère aussi une logique de subvention : une suppression peut se lire comme compatible avec l'abandon du crédit d'impôt.",
+    "9139": "[audit] Une avance de trésorerie aux jeunes entreprises innovantes aide des PME, mais ne réoriente ni ne verdit le CIR.",
+    "9192": "[audit] L'extension aux ETI rejoint la cible de la mesure, mais elle accroît un crédit d'impôt sans le verdir, alors que la mesure préfère une logique de subvention."
+   }
+  },
+  "p4c26-009": {
+   "scrutins": {
+    "8482": "[audit] Le droit porte sur une expertise judiciaire dans une loi pénale ; la mesure vise la protection des langues (charte, enseignement bilingue) : petite partie, objet voisin."
+   }
+  },
+  "p5c28-004": {
+   "scrutins": {
+    "2184": "[audit] Les alinéas supprimés du I de l'article L. 2213-4-1 ne sont pas visibles : ils peuvent affaiblir les ZFE au-delà d'un simple aménagement des conditions.",
+    "6183": "[audit] Le contenu des alinéas supprimés et des VI et VII abrogés n'est pas visible : l'amendement peut alléger les ZFE au-delà de l'aménagement des conditions voulu par la mesure.",
+    "8621": "[audit] La formule « Lorsqu’une zone à faibles émissions mobilité est envisagée » rend la ZFE facultative : c'est plus qu'une modification de ses conditions."
+   }
+  },
+  "p5c30-007": {
+   "scrutins": {
+    "248": "[audit] L'accès direct élargit le rôle des psychologues, mais la sélection par une autorité et le plafond de conventionnement par territoire le restreignent."
+   }
+  },
+  "p5c31-002": {
+   "scrutins": {
+    "213": "[audit] Même instrument (une conférence pour l'équilibre des retraites), mais cadré sur la natalité « comme principal moyen de pérennisation » et non sur le travail."
+   }
+  },
+  "p5c31-005": {
+   "scrutins": {
+    "183": "[audit] L'exonération est ciblée (médecins en cumul emploi-retraite, accès aux soins) et gagée formellement par une taxe sur les tabacs : objet voisin du financement des retraites."
+   }
+  },
+  "p5c32-007": {
+   "scrutins": {
+    "999": "[audit] Encadrer les résiliations à l'initiative de la banque protège le maintien du compte, sans garantir l'ouverture d'un compte à tous : objet voisin du droit universel.",
+    "1008": "[audit] La mesure vise un droit universel, centré sur les personnes pauvres ; une protection propre aux parlementaires peut se lire comme un objet voisin plutôt qu'une variante plus étroite.",
+    "1009": "[audit] La mesure vise un droit universel, centré sur les personnes pauvres ; une obligation de justification propre aux parlementaires peut se lire comme un objet voisin plutôt qu'une variante plus étroite."
+   }
+  },
+  "p5c35-003": {
+   "scrutins": {
+    "4216": "[audit] La CVEC n'est supprimée que pour les Français et augmentée pour les étrangers, ce qui va contre l'égalité de traitement que vise la même mesure (abolir la majoration des droits des étudiants extracommunautaires)."
+   }
+  },
+  "p6c38-003": {
+   "scrutins": {
+    "5276": "[audit] La mesure vise les professionnels en contact régulier avec des enfants (sport, culture, loisirs, associations) ; le tiers à qui l'ASE confie un enfant n'en est pas un : même outil, population différente."
+   }
+  },
+  "p6c38-007": {
+   "scrutins": {
+    "8440": "[audit] La compétence spécialisée est rétrécie aux affaires complexes, mais la coordination de toutes les affaires et l'avis au juge aux affaires familiales gardent une spécialisation d'ensemble : sens mêlé.",
+    "8531": "[audit] La mention porte sur la qualification de la plainte, utile au suivi, plutôt que sur les conditions d'accueil des victimes : objet voisin."
+   }
+  },
+  "p6c39-004": {
+   "scrutins": {
+    "8347": "[audit] La mesure demande des moyens conséquents pour accompagner et former les familles d'accueil ; l'amendement change le contenu de la formation, pas ses moyens."
+   }
+  },
+  "p6c40-001": {
+   "scrutins": {
+    "3125": "[audit] Individualiser le paiement de l'impôt du couple touche à l'imposition commune, mais ne révise pas le quotient conjugal : objet voisin."
+   }
+  },
+  "p6c42-002": {
+   "scrutins": {
+    "9950": "[audit] L'objet est la surélévation d'immeubles, l'ascenseur en étant la contrepartie ; la mesure vise la lutte contre les pannes d'ascenseurs : objet voisin."
+   }
+  },
+  "p6c42-004": {
+   "scrutins": {
+    "1550": "[audit] Le contenu du texte n'est pas visible : il peut ne porter aucune des actions de la mesure (AESH formés et titularisés, classes accessibles, parcours pour élèves sourds)."
+   }
+  },
+  "p6c43-002": {
+   "scrutins": {
+    "1582": "[audit] Le retrait des inscriptions relève de la tolérance zéro, mais la mesure porte sur la poursuite et la sanction des auteurs par la justice : objet voisin.",
+    "1583": "[audit] Le retrait des inscriptions relève de la tolérance zéro, mais la mesure porte sur la poursuite et la sanction des auteurs par la justice : objet voisin.",
+    "1584": "[audit] Le retrait des inscriptions relève de la tolérance zéro, mais la mesure porte sur la poursuite et la sanction des auteurs par la justice : objet voisin.",
+    "2880": "[audit] Le contenu du texte n'est pas visible et il se limite à l'enseignement supérieur ; la mesure vise les moyens de la justice pour sanctionner les auteurs et la protection des lieux de culte.",
+    "8102": "[audit] Mesure administrative du préfet, dans un texte d'ordre public plus large ; la mesure vise les poursuites et sanctions par la justice : objet voisin et petite partie de l'amendement.",
+    "8103": "[audit] Mesure administrative du préfet, dans un texte d'ordre public plus large ; la mesure vise les poursuites et sanctions par la justice : objet voisin et petite partie de l'amendement.",
+    "8104": "[audit] Mesure administrative du préfet, dans un texte d'ordre public plus large ; la mesure vise les poursuites et sanctions par la justice : objet voisin et petite partie de l'amendement."
+   }
+  },
+  "p6c44-002": {
+   "scrutins": {
+    "9495": "[audit] Le soutien fiscal à la rénovation du parc social rejoint la mesure, mais il est élargi hors des quartiers que la mesure cible, et la nature des travaux visés n'est pas visible.",
+    "10088": "[audit] Reconstituer les logements démolis n'est pas refuser la démolition systématique : l'effet va dans le même sens sans être la même action."
+   }
+  },
+  "p6c45-002": {
+   "scrutins": {
+    "4622": "[audit] Un label de structures de premier recours sur tout le territoire n'est pas le développement prioritaire de centres et maisons de santé dans les zones sous-dotées : objet voisin."
+   }
+  },
+  "p6c46-001": {
+   "scrutins": {
+    "332": "[audit] La mesure demande de « réformer » le prélèvement sans dire dans quel sens ; une exonération selon l'origine des biens est une réforme possible parmi d'autres.",
+    "9612": "[audit] La mesure demande de « réformer » le prélèvement sans dire dans quel sens ; une exonération selon l'origine des biens est une réforme possible parmi d'autres.",
+    "9630": "[audit] La mesure veut réformer le prélèvement et l'affectation de l'octroi de mer, donc garder la taxe ; l'abroger avec compensation intégrale par l'État est une autre action.",
+    "10064": "[audit] L'objet du plafond de l'article 1er bis n'apparaît pas dans le dispositif ; le rattachement au contrôle des marges repose sur l'intitulé du texte.",
+    "10065": "[audit] L'objet du plafond de l'article 1er bis n'apparaît pas dans le dispositif ; le rattachement au contrôle des marges repose sur l'intitulé du texte.",
+    "10070": "[audit] L'objet du seuil de l'article 2 n'est pas visible dans le dispositif ; le lien avec les règles anti-trust repose sur l'intitulé du texte."
+   }
+  },
+  "p6c46-guadeloupe-martinique": {
+   "scrutins": {
+    "10070": "[audit] L'objet du seuil n'est pas visible ; s'il encadre la concentration, il peut se lire comme un pas vers la limitation des entreprises dominantes, sans être un démantèlement."
+   }
+  },
+  "p7c48-006": {
+   "scrutins": {
+    "7422": "[audit] Les matières exclues (nationalité, justice, défense, monnaie, droit électoral) sont régaliennes et la mesure ne demande pas de les confier aux collectivités : le rétrécissement peut ne pas toucher l'action."
+   }
+  },
+  "p7c52-002": {
+   "scrutins": {
+    "4712": "[audit] L'action vise l'aide juridictionnelle en pré-contentieux et ses moyens ; l'amendement l'ouvre de droit à une seule procédure judiciaire, objet voisin."
+   }
+  },
+  "p7c55-004": {
+   "scrutins": {
+    "1419": "[audit] L'action vise un contrôle des réseaux dans l'intérêt général ; l'amendement confie à l'ARCEP des missions techniques sur les fréquences dans un texte de simplification, objet voisin."
+   }
+  },
+  "p7c57-004": {
+   "scrutins": {
+    "1582": "[audit] L'action demande de sanctionner plus fortement les auteurs ; l'amendement impose seulement le retrait d'inscriptions haineuses dans l'enseignement supérieur.",
+    "1583": "[audit] L'action demande de sanctionner plus fortement les auteurs ; l'amendement impose seulement le retrait d'inscriptions haineuses dans l'enseignement supérieur.",
+    "1584": "[audit] L'action demande de sanctionner plus fortement les auteurs ; l'amendement impose seulement le retrait d'inscriptions haineuses dans l'enseignement supérieur.",
+    "2880": "[audit] Texte entier apparié sur son intitulé : il vise une seule forme de haine dans l'enseignement supérieur, et la sanction des discours n'en est qu'une partie."
+   }
+  },
+  "p7c58-001": {
+   "scrutins": {
+    "1194": "[audit] Texte entier apparié sur son intitulé : il couvre bien d'autres dispositions que les moyens, les juridictions spécialisées et la saisie des avoirs visés par l'action.",
+    "1473": "[audit] Texte entier apparié sur son intitulé : il couvre bien d'autres dispositions que les moyens, les juridictions spécialisées et la saisie des avoirs visés par l'action."
+   }
+  },
+  "p7c58-002": {
+   "scrutins": {
+    "1174": "[audit] L'action demande de déployer des moyens techniques et de contrôle ; l'amendement élargit l'objet juridique des mesures de sûreté portuaire.",
+    "1179": "[audit] Les sanctions pénales d'intrusion servent la sûreté des ports, mais l'action porte sur les moyens de contrôle ; le lien n'est que voisin."
+   }
+  },
+  "p7c59-001": {
+   "scrutins": {
+    "1090": "[audit] L'amendement réécrit tout l'article : s'il est plus étroit que le texte qu'il remplace, l'arbitrage 3 le classerait en sens inverse, ce que le dispositif seul ne dit pas."
+   }
+  },
+  "p8c60-006": {
+   "scrutins": {
+    "3721": "[audit] L'arbitrage 4 retient ce levier pour les accords UE ; ici la condition vise surtout le niveau de vie paysan, pas un plafond environnemental des politiques européennes.",
+    "8716": "[audit] L'arbitrage 4 retient ce levier pour les accords UE ; ici la condition vise surtout le niveau de vie paysan, pas un plafond environnemental des politiques européennes."
+   }
+  },
+  "p8c61-001": {
+   "scrutins": {
+    "6736": "[audit] L'action demande une nouvelle LPM fondée sur ses propres critères ; voter l'actualisation d'une LPM existante et de son contenu n'en est qu'une approximation.",
+    "7905": "[audit] L'action demande une nouvelle LPM fondée sur ses propres critères ; voter l'actualisation d'une LPM existante et de son contenu n'en est qu'une approximation."
+   }
+  },
+  "p8c61-002": {
+   "scrutins": {
+    "6344": "[audit] Simple phrase d'orientation sur la réserve et le service national ; l'action demande les moyens opérationnels d'une division de réservistes.",
+    "6380": "[audit] Volet général sur la défense des outre-mer ; les moyens de la Marine en Indo-Pacifique n'en sont qu'une partie.",
+    "6381": "[audit] Les décisions d'audit reprises en partie A des arbitrages classent ce scrutin hors objet : à vérifier si la mesure d'origine était de même objet ; ici le fonds sert bien la Marine en Indo-Pacifique, mais sur un seul territoire.",
+    "6444": "[audit] L'action refuse l'autonomie technologique dans la guerre ; les systèmes autonomes visés ici servent reconnaissance, logistique et protection, sans décision létale explicite.",
+    "6465": "[audit] Le dispositif assigne au patrouilleur une finalité de contrôle migratoire, que l'action sur les moyens de la Marine ne porte pas."
+   }
+  },
+  "p8c61-003": {
+   "scrutins": {
+    "6344": "[audit] Simple appel à l'attention dans le rapport annexé, limité à la réserve et au service national ; l'action vise l'équipement des personnels en général.",
+    "6384": "[audit] Le cœur du dispositif est un pôle public de l'armement, que l'action ne demande pas ; les stocks n'en sont que la finalité.",
+    "6385": "[audit] Réécriture d'une phrase descriptive du rapport annexé : elle constate un besoin sans rien engager, et l'on ignore ce qu'elle remplace."
+   }
+  },
+  "p8c61-006": {
+   "scrutins": {
+    "6336": "[audit] Le dispositif maintient les objectifs existants et décrit la vétusté ; l'action demande d'accélérer la rénovation.",
+    "6437": "[audit] L'objet est la résilience du service de santé en haute intensité et sa structure ; l'accompagnement des blessés et de leurs familles n'y est pas nommé."
+   }
+  },
+  "p8c61-007": {
+   "scrutins": {
+    "6403": "[audit] C'est une garantie de preuve plus qu'un refus de l'outil, et l'action ne parle pas des traitements automatisés du renseignement : le sens inverse se discute.",
+    "9800": "[audit] Assouplissement procédural d'une sanction ; l'action porte sur une stratégie de résilience et de montée en capacité, le lien est indirect et le hors objet se défend."
+   }
+  },
+  "p8c61-008": {
+   "scrutins": {
+    "976": "[audit] L'action veut une intégration des forces sans mobilisation directe des armées nationales, et le texte de remplacement garde l'autonomie stratégique : retirer des « forces armées européennes » ne la contredit pas forcément."
+   }
+  },
+  "p8c61-011": {
+   "scrutins": {
+    "985": "[audit] Le dispositif mutualise le financement mais omet la condition climatique de l'action et prélève sur les fonds structurels, ce qui va contre une autre action du programme.",
+    "8722": "[audit] Levier de l'arbitrage 4 étendu hors des accords UE, et la préférence européenne n'est pas la coordination industrielle avec chef de file que demande l'action."
+   }
+  },
+  "p8c62-004": {
+   "scrutins": {
+    "982": "[audit] L'action nomme les mandats de la CPI, la justice ukrainienne et la flotte fantôme ; un tribunal spécial pour l'agression n'en est qu'une variante voisine."
+   }
+  },
+  "p8c64-001": {
+   "scrutins": {
+    "8724": "[audit] Condition cumulée : la création d'un fonds pour Gaza suffirait à lever la minoration alors que l'accord resterait en vigueur."
+   }
+  },
+  "p8c64-002": {
+   "scrutins": {
+    "8724": "[audit] Levier de l'arbitrage 4 étendu hors des accords UE, et le fonds européen visé n'est pas l'aide sous contrôle onusien que demande l'action."
+   }
+  },
+  "p8c65-002": {
+   "scrutins": {
+    "6138": "[audit] Le dispositif supprime un mot sans montrer la phrase visée : son effet n'est pas visible, et l'arbitrage 2 (suppression sans contenu visible) pourrait le rendre hors objet."
+   }
+  }
+ },
+ "chiffrage": {}
+}
