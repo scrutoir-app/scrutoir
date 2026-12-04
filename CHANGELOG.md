@@ -8,6 +8,20 @@ La version est affichée en bas de l'écran **Infos** de l'app (à citer avec le
 > `sw.js` : la nouvelle version change le service worker, ce qui affiche le bandeau
 > « Mise à jour disponible » aux visiteurs déjà venus.
 
+## 1.48.1 — 2026-12-04
+**Les nouvelles données arrivent dans l'appli déjà ouverte, sans la fermer.**
+
+- Un programme mis en service (Les Écologistes, le 04/12) n'apparaissait pas dans une appli
+  installée déjà ouverte : la liste des programmes était lue une fois par session, servie
+  d'abord par le cache, et jamais relue.
+- La détection d'un nouveau déploiement des données ne tournait plus : `version.json` n'était
+  plus lu par aucun écran, donc le service worker ne purgeait jamais les données périmées.
+  Il est maintenant lu à l'ouverture et à chaque retour au premier plan (une fois par minute
+  au plus). Quand les données ont changé, l'appli relit la liste des programmes et
+  l'affiche aussitôt.
+- Au même moment, l'appli cherche une nouvelle version d'elle-même : le bandeau « Mise à jour
+  disponible » apparaît aussi dans une appli reprise depuis l'arrière-plan.
+
 ## 1.48.0 — 2026-11-30
 **Présidentielle 2027 : quand les mesures clés ne viennent pas du programme lui-même, l'app dit d'où elles viennent et pourquoi.**
 - Nouveau champ facultatif `provenanceCles` dans `pipeline/programmes/presidentielle.json`. Il est affiché sous la sélection « Mesures clés du parti », avec le nombre de mesures du programme qui y correspondent (confrontables, hors champ).
