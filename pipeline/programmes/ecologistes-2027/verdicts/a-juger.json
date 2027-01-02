@@ -900,6 +900,109 @@
   "motif_confrontable": "Code des assurances : régime des catastrophes naturelles, risque retrait-gonflement des argiles, solidarité de la couverture"
  },
  {
+  "id": "p1c5-001",
+  "partie": "Partie 1 – Garantir un monde habitable",
+  "chapitre": "Chapitre 5 : Restaurer la biodiversité terrestre",
+  "section": null,
+  "texte": "Planifier une sortie progressive des pesticides de synthèse et des engrais azotés à l’horizon 2050. Diffuser les pratiques agroécologiques et renforcer les programmes de recherche agroécologique. Interdire immédiatement les pesticides cancérigènes, mutagènes, toxiques (CMR) et les pesticides volatiles comme le prosulfocarbe qui sont les plus dangereux pour la biodiversité et la santé humaine. Empêcher toute tentative de réintroduction des néonicotinoïdes. Agrandir l’espace de protection entre traitements et habitations et mieux contrôler la législation. Soutenir les changements de pratique dans l’agriculture en rétablissant le plan Ecophyto et son ancien indicateur (NODU). Renforcer l’autorité et les moyens de l’ANSES pour délivrer les autorisations de mise sur le marché ou de retrait en toute indépendance.",
+  "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf#page=29",
+  "mesure_cle": true,
+  "sous_mesure_de": null,
+  "verdict": "À juger",
+  "constat": "même sens : 3 scrutin(s), groupe pour 2, contre 1. Dont 1 scrutin(s) à juger.",
+  "regle_recherche": [
+   "pesticide*|phytopharmaceuti*|phytosanitaire*",
+   "neonicotinoid*|acetamipride|flupyradifurone|sulfoxaflor|imidaclopride|insecticide*|herbicide*|fongicide*",
+   "ecophyto|nodu",
+   "anses|agence+nationale+securite+sanitaire+alimentation",
+   "prosulfocarbe|glyphosate|cmr|cancerogene*",
+   "engrais|fertilisant*|azotes",
+   "duplomb",
+   "--disp l\\. ?253-|l\\. ?254-|epandage|pulverisation|biocontrole|zones? non traitee",
+   "riverain* habitation*|riverain* traitement*",
+   "--titre metier+agriculteur|aeronefs+telepilotes"
+  ],
+  "n_trouves": 53,
+  "scrutins": [
+   {
+    "uid": "VTANR5L17V496",
+    "numero": 496,
+    "date": "2024-12-02",
+    "intitule": "l'amendement n° 6 de Mme Batho à l'article premier de la proposition de loi visant à améliorer le traitement des maladies affectant les cultures végétales à l'aide d'aéronefs télépilotés (première lecture).",
+    "dossier": "Améliorer le traitement des maladies affectant les cultures végétales à l’aide d’aéronefs télépilotés",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "à moins de 250 mètres des zones attenantes aux bâtiments habités ou régulièrement occupés",
+    "ecart": "Action : agrandir l’espace de protection entre traitements et habitations. Distance de 250 mètres limitée à la pulvérisation par aéronef télépiloté.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 15,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 15
+    },
+    "auteur": "Delphine Batho",
+    "effet": "cohérent",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/496",
+    "vigilance": []
+   },
+   {
+    "uid": "VTANR5L17V7101",
+    "numero": 7101,
+    "date": "2026-05-29",
+    "intitule": "l'amendement n° 1622 (rect.) du Gouvernement à l'article 11 du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+    "dossier": "Projet de loi d’urgence pour la protection et la souveraineté agricoles",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "où sont interdits toute construction ou installation, toute utilisation de produits phytopharmaceutiques",
+    "ecart": "Action : agrandir l’espace de protection entre traitements et habitations. Amendement du Gouvernement : servitude sur les terrains non bâtis constructibles riverains d’une parcelle agricole, bande d’au plus dix mètres sans construction ni produits phytopharmaceutiques.",
+    "note": "Bande placée sur le terrain riverain et non sur la parcelle traitée.",
+    "sort": "adopte",
+    "vote_groupe": {
+     "position": "contre",
+     "pour": 0,
+     "contre": 4,
+     "abstention": 0,
+     "votants": 4
+    },
+    "auteur": "Gouvernement",
+    "effet": "à juger",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7101",
+    "vigilance": [
+     "à juger (arbitrage 10) : La bande est facultative (« peuvent être grevées »), limitée à dix mètres et prise sur les terrains à bâtir plutôt que sur les parcelles traitées ; elle protège de futurs riverains sans agrandir l'espace autour des habitations existantes, et l'amendement réécrit tout l'article 11."
+    ]
+   },
+   {
+    "uid": "VTANR5L17V9034",
+    "numero": 9034,
+    "date": "2026-10-22",
+    "intitule": "l'amendement n° 568 de M. Raux après l'article 8 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
+    "dossier": "Projet de loi de financement de la sécurité sociale pour 2027",
+    "sens": "même sens",
+    "base": "dispositif",
+    "extrait": "des engrais azotés minéraux et des produits phytopharmaceutiques de synthèse",
+    "ecart": "Action : sortie progressive des pesticides de synthèse et des engrais azotés. Interdiction limitée aux aires d’alimentation des captages, à compter du 1er janvier 2028, hors produits de biocontrôle et produits autorisés en agriculture biologique.",
+    "note": "",
+    "sort": "rejete",
+    "vote_groupe": {
+     "position": "pour",
+     "pour": 11,
+     "contre": 0,
+     "abstention": 0,
+     "votants": 11
+    },
+    "auteur": "Jean-Claude Raux",
+    "effet": "cohérent",
+    "url_an": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9034",
+    "vigilance": []
+   }
+  ],
+  "commentaire": "Doute sur le sens de n° 7101 (la bande de protection est prise sur le terrain constructible riverain). Hors objet par la règle 1 : motions et ensemble de la proposition de loi visant à lever les contraintes à l’exercice du métier d’agriculteur (n° 2105, 2956, 2957) et votes sans dispositif visible de la proposition de loi sur les aéronefs télépilotés (n° 489, 490, 501, 613, 617) : intitulés sans mention des pesticides. Taxes sur les pesticides et engrais (n° 4032, 9000, 9342, 9648, 9725, 4026, 9733, 9045) hors objet face à une sortie ou une interdiction (arbitrage 1). Rapports au Parlement hors objet (n° 614, 615, 9063).",
+  "motif_confrontable": "Loi ordinaire (code rural) : sortie des pesticides de synthèse, interdictions de substances, distances de protection des riverains, ANSES"
+ },
+ {
   "id": "p1c5-002",
   "partie": "Partie 1 – Garantir un monde habitable",
   "chapitre": "Chapitre 5 : Restaurer la biodiversité terrestre",

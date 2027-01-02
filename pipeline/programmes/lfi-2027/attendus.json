@@ -1,5 +1,5 @@
 {
- "_doc": "Comptes attendus après le rejeu du 27/11/2026 (outil corrigé, arbitrage 4 étendu). Contrôle bloquant de l'export.",
+ "_doc": "Comptes attendus après la correction du n° 496 (02/01/2027, groupe non renseigné par l'Assemblée). Contrôle bloquant de l'export.",
  "mesures": 1069,
  "confrontables": 698,
  "horsChamp": 371,
@@ -10,9 +10,9 @@
  "verdicts": {
   "all": {
    "c": 204,
-   "t": 72,
+   "t": 71,
    "s": 385,
-   "j": 33,
+   "j": 34,
    "r": 4
   },
   "cle": {

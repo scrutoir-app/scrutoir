@@ -24,8 +24,12 @@
         "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
         "date": "octobre 2026"
       },
-      "provenanceChiffrage": "Montants tirés du document de chiffrage publié par La France insoumise en octobre 2026 : c’est le chiffrage officiel du parti, repris tel quel. Si le parti publie des données plus récentes, Scrutoir les intégrera.",
+      "provenanceChiffrage": "Montants tirés du document de chiffrage publié par La France insoumise en octobre 2026 : c’est le chiffrage officiel du parti, repris tel quel. Ces montants ne portent que sur l’année 2027. Si le parti publie des données plus récentes, Scrutoir les intégrera.",
       "misesAJour": [
+        {
+          "date": "2027-01-02",
+          "texte": "Une mesure passe de « tension » à « à juger » : la zone tampon contre les pesticides autour des habitations et des écoles. L’Assemblée n’avait pas indiqué le groupe des votants sur le scrutin n° 496, et Scrutoir avait compté le groupe absent à tort. Ses 23 députés qui se sont exprimés ont voté pour. La mesure reste à juger à cause d’un autre vote, le n° 7101."
+        },
         {
           "date": "2026-11-27",
           "texte": "698 mesures confrontables au lieu de 692. Six mesures européennes sont désormais rattachées à des votes budgétaires, et deux mesures passent « à juger ». Les 28 mesures chiffrées et leurs verdicts ne changent pas."
@@ -61,6 +65,12 @@
         "date": "26 août 2026"
       },
       "provenanceChiffrage": "Le parti n’a pas publié de chiffrage de son programme. Scrutoir reprend les seuls montants qu’il donne lui-même, dans son programme et dans son dossier de presse « Budget 2027 » du 26 août 2026. Un rendement annoncé sans répartition entre plusieurs mesures n’est attribué à aucune. Si le parti publie des données plus récentes, Scrutoir les intégrera.",
+      "misesAJour": [
+        {
+          "date": "2027-01-02",
+          "texte": "Une mesure clé passe de « tension » à « à juger » : la sortie progressive des pesticides et des engrais azotés. L’Assemblée n’avait pas indiqué le groupe des votants sur le scrutin n° 496, et Scrutoir avait compté le groupe absent à tort. Ses 15 députés qui se sont exprimés ont voté pour. La mesure reste à juger à cause d’un autre vote, le n° 7101."
+        }
+      ],
       "base": {
         "scrutins": 10116,
         "du": "2024-10-08",
