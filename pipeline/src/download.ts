@@ -43,6 +43,12 @@ export type DownloadOpts = { force?: boolean; refresh?: boolean };
 const ESSAIS = 3; // tentatives par téléchargement (le serveur AN coupe parfois en plein corps)
 const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * Le corps reçu est-il une archive zip (signature « PK ») ? Quand data.assemblee-nationale.fr est en
+ * maintenance, il répond 200 avec une page HTML à la place des archives (30/12/2026 → 02/01/2027).
+ */
+export const estZip = (b: Buffer): boolean => b.length >= 4 && b[0] === 0x50 && b[1] === 0x4b;
+
 async function telecharger(url: string, dest: string): Promise<void> {
   for (let essai = 1; ; essai++) {
     try {
@@ -50,6 +56,7 @@ async function telecharger(url: string, dest: string): Promise<void> {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       // La lecture du corps peut AUSSI échouer (socket coupée à mi-fichier) → dans le retry.
       const buf = Buffer.from(await res.arrayBuffer());
+      if (!estZip(buf)) throw new Error("la réponse n'est pas une archive zip (site de l'AN en maintenance ?)");
       fs.writeFileSync(dest, buf);
       return;
     } catch (e) {
@@ -66,9 +73,10 @@ type CondResult = "updated" | "unchanged" | "failed";
 /**
  * Téléchargement conditionnel via ETag : envoie `If-None-Match` si on a déjà un
  * ETag mémorisé (sidecar `<dest>.etag`). 304 → on garde le fichier local. En cas
- * d'erreur réseau, on retombe sur le fichier existant si présent.
+ * d'erreur réseau, ou si la réponse n'est pas une archive (page de maintenance), on garde le
+ * fichier existant et son ETag, avec un avertissement visible dans le run GitHub Actions.
  */
-async function telechargerConditionnel(url: string, dest: string): Promise<CondResult> {
+export async function telechargerConditionnel(url: string, dest: string): Promise<CondResult> {
   const etagPath = `${dest}.etag`;
   const headers: Record<string, string> = {};
   if (fs.existsSync(dest) && fs.existsSync(etagPath)) {
@@ -89,6 +97,12 @@ async function telechargerConditionnel(url: string, dest: string): Promise<CondR
       }
       // La lecture du corps peut échouer (socket coupée à mi-fichier) → dans le retry.
       const buf = Buffer.from(await res.arrayBuffer());
+      if (!estZip(buf)) {
+        const present = fs.existsSync(dest);
+        const m = `${path.basename(dest)} : la réponse de l'AN n'est pas une archive zip (maintenance ?)${present ? ", dernière copie saine conservée" : ""}`;
+        console.warn(process.env.GITHUB_ACTIONS ? `::warning::${m}` : `  ⚠ ${m}`);
+        return present ? "unchanged" : "failed";
+      }
       fs.writeFileSync(dest, buf);
       const etag = res.headers.get("etag");
       if (etag) fs.writeFileSync(etagPath, etag);
