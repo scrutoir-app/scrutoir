@@ -4,8 +4,8 @@
 import React, { useEffect, useRef } from "react";
 import { Animated, Easing, Modal, PanResponder, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { C, F, T, tnum, RADIUS } from "../../theme";
-import type { BaseScrutins } from "../../presidentielle/types";
-import { dateLongue, nombre } from "../../presidentielle/libelles";
+import type { BaseScrutins, Partiel } from "../../presidentielle/types";
+import { dateLongue, nombre, textePartiel } from "../../presidentielle/libelles";
 import { useReduceMotion } from "../HeroScrutins";
 import { COURBE, Kicker, PastilleVerdict } from "./primitives";
 
@@ -50,13 +50,16 @@ function Carte({ children, cadre }: { children: React.ReactNode; cadre?: boolean
   );
 }
 
-export function ContenuMethode({ chiffres, base }: { chiffres: ChiffresMethode | null; base: BaseScrutins | null }) {
+export function ContenuMethode({ chiffres, base, partiel }: { chiffres: ChiffresMethode | null; base: BaseScrutins | null; partiel?: Partiel }) {
   const n = (v: number | undefined, sinon: string) => (v != null ? nombre(v) : sinon);
   return (
     <View style={{ gap: 14 }}>
       <Carte>
         <Kicker>Quatre étapes, les mêmes pour chaque programme</Kicker>
-        <Etape n={1}>On relève {chiffres ? `les ${n(chiffres.mesures, "")} mesures` : "toutes les mesures"} du programme, mot pour mot, dans le programme publié par le parti.</Etape>
+        <Etape n={1}>
+          On relève {chiffres ? `les ${n(chiffres.mesures, "")} mesures` : "toutes les mesures"}{" "}
+          {partiel ? "publiées à ce jour, mot pour mot, dans les documents du parti et de son groupe à l’Assemblée." : "du programme, mot pour mot, dans le programme publié par le parti."}
+        </Etape>
         <Etape n={2}>
           On écarte celles qu’aucun vote de l’Assemblée ne peut porter : intentions générales, mesures réglementaires ou locales.
           {chiffres ? ` ${n(chiffres.horsChamp, "")} mesures, chacune avec son motif.` : " Chacune garde son motif."}
@@ -104,6 +107,7 @@ export function ContenuMethode({ chiffres, base }: { chiffres: ChiffresMethode |
 
       <Carte>
         <Kicker>Limites</Kicker>
+        {!!partiel && <Para faible>{textePartiel(partiel.auDate)}</Para>}
         {base ? (
           <Para faible>
             La base compte {nombre(base.scrutins)} scrutins publics de la XVIIe législature, du {dateLongue(base.du)} au {dateLongue(base.au)}. Ni les votes à main levée, ni le Sénat, ni les législatures précédentes.
@@ -115,14 +119,14 @@ export function ContenuMethode({ chiffres, base }: { chiffres: ChiffresMethode |
         <Para faible>Afficher des nombres, jamais un pourcentage : Scrutoir ne note pas les programmes.</Para>
       </Carte>
       <Text style={[T.micro, { color: C.textFaint, lineHeight: 15 }]}>
-        Sources : le programme publié par le parti et les montants qu’il donne lui-même, les scrutins publics de l’Assemblée nationale (open data). Même crible pour chaque programme, dans l’ordre de publication.
+        Sources : {partiel ? "les documents publiés à ce jour par le parti et son groupe à l’Assemblée" : "le programme publié par le parti et les montants qu’il donne lui-même"}, les scrutins publics de l’Assemblée nationale (open data). Même crible pour chaque programme, dans l’ordre de publication.
       </Text>
     </View>
   );
 }
 
 /** La feuille. `visible` faux : rien n'est monté (react-native-web rendrait le Modal quand même). */
-export function FeuilleMethode({ visible, onClose, chiffres, base }: { visible: boolean; onClose: () => void; chiffres: ChiffresMethode | null; base: BaseScrutins | null }) {
+export function FeuilleMethode({ visible, onClose, chiffres, base, partiel }: { visible: boolean; onClose: () => void; chiffres: ChiffresMethode | null; base: BaseScrutins | null; partiel?: Partiel }) {
   if (!visible) return null;
   if (Platform.OS === "ios") {
     return (
@@ -130,13 +134,13 @@ export function FeuilleMethode({ visible, onClose, chiffres, base }: { visible: 
         <View style={{ flex: 1, backgroundColor: C.bg }}>
           <EnTeteFeuille onClose={onClose} />
           <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}>
-            <ContenuMethode chiffres={chiffres} base={base} />
+            <ContenuMethode chiffres={chiffres} base={base} partiel={partiel} />
           </ScrollView>
         </View>
       </Modal>
     );
   }
-  return <FeuilleWeb onClose={onClose} chiffres={chiffres} base={base} />;
+  return <FeuilleWeb onClose={onClose} chiffres={chiffres} base={base} partiel={partiel} />;
 }
 
 function EnTeteFeuille({ onClose, poignee }: { onClose: () => void; poignee?: object }) {
@@ -153,7 +157,7 @@ function EnTeteFeuille({ onClose, poignee }: { onClose: () => void; poignee?: ob
   );
 }
 
-function FeuilleWeb({ onClose, chiffres, base }: { onClose: () => void; chiffres: ChiffresMethode | null; base: BaseScrutins | null }) {
+function FeuilleWeb({ onClose, chiffres, base, partiel }: { onClose: () => void; chiffres: ChiffresMethode | null; base: BaseScrutins | null; partiel?: Partiel }) {
   const { height, width } = useWindowDimensions();
   const rm = useReduceMotion();
   const y = useRef(new Animated.Value(rm ? 0 : height)).current;
@@ -204,7 +208,7 @@ function FeuilleWeb({ onClose, chiffres, base }: { onClose: () => void; chiffres
           >
             <EnTeteFeuille onClose={fermer} poignee={pan.panHandlers} />
             <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}>
-              <ContenuMethode chiffres={chiffres} base={base} />
+              <ContenuMethode chiffres={chiffres} base={base} partiel={partiel} />
             </ScrollView>
           </Animated.View>
         </View>

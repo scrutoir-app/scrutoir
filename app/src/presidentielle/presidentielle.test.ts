@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { IndexPresidentielle, ProgrammeResume, ScrutinConfronte } from "./types";
+import type { IndexPresidentielle, Programme, ProgrammeResume, ScrutinConfronte } from "./types";
 import {
   cibleLienProfond, comptesDe, correspond, familleDe, finCommune, programmeDuGroupe, regrouper, repartir, resoudreProgramme,
   rubriqueVisible, valeurOpen, ordonnerProgrammes, indexValide, estLienRubrique, neutres, confrontables,
@@ -15,6 +15,7 @@ import {
 import {
   MOT_STATUT, annonceFiltre, comptesEnLettres, dateLongue, datePublication, decompteEnLettres, detailNeutre, ligneMiseAJour, intituleAffiche, ligneComptes, metaMesure, nombre, phraseGroupe, phraseSansEffet,
   phraseVerdict, sortsDuLot, titreLot,
+  TITRE_PARTIEL, dateProgramme, echelleSelection, legendeAnneaux, libelleAnneaux, libelleSource, ligneProgramme, nomPerimetreTout, noteDePerimetre, textePartiel, titreListe,
 } from "./libelles";
 import { pileDeCible, pileLienProfond } from "./routes";
 
@@ -269,4 +270,73 @@ test("sans date du parti : rangé par sa première archive, sinon après les dat
   assert.deepEqual(ordonnerProgrammes([p("a", "2026-11-06"), p("b", null, "2026-11-20"), p("c", "2026-07")]).map((x) => x.id), ["b", "a", "c"]);
   assert.deepEqual(ordonnerProgrammes([p("a", "2026-11-06"), p("b", null)]).map((x) => x.id), ["a", "b"]);
   assert.equal(indexValide({ generatedAt: "", programmes: [p("b", null, "2026-11-20")] }).programmes.length, 1);
+});
+
+// --- Programme publié par étapes (`partiel`) ----------------------------------------------------
+
+const { publieLe: _sansDate, ...RESUME_SANS_DATE } = RESUME;
+const INCOMPLET: ProgrammeResume = {
+  ...RESUME_SANS_DATE,
+  id: "inc-2027",
+  partiel: {
+    auDate: "2026-12-20",
+    texte: "Le programme complet.",
+    periodeChiffrage: "pour 2027 seulement",
+    sources: [{ titre: "Budget fictif", date: "2026-10", url: "https://exemple.fr/b.pdf" }, { titre: "Annonce fictive", date: "2026-11-27", url: "https://exemple.fr/a" }],
+  },
+};
+const enProgramme = (r: ProgrammeResume, comptes: Partial<Programme["comptes"]> = {}) =>
+  ({
+    ...r,
+    livre: { titre: "Livre", url: "https://exemple.fr" }, chiffrage: null, provenanceChiffrage: "Montants fictifs.", misesAJour: [],
+    comptes: { mesures: 10, confrontables: 8, horsChamp: 2, cles: 0, clesConfrontables: 0, chiffrees: 2, ...comptes },
+    verdicts: { all: { c: 4, t: 1, s: 2, j: 1, r: 0 }, cle: { c: 0, t: 0, s: 0, j: 0, r: 0 }, ch: { c: 1, t: 1, s: 0, j: 0, r: 0 } },
+    chapitres: [], listeMesures: [], listeChiffrees: [],
+  }) as Programme;
+/** Tous les libellés qui dépendent de l'état du programme. */
+const libellesDe = (r: ProgrammeResume) => {
+  const p = enProgramme(r);
+  return [
+    dateProgramme(r), titreListe([r]), ligneProgramme(r), nomPerimetreTout(r), libelleAnneaux(p), legendeAnneaux(r),
+    ...(["all", "cle", "ch"] as const).flatMap((x) => [echelleSelection(p, x), noteDePerimetre(p, x)]),
+    ...(r.partiel ? [TITRE_PARTIEL, textePartiel(r.partiel.auDate), ...r.partiel.sources.map(libelleSource)] : []),
+  ];
+};
+
+test("programme incomplet : jamais « Tout le programme » ni « Publié le »", () => {
+  for (const t of libellesDe(INCOMPLET)) {
+    assert.ok(!/tout le programme|publiés? (le|en) |^publiés$/i.test(t), t);
+    assert.ok(!/[—;%]/.test(t), t);
+  }
+  assert.equal(dateProgramme(INCOMPLET), "Programme incomplet au 20 décembre 2026");
+  assert.equal(ligneProgramme(INCOMPLET), "Face au groupe GRP · 10 mesures publiées à ce jour, dont 2 chiffrées par le parti");
+  assert.equal(nomPerimetreTout(INCOMPLET), "Mesures publiées à ce jour");
+  assert.equal(noteDePerimetre(enProgramme(INCOMPLET), "ch"), "2 mesures chiffrées, pour 2027 seulement. Montants fictifs.");
+  assert.match(noteDePerimetre(enProgramme(INCOMPLET), "cle"), /^Aucune mesure clé/);
+  assert.equal(libelleSource({ titre: "Budget fictif", date: "2026-10", page: 12 }), "Budget fictif, p. 12, octobre 2026");
+});
+
+test("programme complet : libellés inchangés", () => {
+  assert.equal(dateProgramme(RESUME), "Publié le 6 novembre 2026");
+  assert.equal(titreListe([RESUME]), "Publiés");
+  assert.equal(titreListe([RESUME, INCOMPLET]), "Programmes");
+  assert.equal(ligneProgramme(RESUME), "Face au groupe GRP · 10 mesures, dont 2 chiffrées par le parti");
+  assert.equal(nomPerimetreTout(RESUME), "Tout le programme");
+  const p = enProgramme(RESUME, { cles: 3, clesConfrontables: 2 });
+  assert.match(libelleAnneaux(p), /^Tout le programme : 4 cohérentes, 1 en tension, 3 neutres\./);
+  assert.equal(echelleSelection(p, "cle"), "2 confrontables sur 3");
+  assert.equal(noteDePerimetre(p, "ch"), "Les 2 mesures que le parti a chiffrées lui-même. Montants fictifs.");
+});
+
+test("écrans : les libellés « Tout le programme », « Publié » passent tous par libelles.ts", () => {
+  for (const d of ["../screens/presidentielle", "../components/presidentielle"])
+    for (const f of fs.readdirSync(path.join(__dirname, d)))
+      assert.ok(!/Tout le programme|Publiés?\b|datePublication/.test(fs.readFileSync(path.join(__dirname, d, f), "utf8")), f);
+});
+
+test("programme incomplet : rangé par son document le plus récent ; forme vérifiée à la lecture", () => {
+  const avant = { ...RESUME, id: "a", publieLe: "2026-11-06" }, apres = { ...RESUME, id: "z", publieLe: "2026-12-01" };
+  assert.deepEqual(ordonnerProgrammes([avant, INCOMPLET, apres]).map((p) => p.id), ["z", "inc-2027", "a"]);
+  assert.equal(indexValide({ generatedAt: "", programmes: [INCOMPLET] }).programmes.length, 1);
+  assert.equal(indexValide({ generatedAt: "", programmes: [{ ...INCOMPLET, partiel: { auDate: "2026-12-20" } }, RESUME_SANS_DATE] }).programmes.length, 0);
 });

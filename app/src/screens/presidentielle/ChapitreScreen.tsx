@@ -9,7 +9,7 @@ import type { Nav } from "../../nav";
 import type { Famille, Filtre, MesureLegere, SousNeutre } from "../../presidentielle/types";
 import { comptesDe, confrontables, correspond, mesuresDuChapitre } from "../../presidentielle/logique";
 import { domaine, getProgramme } from "../../presidentielle/donnees";
-import { MOT_STATUT, annonceFiltre, comptesEnLettres, familleStatut, ligneComptes, metaMesure, nombre } from "../../presidentielle/libelles";
+import { MOT_STATUT, annonceFiltre, comptesEnLettres, dateProgramme, familleStatut, ligneComptes, metaMesure, nombre } from "../../presidentielle/libelles";
 import { useData } from "../../hooks/useData";
 import { ErreurChargement } from "../../components/ErreurChargement";
 import { AnnoncePolie, Anneaux, Bloc, Entree, Kicker, LigneComptes, PastilleVerdict, Pression } from "../../components/presidentielle/primitives";
@@ -66,7 +66,8 @@ export function ChapitreScreen({
         <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted }]}>
           {nombre(conf.length)} {conf.length > 1 ? "mesures confrontables" : "mesure confrontable"} sur {nombre(toutes.length)}
         </Text>
-        <LienExterne url={ch.url} libelle={site ? `Texte du chapitre sur ${site}` : "Texte du chapitre"} />
+        {!!p.partiel && <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted }]}>{dateProgramme(p)}</Text>}
+        <LienExterne url={ch.url} libelle={p.partiel ? (site ? `Lire le document sur ${site}` : "Lire le document") : site ? `Texte du chapitre sur ${site}` : "Texte du chapitre"} />
       </View>
 
       <Bloc style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 12, paddingHorizontal: 14 }}>

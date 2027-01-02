@@ -4,20 +4,13 @@ import { ScrollView, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { C, F, T, tnum, RADIUS } from "../../theme";
 import type { Nav } from "../../nav";
-import type { ProgrammeResume } from "../../presidentielle/types";
 import { ordonnerProgrammes, rubriqueVisible } from "../../presidentielle/logique";
 import { useIndexPresidentielle } from "../../presidentielle/donnees";
-import { datePublication, nombre, pluriel } from "../../presidentielle/libelles";
+import { dateProgramme, ligneProgramme, nombre, titreListe } from "../../presidentielle/libelles";
 import { Entree, Kicker, Pression } from "../../components/presidentielle/primitives";
 import { FeuilleMethode } from "../../components/presidentielle/FeuilleMethode";
 import { track } from "../../analytics";
 import { Chargement, LienMethode, MARGE, useRenvoiAccueil } from "./commun";
-
-export function ligneProgramme(p: ProgrammeResume): string {
-  const chiffrees = p.chiffrees > 0 ? `dont ${nombre(p.chiffrees)} ${pluriel(p.chiffrees, "chiffrée", "chiffrées")} par le parti` : "aucune mesure chiffrée par le parti";
-  const mesures = `${nombre(p.mesures)} ${pluriel(p.mesures, "mesure", "mesures")}, ${chiffrees}`;
-  return p.groupe ? `Face au groupe ${p.groupe.abrev} · ${mesures}` : `Aucun élu à l’Assemblée : pas de vote, pas de verdict · ${mesures}`;
-}
 
 export function HubScreen({ nav }: { nav: Nav }) {
   const index = useIndexPresidentielle();
@@ -40,17 +33,17 @@ export function HubScreen({ nav }: { nav: Nav }) {
             </Text>
             <LienMethode onPress={ouvrirMethode} />
           </View>
-          <Kicker>Publiés · {nombre(programmes.length)}</Kicker>
+          <Kicker>{titreListe(programmes)} · {nombre(programmes.length)}</Kicker>
           {programmes.map((p) => (
             <Pression
               key={p.id}
               onPress={() => nav.push({ name: "programme", programme: p.id })}
               accessibilityRole="button"
-              accessibilityLabel={`${p.parti}, ${datePublication(p.publieLe, p.premiereArchive).toLowerCase()}. ${ligneProgramme(p)}`}
+              accessibilityLabel={`${p.parti}, ${dateProgramme(p).toLowerCase()}. ${ligneProgramme(p)}`}
               style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 14, backgroundColor: C.surface, borderRadius: RADIUS.md }}
             >
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                <Kicker style={tnum}>{datePublication(p.publieLe, p.premiereArchive)}</Kicker>
+                <Kicker style={tnum}>{dateProgramme(p)}</Kicker>
                 <Text style={[T.callout, { fontFamily: F.extra, color: C.text }]}>{p.parti}</Text>
                 <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>{ligneProgramme(p)}</Text>
               </View>

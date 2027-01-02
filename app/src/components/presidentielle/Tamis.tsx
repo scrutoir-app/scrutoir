@@ -20,17 +20,17 @@ function flux(x1: number, s: Noeud, x2: number, d: Noeud): string {
   return `M${x1},${s.y.toFixed(1)} C${m},${s.y.toFixed(1)} ${m},${d.y.toFixed(1)} ${x2},${d.y.toFixed(1)} L${x2},${(d.y + d.h).toFixed(1)} C${m},${(d.y + d.h).toFixed(1)} ${m},${(s.y + s.h).toFixed(1)} ${x1},${(s.y + s.h).toFixed(1)} Z`;
 }
 
-export function libelleTamis(total: number, horsChamp: number, k: Comptes): string {
+export function libelleTamis(total: number, horsChamp: number, k: Comptes, partiel = false): string {
   const conf = total - horsChamp;
   return (
-    `Du programme aux verdicts : ${nombre(total)} mesures, ${nombre(conf)} confrontables, ${nombre(horsChamp)} hors champ ; ` +
+    `${partiel ? "Des mesures publiées à ce jour aux verdicts" : "Du programme aux verdicts"} : ${nombre(total)} mesures, ${nombre(conf)} confrontables, ${nombre(horsChamp)} hors champ${partiel ? ". Verdicts :" : " ;"} ` +
     `${nombre(k.c)} ${pluriel(k.c, "cohérente", "cohérentes")}, ${nombre(k.t)} en tension, ${nombre(neutres(k))} ${pluriel(neutres(k), "neutre", "neutres")}, ` +
     `dont ${nombre(k.s)} sans scrutin public, ${nombre(k.j)} à juger, ${nombre(k.r)} sans vote représentatif` +
     ((k.v ?? 0) > 0 ? `, ${nombre(k.v ?? 0)} sans vote (aucun élu).` : ".")
   );
 }
 
-export function Tamis({ total, horsChamp, comptes: k }: { total: number; horsChamp: number; comptes: Comptes }) {
+export function Tamis({ total, horsChamp, comptes: k, partiel = false }: { total: number; horsChamp: number; comptes: Comptes; partiel?: boolean }) {
   const [w, setW] = useState(326);
   const conf = total - horsChamp;
   const n = neutres(k);
@@ -82,8 +82,8 @@ export function Tamis({ total, horsChamp, comptes: k }: { total: number; horsCha
       onLayout={(ev) => setW(Math.round(ev.nativeEvent.layout.width))}
       accessible
       accessibilityRole="image"
-      accessibilityLabel={libelleTamis(total, horsChamp, k)}
-      aria-label={libelleTamis(total, horsChamp, k)}
+      accessibilityLabel={libelleTamis(total, horsChamp, k, partiel)}
+      aria-label={libelleTamis(total, horsChamp, k, partiel)}
     >
       <Svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
         <Rect x={x[0]} y={n0.y} width={BARRE} height={n0.h} fill={C.accent} />

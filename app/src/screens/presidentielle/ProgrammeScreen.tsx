@@ -6,10 +6,13 @@ import { ScrollView, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { C, F, T, tnum, RADIUS } from "../../theme";
 import type { Nav } from "../../nav";
-import type { Comptes, Famille, Filtre, LigneChiffree, Perimetre, Programme, SousNeutre } from "../../presidentielle/types";
+import type { Comptes, Famille, Filtre, LigneChiffree, Partiel, Perimetre, Programme, SousNeutre } from "../../presidentielle/types";
 import { comptesDe, confrontables, correspond, mesuresDuChapitre, statutsDuPerimetre } from "../../presidentielle/logique";
 import { getProgramme } from "../../presidentielle/donnees";
-import { MOT_STATUT, PHRASE_MONTANTS, PHRASE_SANS_ELU, annonceFiltre, comptesEnLettres, datePublication, familleStatut, ligneMiseAJour, ligneComptes, nombre } from "../../presidentielle/libelles";
+import {
+  MOT_STATUT, PHRASE_MONTANTS, PHRASE_SANS_ELU, TITRE_PARTIEL, annonceFiltre, comptesEnLettres, dateProgramme, echelleSelection, familleStatut,
+  legendeAnneaux, libelleAnneaux, libelleSource, ligneMiseAJour, ligneComptes, nombre, nomPerimetreTout, noteDePerimetre, textePartiel,
+} from "../../presidentielle/libelles";
 import { useData } from "../../hooks/useData";
 import { ErreurChargement } from "../../components/ErreurChargement";
 import { AnnoncePolie, Anneaux, Bloc, Entree, Kicker, LigneComptes, MiniAnneau, PastilleVerdict, Pression, retourSelection } from "../../components/presidentielle/primitives";
@@ -17,24 +20,13 @@ import { FiltresVerdict } from "../../components/presidentielle/filtres";
 import { Tamis } from "../../components/presidentielle/Tamis";
 import { FeuilleMethode } from "../../components/presidentielle/FeuilleMethode";
 import { track } from "../../analytics";
-import { Chargement, LienMethode, MARGE, useProgrammeEnService } from "./commun";
+import { Chargement, LienExterne, LienMethode, MARGE, useProgrammeEnService } from "./commun";
 
-const SELECTIONS: { id: Perimetre; nom: string; mesure: string }[] = [
-  { id: "all", nom: "Tout le programme", mesure: "tout" },
-  { id: "cle", nom: "Mesures clés du parti", mesure: "cles" },
-  { id: "ch", nom: "Chiffrées par le parti", mesure: "chiffrees" },
+const SELECTIONS: { id: Perimetre; nom: (p: Programme) => string; mesure: string }[] = [
+  { id: "all", nom: nomPerimetreTout, mesure: "tout" },
+  { id: "cle", nom: () => "Mesures clés du parti", mesure: "cles" },
+  { id: "ch", nom: () => "Chiffrées par le parti", mesure: "chiffrees" },
 ];
-
-export function echelleSelection(p: Programme, id: Perimetre): string {
-  if (id === "all") return `${nombre(p.comptes.confrontables)} confrontables sur ${nombre(p.comptes.mesures)}`;
-  if (id === "cle") return `${nombre(p.comptes.clesConfrontables)} confrontables sur ${nombre(p.comptes.cles)}`;
-  return `${nombre(p.comptes.chiffrees)} sur ${nombre(p.comptes.mesures)}`;
-}
-
-export function libelleAnneaux(p: Programme): string {
-  const v = p.verdicts;
-  return `Tout le programme : ${comptesEnLettres(v.all)}. Mesures clés : ${comptesEnLettres(v.cle)}. Chiffrées par le parti : ${comptesEnLettres(v.ch)}.`;
-}
 
 /** Trois anneaux concentriques, chacun fait le tour de son propre total. Partagé avec la fiche parti. */
 export function AnneauxSelections({ p, perimetre, filtre, taille }: { p: Programme; perimetre: Perimetre | null; filtre: Filtre; taille: number }) {
@@ -56,21 +48,26 @@ export function AnneauxSelections({ p, perimetre, filtre, taille }: { p: Program
   );
 }
 
-function noteDePerimetre(p: Programme, perimetre: Perimetre): string {
-  if (perimetre === "all")
-    return `+ ${nombre(p.comptes.horsChamp)} mesures hors champ, à part, chacune avec son motif : aucun vote de l’Assemblée ne peut les porter.`;
-  if (perimetre === "cle" && p.comptes.cles === 0) return "Le parti ne désigne aucune mesure clé dans son programme.";
-  if (perimetre === "cle" && p.provenanceCles)
-    return `${p.provenanceCles} Elles correspondent à ${nombre(p.comptes.cles)} mesures du programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
-  if (perimetre === "cle")
-    return `Les ${nombre(p.comptes.cles)} mesures que le parti désigne comme clés dans son programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
-  const provenance = p.provenanceChiffrage ? ` ${p.provenanceChiffrage}` : "";
-  if (p.comptes.chiffrees === 0) return `Le parti n’a publié aucun chiffrage de ses mesures.${provenance}`;
-  const n = p.comptes.chiffrees;
-  const qui = n > 1 ? `Les ${nombre(n)} mesures que le parti a chiffrées lui-même` : "La seule mesure que le parti a chiffrée lui-même";
-  // Montants tirés de plusieurs documents du parti : la provenance les nomme, la note ne cite pas un seul titre.
-  const plusieursSources = p.listeChiffrees.some((l) => !!l.source);
-  return (p.chiffrage && !plusieursSources ? `${qui}, dans « ${p.chiffrage.titre} » (${p.chiffrage.date}).` : `${qui}.`) + provenance;
+/** Programme publié par étapes : dit d'emblée, avant les anneaux, et jamais repliable. */
+function EncartPartiel({ partiel }: { partiel: Partiel }) {
+  return (
+    <Bloc style={{ padding: 16, gap: 12, borderWidth: 1.5, borderColor: C.text }}>
+      <View style={{ gap: 6 }}>
+        <Text accessibilityRole="header" style={[T.heading, { fontFamily: F.extra, color: C.text, lineHeight: 23 }]}>{TITRE_PARTIEL}</Text>
+        <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{textePartiel(partiel.auDate)}</Text>
+      </View>
+      <View>
+        <Kicker>Documents pris en compte · {nombre(partiel.sources.length)}</Kicker>
+        {partiel.sources.map((s) => (
+          <LienExterne key={s.url} url={s.url} libelle={libelleSource(s)} />
+        ))}
+      </View>
+      <View style={{ gap: 4 }}>
+        <Kicker>Ce qui n’y figure pas</Kicker>
+        <Text style={[T.small, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{partiel.texte}</Text>
+      </View>
+    </Bloc>
+  );
 }
 
 export function ProgrammeScreen({
@@ -113,6 +110,9 @@ export function ProgrammeScreen({
     perimetre === "ch"
       ? p.listeChiffrees.filter((l) => correspond(l.statut, filtre, sous)).length
       : statutsDuPerimetre(p, perimetre).filter((s) => correspond(s, filtre, sous)).length;
+  const misesAJour = (p.misesAJour ?? []).map((m) => (
+    <Text key={m.date + m.texte} style={[T.small, tnum, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{ligneMiseAJour(m)}</Text>
+  ));
   const ouvrirMethode = () => {
     track("methode_open", p.id, "programme");
     setMethode(true);
@@ -124,12 +124,13 @@ export function ProgrammeScreen({
         <View style={{ gap: 4, paddingTop: 12 }}>
           <Kicker>Programme 2027 · {p.parti}</Kicker>
           <Text accessibilityRole="header" style={[T.title, { color: C.text }]}>{p.groupe ? `Promis face aux votes du groupe ${groupe}` : "Promis face aux scrutins de l’Assemblée"}</Text>
-          <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted }]}>{datePublication(p.publieLe, p.premiereArchive)}</Text>
+          <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted }]}>{dateProgramme(p)}</Text>
           {!p.groupe && <Text style={[T.small, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{PHRASE_SANS_ELU} Les scrutins trouvés restent listés sous chaque mesure.</Text>}
-          {(p.misesAJour ?? []).map((m) => (
-            <Text key={m.date + m.texte} style={[T.small, tnum, { fontFamily: F.semibold, color: C.text, lineHeight: 19 }]}>{ligneMiseAJour(m)}</Text>
-          ))}
+          {!p.partiel && misesAJour}
         </View>
+
+        {!!p.partiel && <EncartPartiel partiel={p.partiel} />}
+        {!!p.partiel && misesAJour}
 
         <Bloc style={{ paddingVertical: 14, gap: 10 }}>
           <Text accessibilityRole="header" style={[T.callout, { fontFamily: F.extra, color: C.text, paddingHorizontal: 14 }]}>Les sélections du parti</Text>
@@ -142,11 +143,11 @@ export function ProgrammeScreen({
                   <Pression
                     key={s.id}
                     onPress={() => choisirSelection(s)}
-                    accessibilityLabel={`${s.nom}, ${echelleSelection(p, s.id)} : ${comptesEnLettres(p.verdicts[s.id])}`}
+                    accessibilityLabel={`${s.nom(p)}, ${echelleSelection(p, s.id)} : ${comptesEnLettres(p.verdicts[s.id])}`}
                     accessibilityState={{ selected: sel }}
                     style={{ minHeight: 52, justifyContent: "center", gap: 1, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, backgroundColor: sel ? C.surfaceSunken : "transparent" }}
                   >
-                    <Text style={[T.small, { fontFamily: F.extra, color: sel ? C.text : C.textMuted, lineHeight: 16 }]}>{s.nom}</Text>
+                    <Text style={[T.small, { fontFamily: F.extra, color: sel ? C.text : C.textMuted, lineHeight: 16 }]}>{s.nom(p)}</Text>
                     <Text style={[T.micro, tnum, { fontFamily: F.bold, color: sel ? C.text : C.textMuted }]}>{echelleSelection(p, s.id)}</Text>
                     <LigneComptes texte={ligneComptes(p.verdicts[s.id])} />
                   </Pression>
@@ -155,7 +156,7 @@ export function ProgrammeScreen({
             </View>
           </View>
           <Text style={[T.micro, { fontFamily: F.semibold, color: C.textMuted, paddingHorizontal: 14, lineHeight: 16 }]}>
-            Anneau extérieur : tout le programme. Puis ses mesures clés, puis ses mesures chiffrées. Chaque anneau fait le tour de son propre total.
+            {legendeAnneaux(p)}
           </Text>
         </Bloc>
 
@@ -165,15 +166,15 @@ export function ProgrammeScreen({
         <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted, paddingHorizontal: 4, lineHeight: 18 }]}>{noteDePerimetre(p, perimetre)}</Text>
 
         <Bloc style={{ padding: 14, gap: 10 }}>
-          <Text accessibilityRole="header" style={[T.callout, tnum, { fontFamily: F.extra, color: C.text }]}>Le chemin des {nombre(p.comptes.mesures)} mesures</Text>
-          <Tamis total={p.comptes.mesures} horsChamp={p.comptes.horsChamp} comptes={p.verdicts.all} />
+          <Text accessibilityRole="header" style={[T.callout, tnum, { fontFamily: F.extra, color: C.text }]}>Le chemin des {nombre(p.comptes.mesures)} mesures{p.partiel ? " publiées à ce jour" : ""}</Text>
+          <Tamis total={p.comptes.mesures} horsChamp={p.comptes.horsChamp} comptes={p.verdicts.all} partiel={!!p.partiel} />
           <Text style={[T.micro, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 16 }]}>
-            De gauche à droite : le programme, ce qui se confronte à un vote, le verdict, puis le détail du neutre.
+            {`De gauche à droite : ${p.partiel ? "les mesures publiées à ce jour" : "le programme"}, ce qui se confronte à un vote, le verdict, puis le détail du neutre.`}
           </Text>
           <LienMethode onPress={ouvrirMethode} />
         </Bloc>
 
-        {perimetre !== "ch" ? (
+        {perimetre === "cle" && p.comptes.cles === 0 ? null : perimetre !== "ch" ? (
           <ListeChapitres p={p} perimetre={perimetre} on={on} onOpen={(ch) => nav.push({ name: "chapitre", programme: p.id, chapitre: ch, filtre, sous })} />
         ) : (
           <ListesChiffrees p={p} filtre={filtre} sous={sous} onOpen={(code) => nav.push({ name: "mesure", programme: p.id, mesure: code })} />
@@ -184,6 +185,7 @@ export function ProgrammeScreen({
         onClose={() => setMethode(false)}
         chiffres={{ mesures: p.comptes.mesures, horsChamp: p.comptes.horsChamp, confrontables: p.comptes.confrontables }}
         base={p.base}
+        partiel={p.partiel}
       />
     </>
   );
