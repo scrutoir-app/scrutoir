@@ -18,7 +18,9 @@ La version est affichée en bas de l'écran **Infos** de l'app (à citer avec le
 - « Tout le programme » devient « Mesures publiées à ce jour » pour ces programmes. Chaque mesure affiche ses documents
   sources, avec la page et la date.
 - L'export refuse une mesure dont le document n'est pas dans la liste affichée, et une date ou un texte invalide.
-- Les programmes complets ne changent pas, ni à l'écran ni dans les fichiers exportés. Aucun programme incomplet n'est en service.
+- **Anneaux corrigés** : quand toutes les mesures d'un chapitre avaient le même classement, l'anneau se réduisait à un
+  petit trait. Il fait maintenant le tour complet, pour tous les programmes (tracé dans `app/src/presidentielle/anneaux.ts`).
+- Les fichiers exportés des programmes complets ne changent pas. Aucun programme incomplet n'est en service.
 
 ## 1.48.1 — 2026-12-04
 **Les nouvelles données arrivent dans l'appli déjà ouverte, sans la fermer.**

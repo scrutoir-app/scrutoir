@@ -18,6 +18,7 @@ import {
   TITRE_PARTIEL, dateProgramme, echelleSelection, legendeAnneaux, libelleAnneaux, libelleSource, ligneProgramme, nomPerimetreTout, noteDePerimetre, textePartiel, titreListe,
 } from "./libelles";
 import { pileDeCible, pileLienProfond } from "./routes";
+import { arcCouronne, segmentsAnneau } from "./anneaux";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -339,4 +340,25 @@ test("programme incomplet : rangé par son document le plus récent ; forme vér
   assert.deepEqual(ordonnerProgrammes([avant, INCOMPLET, apres]).map((p) => p.id), ["z", "inc-2027", "a"]);
   assert.equal(indexValide({ generatedAt: "", programmes: [INCOMPLET] }).programmes.length, 1);
   assert.equal(indexValide({ generatedAt: "", programmes: [{ ...INCOMPLET, partiel: { auDate: "2026-12-20" } }, RESUME_SANS_DATE] }).programmes.length, 0);
+});
+
+test("anneaux : une seule famille dessine un tour complet, aux deux tailles", () => {
+  const zero = { c: 0, t: 0, s: 0, j: 0, r: 0 };
+  for (const [cx, r, th] of [[16, 15, 6], [110, 108, 14]]) {
+    for (const [f, k] of [["c", { ...zero, c: 4 }], ["t", { ...zero, t: 1 }], ["n", { ...zero, s: 2, j: 1 }]] as const) {
+      const seg = segmentsAnneau(cx, cx, r, th, k, 0.04);
+      assert.deepEqual(Object.entries(seg).filter(([, d]) => d).map(([x]) => x), [f]);
+      // Aucun arc ne revient à son point de départ (SVG ne le dessinerait pas).
+      let point = "";
+      let arcs = 0;
+      for (const [, cmd, reste] of seg[f].matchAll(/([MA])([^MAZ]+)/g)) {
+        const arrivee = reste.trim().split(" ").pop()!;
+        if (cmd === "A") { arcs++; assert.notEqual(arrivee, point); }
+        point = arrivee;
+      }
+      assert.equal(arcs, 4);
+    }
+  }
+  // Un anneau partagé garde son tracé à un seul arc dehors, un seul dedans.
+  assert.equal(arcCouronne(16, 16, 15, 6, 0, Math.PI).match(/A/g)!.length, 2);
 });
