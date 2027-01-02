@@ -10,7 +10,7 @@ import type { Nav } from "../../nav";
 import type { LigneChiffree, MesureLegere, Programme, ScrutinConfronte, Statut } from "../../presidentielle/types";
 import { estCodeChiffrage, repartir } from "../../presidentielle/logique";
 import { domaine, getChapitreProgramme, getChiffrageProgramme, getProgramme } from "../../presidentielle/donnees";
-import { MOT_STATUT, PHRASE_TENSION, familleStatut, nombre, phraseVerdict, pluriel, sensLibelle } from "../../presidentielle/libelles";
+import { MOT_STATUT, PHRASE_TENSION, dateProgramme, familleStatut, libelleSource, nombre, phraseVerdict, pluriel, sensLibelle } from "../../presidentielle/libelles";
 import { useData } from "../../hooks/useData";
 import { ErreurChargement } from "../../components/ErreurChargement";
 import { Button } from "../../components/ui";
@@ -110,7 +110,17 @@ export function MesureScreen({ programme, mesure, nav }: { programme: string; me
                 <Text style={[T.small, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>
                   Partie {ch.partie} · Chapitre {ch.numero}{cible.m.section ? ` · ${cible.m.section}` : ""}
                 </Text>
-                <LienExterne url={ch.url} libelle={domaine(ch.url) ? `Lire le chapitre sur ${domaine(ch.url)}` : "Lire le chapitre"} />
+                {p.partiel ? (
+                  <View>
+                    <Kicker>{pluriel(cible.m.sources?.length ?? 0, "Source", "Sources")}</Kicker>
+                    {(cible.m.sources ?? []).map((s) => (
+                      <LienExterne key={`${s.url} ${s.page ?? ""}`} url={s.url} libelle={libelleSource(s)} />
+                    ))}
+                    <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>{dateProgramme(p)}</Text>
+                  </View>
+                ) : (
+                  <LienExterne url={ch.url} libelle={domaine(ch.url) ? `Lire le chapitre sur ${domaine(ch.url)}` : "Lire le chapitre"} />
+                )}
               </>
             ) : (
               <>
@@ -120,6 +130,11 @@ export function MesureScreen({ programme, mesure, nav }: { programme: string; me
                 {cible.type === "ligne" && /^Programme\b/.test(cible.ligne.source ?? "")
                   ? <LienExterne url={p.livre.url} libelle={`Lire « ${p.livre.titre} »`} />
                   : p.chiffrage && <LienExterne url={p.chiffrage.url} libelle={`Lire « ${p.chiffrage.titre} »`} />}
+                {!!p.partiel && (
+                  <Text style={[T.small, tnum, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>
+                    {p.chiffrage ? `Document : ${p.chiffrage.date} · ` : ""}{dateProgramme(p)}
+                  </Text>
+                )}
                 {!!p.provenanceChiffrage && (
                   <Text style={[T.small, { fontFamily: F.semibold, color: C.textMuted, lineHeight: 18 }]}>{p.provenanceChiffrage}</Text>
                 )}
@@ -224,6 +239,7 @@ export function MesureScreen({ programme, mesure, nav }: { programme: string; me
         onClose={() => setMethode(false)}
         chiffres={{ mesures: p.comptes.mesures, horsChamp: p.comptes.horsChamp, confrontables: p.comptes.confrontables }}
         base={p.base}
+        partiel={p.partiel}
       />
     </>
   );

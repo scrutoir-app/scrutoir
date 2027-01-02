@@ -8,6 +8,20 @@ La version est affichée en bas de l'écran **Infos** de l'app (à citer avec le
 > `sw.js` : la nouvelle version change le service worker, ce qui affiche le bandeau
 > « Mise à jour disponible » aux visiteurs déjà venus.
 
+## 1.49.0 — 2027-01-02
+**Présidentielle 2027 : un programme publié par étapes est affiché comme incomplet.**
+
+- Nouveau champ facultatif `partiel` dans `pipeline/programmes/presidentielle.json` : date du relevé, documents pris en
+  compte, ce qui n'y figure pas. Il remplace `publieLe`.
+- Liste et fiche parti : « Programme incomplet au … » à la place de la date de publication. Page du programme : encart
+  « Programme pas encore complet » avant les anneaux, toujours visible, avec les documents pris en compte.
+- « Tout le programme » devient « Mesures publiées à ce jour » pour ces programmes. Chaque mesure affiche ses documents
+  sources, avec la page et la date.
+- L'export refuse une mesure dont le document n'est pas dans la liste affichée, et une date ou un texte invalide.
+- **Anneaux corrigés** : quand toutes les mesures d'un chapitre avaient le même classement, l'anneau se réduisait à un
+  petit trait. Il fait maintenant le tour complet, pour tous les programmes (tracé dans `app/src/presidentielle/anneaux.ts`).
+- Les fichiers exportés des programmes complets ne changent pas. Aucun programme incomplet n'est en service.
+
 ## 1.48.1 — 2026-12-04
 **Les nouvelles données arrivent dans l'appli déjà ouverte, sans la fermer.**
 

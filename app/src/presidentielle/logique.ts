@@ -7,12 +7,15 @@ import type {
 
 export const INDEX_VIDE: IndexPresidentielle = { generatedAt: "", programmes: [] };
 
+const partielValide = (x: ProgrammeResume["partiel"]) =>
+  !!x && typeof x.auDate === "string" && typeof x.texte === "string" && Array.isArray(x.sources) && x.sources.every((s) => s && typeof s.titre === "string" && typeof s.date === "string");
+
 /** Garde de forme : un fichier altéré ou d'un autre format vaut « aucun programme ». */
 export function indexValide(x: unknown): IndexPresidentielle {
   const o = x as IndexPresidentielle | null;
   if (!o || typeof o !== "object" || !Array.isArray(o.programmes)) return INDEX_VIDE;
   const programmes = o.programmes.filter(
-    (p) => p && typeof p.id === "string" && /^[a-z0-9-]+$/.test(p.id) && (typeof p.publieLe === "string" || p.publieLe === null) && Array.isArray(p.alias),
+    (p) => p && typeof p.id === "string" && /^[a-z0-9-]+$/.test(p.id) && (p.partiel !== undefined ? partielValide(p.partiel) : typeof p.publieLe === "string" || p.publieLe === null) && Array.isArray(p.alias),
   );
   return { generatedAt: typeof o.generatedAt === "string" ? o.generatedAt : "", programmes };
 }
@@ -61,7 +64,9 @@ export function mesuresDuChapitre(p: Programme, chapitre: string): MesureLegere[
  *  par le parti passe après les dates connues. */
 export function ordonnerProgrammes(programmes: ProgrammeResume[]): ProgrammeResume[] {
   // Sans date du parti : la première archive connue sert à ranger (elle n'est jamais affichée comme date de publication).
-  const cle = (p: ProgrammeResume) => p.publieLe ?? p.premiereArchive ?? "";
+  // Programme incomplet : la date du document le plus récent sert à ranger (elle n'est pas affichée non plus).
+  const cle = (p: ProgrammeResume) =>
+    p.partiel ? p.partiel.sources.reduce((max, s) => (s.date > max ? s.date : max), "") : p.publieLe ?? p.premiereArchive ?? "";
   return [...programmes].sort((a, b) => (cle(a) === cle(b) ? a.id.localeCompare(b.id) : cle(a) < cle(b) ? 1 : -1));
 }
 

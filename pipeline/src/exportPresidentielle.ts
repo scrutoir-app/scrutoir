@@ -22,7 +22,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type {
   Alerte, ChapitreDetail, ChapitreResume, ChiffrageDetail, Comptes, Effet, IndexPresidentielle, LigneChiffree,
-  MesureLegere, PositionGroupe, Programme, ProgrammeResume, ScrutinConfronte, Statut,
+  MesureLegere, Partiel, PositionGroupe, Programme, ProgrammeResume, ScrutinConfronte, SourceMesure, Statut,
 } from "../../app/src/presidentielle/types";
 import { comptesDe, confrontables, ordonnerProgrammes } from "../../app/src/presidentielle/logique";
 
@@ -42,10 +42,13 @@ export interface ConfigProgramme {
   parti: string;
   /** null : le parti n'a aucun élu à l'Assemblée (verdicts « Pas de vote », scrutins sans vote). */
   groupe: { uid: string; abrev: string; libelle: string } | null;
-  /** null : date non indiquée par le parti (l'app le dit, sans inventer de date). */
-  publieLe: string | null;
+  /** null : date non indiquée par le parti (l'app le dit, sans inventer de date). Absent si `partiel`. */
+  publieLe?: string | null;
   /** Avec publieLe null seulement : première archive connue du document (AAAA-MM-JJ), dite comme telle. */
   premiereArchive?: string;
+  /** Programme publié par étapes : l'app affiche « Programme incomplet au … » et la liste des documents pris en
+   *  compte. Remplace publieLe. À retirer quand le programme complet sort (publieLe + une entrée misesAJour). */
+  partiel?: Partiel;
   livre: { titre: string; url: string };
   chiffrage?: { titre: string; url: string; date: string } | null;
   /** Obligatoire : d'où viennent les montants, pourquoi ceux-là, données plus fraîches intégrées (27/11/2026). */
@@ -61,6 +64,39 @@ export interface ConfigPresidentielle {
   programmes: ConfigProgramme[];
 }
 
+/** Date réelle du calendrier, AAAA-MM-JJ (ou AAAA-MM si `mois`). */
+function dateValide(d: unknown, mois = false): d is string {
+  if (typeof d !== "string") return false;
+  const jour = mois && /^\d{4}-\d{2}$/.test(d) ? `${d}-01` : d;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) return false;
+  const t = new Date(`${jour}T00:00:00Z`);
+  return !Number.isNaN(t.getTime()) && t.toISOString().slice(0, 10) === jour;
+}
+
+const sansAncre = (url: string) => url.split("#")[0];
+
+function verifierPartiel(p: ConfigProgramme) {
+  const x = p.partiel!;
+  const non = (m: string): never => {
+    throw new Error(`${p.id} : partiel, ${m}`);
+  };
+  if (p.publieLe !== undefined || p.premiereArchive !== undefined) non("publieLe et premiereArchive doivent être absents (un programme incomplet n'a pas de date de publication)");
+  if (!dateValide(x.auDate)) non("auDate invalide (AAAA-MM-JJ)");
+  if (!Array.isArray(x.sources) || !x.sources.length) non("sources manquantes");
+  for (const s of x.sources) {
+    if (!s.titre?.trim() || !/^https:\/\/\S+$/.test(s.url ?? "")) non("source sans titre ou sans adresse https");
+    if (!dateValide(s.date, true)) non(`date de source invalide « ${s.date} »`);
+    if (s.date > x.auDate) non(`la source « ${s.titre} » est postérieure à auDate`);
+  }
+  if (new Set(x.sources.map((s) => s.url)).size !== x.sources.length) non("source en double");
+  if (!x.texte?.trim()) non("texte vide (ce qui ne figure pas dans la fiche)");
+  if (x.periodeChiffrage !== undefined && !x.periodeChiffrage.trim()) non("periodeChiffrage vide");
+  for (const t of [x.texte, x.periodeChiffrage ?? "", ...x.sources.map((s) => s.titre)]) {
+    if (MENTION_INTERNE.test(t)) non(`mention interne dans « ${t.slice(0, 60)} »`);
+    if (/[—;]/.test(t)) non(`tiret long ou point-virgule dans « ${t.slice(0, 60)} »`);
+  }
+}
+
 export function lireConfig(fichier = CONFIG): ConfigPresidentielle {
   const c = JSON.parse(fs.readFileSync(fichier, "utf8")) as ConfigPresidentielle;
   if (!Array.isArray(c.programmes)) throw new Error(`${fichier} : « programmes » manquant`);
@@ -69,7 +105,8 @@ export function lireConfig(fichier = CONFIG): ConfigPresidentielle {
     if (!/^[a-z0-9-]+$/.test(p.id)) throw new Error(`Programme : id invalide « ${p.id} »`);
     if (ids.has(p.id)) throw new Error(`Programme en double : ${p.id}`);
     ids.add(p.id);
-    if (p.publieLe !== null && !/^\d{4}-\d{2}(-\d{2})?$/.test(p.publieLe)) throw new Error(`${p.id} : publieLe invalide (AAAA-MM-JJ, AAAA-MM, ou null si le parti n'en indique pas)`);
+    if (p.partiel !== undefined) verifierPartiel(p);
+    else if (p.publieLe !== null && !/^\d{4}-\d{2}(-\d{2})?$/.test(p.publieLe ?? "")) throw new Error(`${p.id} : publieLe invalide (AAAA-MM-JJ, AAAA-MM, ou null si le parti n'en indique pas)`);
     if (p.premiereArchive !== undefined && (p.publieLe !== null || !/^\d{4}-\d{2}-\d{2}$/.test(p.premiereArchive)))
       throw new Error(`${p.id} : premiereArchive (AAAA-MM-JJ) seulement quand publieLe vaut null`);
     if (typeof p.provenanceChiffrage !== "string" || !p.provenanceChiffrage.trim()) throw new Error(`${p.id} : provenanceChiffrage manquante (d'où viennent les montants)`);
@@ -96,6 +133,8 @@ interface MesureBrute {
   url: string | null;
   mesure_cle: boolean;
   sous_mesure_de: string | null;
+  /** Documents où figure la mesure (programmes publiés par étapes). Le montant n'est jamais exporté. */
+  sources?: { document: string; url: string; page?: number | null; date: string }[];
 }
 interface ClassementBrut extends MesureBrute {
   statut: "confrontable" | "hors champ";
@@ -285,6 +324,20 @@ function verifierStatut(id: string, statut: Statut, scrutins: ScrutinConfronte[]
   if (!ok) erreur(id, `statut « ${statut} » incohérent avec ses scrutins (${scrutins.map((s) => s.effet).join("") || "aucun"})`);
 }
 
+/** Documents d'une mesure : chacun doit figurer dans la liste affichée en tête de fiche, à la même date. */
+function sourcesDe(id: string, m: MesureBrute, partiel: Partiel): SourceMesure[] {
+  const out: SourceMesure[] = [];
+  for (const s of m.sources ?? []) {
+    const doc = partiel.sources.find((x) => sansAncre(x.url) === sansAncre(s.url));
+    if (!doc) erreur(id, `${m.id} : source absente de partiel.sources (${s.url})`);
+    if (doc.date !== s.date) erreur(id, `${m.id} : source datée du ${s.date}, mais du ${doc.date} dans partiel.sources`);
+    if (out.some((x) => x.url === s.url && x.page === (s.page ?? undefined))) continue;
+    out.push({ titre: doc.titre, date: doc.date, url: s.url, ...(s.page ? { page: s.page } : {}) });
+  }
+  if (!out.length) erreur(id, `${m.id} : aucune source (obligatoire pour un programme incomplet)`);
+  return out;
+}
+
 interface Attendus {
   mesures: number;
   confrontables: number;
@@ -369,6 +422,7 @@ export function construireProgramme(cfg: ConfigProgramme, dossier = path.join(DO
       nScrutins: scrutinsDe.get(m.id)?.length ?? 0,
     };
     if (st === "h") l.motifHorsChamp = c.motif.trim();
+    if (cfg.partiel) l.sources = sourcesDe(id, m, cfg.partiel);
     legeres.push(l);
   }
   if (statut.size !== legeres.filter((m) => m.statut !== "h").length) erreur(id, "des verdicts portent sur des mesures inconnues");
@@ -454,8 +508,9 @@ export function construireProgramme(cfg: ConfigProgramme, dossier = path.join(DO
     alias: cfg.alias ?? [],
     parti: cfg.parti,
     groupe: cfg.groupe,
-    publieLe: cfg.publieLe,
+    ...(cfg.partiel ? {} : { publieLe: cfg.publieLe }),
     ...(cfg.premiereArchive ? { premiereArchive: cfg.premiereArchive } : {}),
+    ...(cfg.partiel ? { partiel: cfg.partiel } : {}),
     mesures: comptes.mesures,
     chiffrees: comptes.chiffrees,
     base: cfg.base,
@@ -545,7 +600,8 @@ export function exporterPresidentielle({
     ecrire(`${p.id}/chiffrage.json`, c.chiffrage);
     publies.push({
       id: c.programme.id, alias: c.programme.alias, parti: c.programme.parti, groupe: c.programme.groupe,
-      publieLe: c.programme.publieLe, ...(c.programme.premiereArchive ? { premiereArchive: c.programme.premiereArchive } : {}), mesures: c.programme.mesures, chiffrees: c.programme.chiffrees, base: c.programme.base,
+      ...(c.programme.partiel ? {} : { publieLe: c.programme.publieLe }), ...(c.programme.premiereArchive ? { premiereArchive: c.programme.premiereArchive } : {}),
+      ...(c.programme.partiel ? { partiel: c.programme.partiel } : {}), mesures: c.programme.mesures, chiffrees: c.programme.chiffrees, base: c.programme.base,
     });
     log(`[presidentielle] ${p.id} : EN SERVICE${p.enService ? "" : " (forcé, aperçu)"} — ${c.programme.mesures} mesures, ${c.chapitres.length} chapitres.`);
     if (c.avertissements.length) log(`[presidentielle] ${p.id} : ${c.avertissements.length} cas à relire :\n  - ${c.avertissements.join("\n  - ")}`);

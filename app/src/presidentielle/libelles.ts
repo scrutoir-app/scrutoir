@@ -1,7 +1,7 @@
 // Rubrique Présidentielle 2027 : libellés publics (purs, testés). Règles : des nombres, jamais
 // de pourcentage ; une tension est un écart à débattre, pas une contradiction ; les intitulés
 // officiels et les textes des mesures sont recopiés tels quels, jamais résumés.
-import type { Comptes, Effet, Famille, PositionGroupe, ScrutinConfronte, Statut } from "./types";
+import type { Comptes, Effet, Famille, Perimetre, PositionGroupe, Programme, ProgrammeResume, ScrutinConfronte, SourceMesure, Statut } from "./types";
 import { neutres } from "./logique";
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -33,6 +33,77 @@ export function datePublication(iso: string | null | undefined, premiereArchive?
 }
 
 export const pluriel = (n: number, un: string, plusieurs: string) => (n > 1 ? plusieurs : un);
+
+// ---------------------------------------------------------------------------------------------
+// Programme complet ou publié par étapes (`partiel`). Tout libellé qui change entre les deux est ici :
+// les écrans n'écrivent jamais eux-mêmes « Tout le programme » ni « Publié le » (vérifié par les tests).
+
+type AvecDate = Pick<ProgrammeResume, "publieLe" | "premiereArchive" | "partiel">;
+type AvecPartiel = Pick<ProgrammeResume, "partiel">;
+
+/** Sous le nom du parti : date de publication, ou « Programme incomplet au 2 janvier 2027 ». */
+export const dateProgramme = (p: AvecDate): string =>
+  p.partiel ? `Programme incomplet au ${dateLongue(p.partiel.auDate)}` : datePublication(p.publieLe, p.premiereArchive);
+
+/** Titre de la liste : « Publiés » serait faux dès qu'un programme est incomplet. */
+export const titreListe = (programmes: AvecPartiel[]) => (programmes.some((p) => p.partiel) ? "Programmes" : "Publiés");
+
+export const nomPerimetreTout = (p: AvecPartiel) => (p.partiel ? "Mesures publiées à ce jour" : "Tout le programme");
+
+/** « 1 069 mesures, dont 28 chiffrées par le parti » (« mesures publiées à ce jour » si incomplet). */
+export function compteMesures(p: Pick<ProgrammeResume, "mesures" | "chiffrees" | "partiel">): string {
+  const chiffrees = p.chiffrees > 0 ? `dont ${nombre(p.chiffrees)} ${pluriel(p.chiffrees, "chiffrée", "chiffrées")} par le parti` : "aucune mesure chiffrée par le parti";
+  const mesures = `${nombre(p.mesures)} ${pluriel(p.mesures, "mesure", "mesures")}`;
+  return `${mesures}${p.partiel ? ` ${pluriel(p.mesures, "publiée", "publiées")} à ce jour` : ""}, ${chiffrees}`;
+}
+
+/** Ligne d'un programme dans la liste. */
+export const ligneProgramme = (p: ProgrammeResume): string =>
+  p.groupe ? `Face au groupe ${p.groupe.abrev} · ${compteMesures(p)}` : `Aucun élu à l’Assemblée : pas de vote, pas de verdict · ${compteMesures(p)}`;
+
+export const TITRE_PARTIEL = "Programme pas encore complet";
+export const textePartiel = (auDate: string) =>
+  `Le parti publie son programme par étapes. Scrutoir confronte ce qui est sorti au ${dateLongue(auDate)}. Ce n’est ni le programme final, ni son budget. La fiche sera mise à jour quand le programme complet sortira.`;
+
+/** « Titre du document, p. 12, octobre 2026 ». */
+export const libelleSource = (s: Pick<SourceMesure, "titre" | "date" | "page">) => [s.titre, s.page ? `p. ${s.page}` : "", dateLongue(s.date)].filter(Boolean).join(", ");
+
+export function echelleSelection(p: Programme, id: Perimetre): string {
+  if (id === "all") return `${nombre(p.comptes.confrontables)} confrontables sur ${nombre(p.comptes.mesures)}`;
+  if (id === "cle" && p.partiel && p.comptes.cles === 0) return "Aucune désignée à ce jour";
+  if (id === "cle") return `${nombre(p.comptes.clesConfrontables)} confrontables sur ${nombre(p.comptes.cles)}`;
+  return `${nombre(p.comptes.chiffrees)} sur ${nombre(p.comptes.mesures)}`;
+}
+
+export function libelleAnneaux(p: Programme): string {
+  const v = p.verdicts;
+  return `${nomPerimetreTout(p)} : ${comptesEnLettres(v.all)}. Mesures clés : ${comptesEnLettres(v.cle)}. Chiffrées par le parti : ${comptesEnLettres(v.ch)}.`;
+}
+
+export const legendeAnneaux = (p: AvecPartiel) =>
+  p.partiel
+    ? "Anneau extérieur : les mesures publiées à ce jour. Puis les mesures clés, puis les mesures chiffrées. Chaque anneau fait le tour de son propre total."
+    : "Anneau extérieur : tout le programme. Puis ses mesures clés, puis ses mesures chiffrées. Chaque anneau fait le tour de son propre total.";
+
+/** Phrase sous les filtres : ce que contient le périmètre choisi, et d'où il vient. */
+export function noteDePerimetre(p: Programme, perimetre: Perimetre): string {
+  if (perimetre === "all")
+    return `+ ${nombre(p.comptes.horsChamp)} mesures hors champ, à part, chacune avec son motif : aucun vote de l’Assemblée ne peut les porter.`;
+  if (perimetre === "cle" && p.comptes.cles === 0)
+    return p.partiel ? "Aucune mesure clé : le parti n’en désigne pas dans les documents publiés à ce jour." : "Le parti ne désigne aucune mesure clé dans son programme.";
+  if (perimetre === "cle" && p.provenanceCles)
+    return `${p.provenanceCles} Elles correspondent à ${nombre(p.comptes.cles)} mesures du programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
+  if (perimetre === "cle")
+    return `Les ${nombre(p.comptes.cles)} mesures que le parti désigne comme clés dans son programme : ${nombre(p.comptes.clesConfrontables)} confrontables, ${nombre(p.comptes.cles - p.comptes.clesConfrontables)} hors champ.`;
+  const provenance = p.provenanceChiffrage ? ` ${p.provenanceChiffrage}` : "";
+  if (p.comptes.chiffrees === 0) return `Le parti n’a publié aucun chiffrage de ses mesures.${provenance}`;
+  const n = p.comptes.chiffrees;
+  if (p.partiel) return `${nombre(n)} ${pluriel(n, "mesure chiffrée", "mesures chiffrées")}${p.partiel.periodeChiffrage ? `, ${p.partiel.periodeChiffrage}` : ""}.${provenance}`;
+  const qui = n > 1 ? `Les ${nombre(n)} mesures que le parti a chiffrées lui-même` : "La seule mesure que le parti a chiffrée lui-même";
+  // Montants tirés de plusieurs documents du parti : la provenance les nomme, la note ne cite pas un seul titre.
+  const plusieursSources = p.listeChiffrees.some((l) => !!l.source);
+  return (p.chiffrage && !plusieursSources ? `${qui}, dans « ${p.chiffrage.titre} » (${p.chiffrage.date}).` : `${qui}.`) + provenance;
+}
 
 /** « Chiffres mis à jour le 27 novembre 2026 : … » (une ligne par mise à jour, dite telle quelle). */
 export const ligneMiseAJour = (m: { date: string; texte: string }) => `Chiffres mis à jour le ${dateLongue(m.date)} : ${m.texte}`;

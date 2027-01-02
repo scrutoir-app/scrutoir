@@ -37,6 +37,27 @@ export interface BaseScrutins {
   au: string;
 }
 
+/** Programme publié par étapes : ce que Scrutoir confronte n'est pas encore le programme complet. Absent pour
+ *  un programme complet, dont les fichiers exportés ne changent pas. */
+export interface Partiel {
+  /** Jour auquel l'état des publications a été relevé, AAAA-MM-JJ. */
+  auDate: string;
+  /** Ce qui ne figure pas encore dans la fiche, en clair. */
+  texte: string;
+  /** Période couverte par les montants du parti (« pour 2027 seulement »), si elle est limitée. */
+  periodeChiffrage?: string;
+  /** Documents pris en compte. Date AAAA-MM-JJ, ou AAAA-MM quand le document ne donne que le mois. */
+  sources: { titre: string; date: string; url: string }[];
+}
+
+/** Document où figure une mesure (programme publié par étapes seulement). */
+export interface SourceMesure {
+  titre: string;
+  date: string;
+  url: string;
+  page?: number;
+}
+
 /** Une entrée de data/presidentielle/index.json (programme EN SERVICE uniquement). */
 export interface ProgrammeResume {
   id: string;
@@ -45,11 +66,14 @@ export interface ProgrammeResume {
   /** Groupe confronté à l'Assemblée ; null = le parti n'a aucun élu à l'Assemblée : chaque mesure liste
    *  ses scrutins, sans vote ni verdict (« Pas de vote. Pas de verdict. »). */
   groupe: GroupeRef | null;
-  /** AAAA-MM-JJ, ou AAAA-MM quand le document du parti ne donne que le mois ; null = date non indiquée par le parti. */
-  publieLe: string | null;
+  /** AAAA-MM-JJ, ou AAAA-MM quand le document du parti ne donne que le mois ; null = date non indiquée par le parti.
+   *  Absent quand `partiel` est présent : un programme incomplet n'a pas de date de publication (et les versions
+   *  de l'app antérieures à `partiel`, qui exigent cette date, n'affichent pas le programme sans l'avertissement). */
+  publieLe?: string | null;
   /** Quand le parti n'indique aucune date (publieLe null) : première archive connue du document, AAAA-MM-JJ.
    *  Affichée comme telle (« première archive connue »), jamais comme date de publication. */
   premiereArchive?: string;
+  partiel?: Partiel;
   mesures: number;
   chiffrees: number;
   base: BaseScrutins;
@@ -82,6 +106,8 @@ export interface MesureLegere {
   statut: Statut;
   nScrutins: number;
   motifHorsChamp?: string;
+  /** Documents où figure la mesure (programme publié par étapes seulement). */
+  sources?: SourceMesure[];
   /** Code de la ligne du chiffrage dont c'est la mesure principale (« D13 »). */
   chiffree?: string;
 }

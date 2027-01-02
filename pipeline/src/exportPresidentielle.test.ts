@@ -334,6 +334,107 @@ test("mises à jour des chiffres : exportées, la plus récente d'abord ; invali
   assert.throws(() => lireConfig(f), /mention interne/);
 });
 
+// --- Programme publié par étapes (`partiel`) ----------------------------------------------------
+
+const PARTIEL = {
+  auDate: "2026-12-20",
+  texte: "Le programme complet, et les montants après 2027.",
+  periodeChiffrage: "pour 2027 seulement",
+  sources: [
+    { titre: "Budget fictif", date: "2026-10", url: "https://exemple.fr/budget.pdf" },
+    { titre: "Annonce fictive", date: "2026-11-27", url: "https://exemple.fr/annonce" },
+  ],
+};
+const { publieLe: _date, ...SANS_DATE } = CFG;
+const CFG_PARTIEL: ConfigProgramme = { ...SANS_DATE, partiel: PARTIEL };
+
+/** Le jeu synthétique, chaque mesure avec son document, page et montant compris. */
+function jeuPartiel(r: string) {
+  const { dossier, config } = jeuSynthetique(r, false);
+  const f = path.join(dossier, "mesures.json");
+  const m = JSON.parse(fs.readFileSync(f, "utf8")) as Record<string, unknown>[];
+  ecrire(f, m.map((x, i) => ({
+    ...x,
+    sources: i === 0
+      ? [{ document: "x", url: "https://exemple.fr/budget.pdf#page=12", page: 12, date: "2026-10", texte: "t", montant: "9 Md€" }, { document: "y", url: "https://exemple.fr/annonce", page: null, date: "2026-11-27", texte: "t", montant: null }]
+      : [{ document: "y", url: "https://exemple.fr/annonce", page: null, date: "2026-11-27", texte: "t", montant: null }],
+  })));
+  return { dossier, config, mesures: f };
+}
+
+test("programme incomplet : `partiel` exporté, aucune date de publication, sources par mesure sans montant", () => {
+  const r = tmp();
+  const { config } = jeuPartiel(r);
+  ecrire(config, { programmes: [{ ...CFG_PARTIEL, enService: true }] });
+  const sortie = path.join(r, "out");
+  exporterPresidentielle({ sortie, config, dossierProgrammes: r, log: silence });
+  const lire = (f: string) => fs.readFileSync(path.join(sortie, "presidentielle", f), "utf8");
+  const p = JSON.parse(lire("fic-2027/programme.json")) as Programme;
+  const resume = (JSON.parse(lire("index.json")) as IndexPresidentielle).programmes[0];
+  for (const x of [p, resume]) {
+    assert.deepEqual(x.partiel, PARTIEL);
+    assert.equal("publieLe" in x, false, "les anciennes versions de l'app ne doivent pas afficher ce programme");
+  }
+  assert.deepEqual(p.listeMesures[0].sources, [
+    { titre: "Budget fictif", date: "2026-10", url: "https://exemple.fr/budget.pdf#page=12", page: 12 },
+    { titre: "Annonce fictive", date: "2026-11-27", url: "https://exemple.fr/annonce" },
+  ]);
+  assert.ok(p.listeMesures.every((m) => m.sources!.length > 0), "hors champ compris");
+  assert.ok(!/montant|Md€/.test(lire("fic-2027/programme.json").replace(PARTIEL.texte, "").replace(CFG.provenanceChiffrage, "").replaceAll(JSON.stringify(PARTIEL.texte).slice(1, -1), "")));
+});
+
+test("programme complet : ni `partiel` ni `sources` dans les fichiers, même si les données en ont", () => {
+  const r = tmp();
+  const { config } = jeuPartiel(r);
+  ecrire(config, { programmes: [{ ...CFG, enService: true }] });
+  const sortie = path.join(r, "out");
+  exporterPresidentielle({ sortie, config, dossierProgrammes: r, log: silence });
+  for (const f of ["index.json", "fic-2027/programme.json"]) {
+    const t = fs.readFileSync(path.join(sortie, "presidentielle", f), "utf8");
+    assert.ok(!/"partiel"|"sources"/.test(t), f);
+    assert.match(t, /"publieLe":"2026-11-01"/);
+  }
+});
+
+test("programme incomplet : une mesure sans document, ou d'un document non listé ou mal daté, bloque l'export", () => {
+  const r = tmp();
+  const { dossier, mesures } = jeuPartiel(r);
+  const m = JSON.parse(fs.readFileSync(mesures, "utf8"));
+  const avec = (sources: unknown) => ecrire(mesures, [{ ...m[0], sources }, ...m.slice(1)]);
+  avec([]);
+  assert.throws(() => construireProgramme(CFG_PARTIEL, dossier), /aucune source/);
+  avec([{ document: "z", url: "https://exemple.fr/autre", page: null, date: "2026-10" }]);
+  assert.throws(() => construireProgramme(CFG_PARTIEL, dossier), /absente de partiel/);
+  avec([{ document: "y", url: "https://exemple.fr/annonce", page: null, date: "2026-11-26" }]);
+  assert.throws(() => construireProgramme(CFG_PARTIEL, dossier), /datée du/);
+});
+
+test("configuration `partiel` : dates réelles, texte, sources ; rien d'interne", () => {
+  const f = path.join(tmp(), "c.json");
+  const lit = (x: object) => {
+    ecrire(f, { programmes: [x] });
+    return lireConfig(f);
+  };
+  assert.equal(lit(CFG_PARTIEL).programmes[0].partiel?.auDate, "2026-12-20");
+  assert.throws(() => lit({ ...CFG_PARTIEL, publieLe: "2026-11-01" }), /publieLe/);
+  assert.throws(() => lit({ ...CFG_PARTIEL, publieLe: null }), /publieLe/);
+  assert.throws(() => lit(SANS_DATE), /publieLe/, "sans `partiel`, la date reste obligatoire");
+  const faux: [object, RegExp][] = [
+    [{ auDate: "20/12/2026" }, /auDate/],
+    [{ auDate: "2026-02-30" }, /auDate/],
+    [{ auDate: "2026-12" }, /auDate/],
+    [{ texte: " " }, /texte/],
+    [{ texte: "Voir arbitrage 4." }, /mention interne/],
+    [{ texte: "Le budget ; la suite." }, /point-virgule/],
+    [{ sources: [] }, /sources/],
+    [{ sources: [{ ...PARTIEL.sources[0], url: "http://exemple.fr" }] }, /https/],
+    [{ sources: [{ ...PARTIEL.sources[0], date: "octobre" }] }, /date de source/],
+    [{ sources: [{ ...PARTIEL.sources[0], date: "2026-12-21" }] }, /postérieure/],
+    [{ sources: [PARTIEL.sources[0], PARTIEL.sources[0]] }, /double/],
+  ];
+  for (const [x, motif] of faux) assert.throws(() => lit({ ...CFG_PARTIEL, partiel: { ...PARTIEL, ...x } }), motif, JSON.stringify(x));
+});
+
 test("la configuration versionnée est valide et ne met aucun programme en service par erreur", () => {
   const cfg = lireConfig(CONFIG);
   assert.ok(cfg.programmes.length >= 1);

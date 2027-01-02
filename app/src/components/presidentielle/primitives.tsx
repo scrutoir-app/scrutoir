@@ -7,6 +7,7 @@ import { C, F, T, tnum } from "../../theme";
 import { useReduceMotion } from "../HeroScrutins";
 import type { Comptes, Famille } from "../../presidentielle/types";
 import { neutres } from "../../presidentielle/logique";
+import { arcCouronne, segmentsAnneau } from "../../presidentielle/anneaux";
 import { GLYPHE } from "../../presidentielle/libelles";
 import { premiereFois } from "../../presidentielle/donnees";
 
@@ -137,31 +138,6 @@ export function PastilleVerdict({ famille, taille = 24 }: { famille: Famille; ta
 }
 
 // --- Anneaux ----------------------------------------------------------------------------------
-
-/** Arc de couronne (rayon extérieur r, épaisseur th) de a0 à a1 (radians, 0 = midi, sens horaire). */
-export function arcCouronne(cx: number, cy: number, r: number, th: number, a0: number, a1: number): string {
-  if (a1 - a0 < 0.0005) return "";
-  if (a1 - a0 > 6.2831) a1 = a0 + 6.283;
-  const p = (rr: number, a: number) => `${(cx + rr * Math.sin(a)).toFixed(2)},${(cy - rr * Math.cos(a)).toFixed(2)}`;
-  const r0 = r - th;
-  const lg = a1 - a0 > Math.PI ? 1 : 0;
-  return `M${p(r, a0)} A${r},${r} 0 ${lg} 1 ${p(r, a1)} L${p(r0, a1)} A${r0},${r0} 0 ${lg} 0 ${p(r0, a0)} Z`;
-}
-
-/** Les trois segments (c, t, n) d'un anneau qui fait le tour de son propre total. */
-export function segmentsAnneau(cx: number, cy: number, r: number, th: number, k: Comptes, ecart: number): Record<Famille, string> {
-  const v: Record<Famille, number> = { c: k.c, t: k.t, n: neutres(k) };
-  const tot = v.c + v.t + v.n;
-  let a = 0;
-  const out = { c: "", t: "", n: "" } as Record<Famille, string>;
-  (["c", "t", "n"] as Famille[]).forEach((f) => {
-    const a1 = a + 2 * Math.PI * (tot ? v[f] / tot : 0);
-    const gap = v[f] === tot ? 0 : ecart;
-    out[f] = v[f] ? arcCouronne(cx, cy, r, th, a + gap, a1 - gap) : "";
-    a = a1;
-  });
-  return out;
-}
 
 const remplissage = (f: Famille) =>
   f === "c" ? { fill: C.verdictCoherent } : f === "t" ? { fill: C.verdictTension } : { fill: C.surface, stroke: C.verdictNeutreStroke, strokeWidth: 1.4 };
